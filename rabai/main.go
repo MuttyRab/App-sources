@@ -32,7 +32,7 @@ import (
 
 // Set at build time with -ldflags "-X main.version=... -X main.engineVersion=...".
 var (
-	version       = "1.1.0"
+	version       = "1.2.0"
 	engineVersion = "llama.cpp"
 )
 

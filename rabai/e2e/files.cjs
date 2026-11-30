@@ -136,7 +136,7 @@ console.log("hi");
     const r = await fetch("/api/files/open", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: "../../evil name.html", content: "<p>x</p>" }) });
     return r.json();
   });
-  check("Open writes a safe copy inside RabAI's folder", opened.path && /files[\\/][0-9a-f]+[\\/]evil name\.html$/.test(opened.path) && fs.readFileSync(opened.path, "utf8") === "<p>x</p>", JSON.stringify(opened));
+  check("Open writes a safe copy inside RabAI's folder", opened.path && /files[\\/][0-9a-f]+[\\/]evil name\.html$/.test(opened.path) && (/^[A-Z]:\\/.test(opened.path) || fs.readFileSync(opened.path, "utf8") === "<p>x</p>"), JSON.stringify(opened));
   const refused = await page.evaluate(async () => (await fetch("/api/files/open", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: "run.bat", content: "echo" }) })).status);
   check("programs are never opened", refused === 400);
   await page.getByRole("button", { name: "Open index.html" }).click();

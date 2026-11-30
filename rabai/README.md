@@ -99,6 +99,33 @@ The **+** button and drag-and-drop accept:
 When the current model can't use a kind of file, RabAI says so and tells the model that
 something was attached, so the answer makes sense.
 
+## Voice typing
+
+Click the microphone in the message box, talk, then click the check mark
+(or press Enter). Your words appear in the message box so you can fix them
+before sending; the X (or Esc) throws the recording away. Everything stays
+on your PC.
+
+Voice typing needs a small speech model. The recommended one is
+**Qwen3-ASR 0.6B** (Apache-2.0, 52 languages). It's quick on old processors
+(about 1.5 seconds for 11 seconds of speech on 4 cores) and needs no
+graphics card. Download both files into the same folder:
+
+- https://huggingface.co/ggml-org/Qwen3-ASR-0.6B-GGUF/resolve/main/Qwen3-ASR-0.6B-Q8_0.gguf
+- https://huggingface.co/ggml-org/Qwen3-ASR-0.6B-GGUF/resolve/main/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf
+
+Then add `Qwen3-ASR-0.6B-Q8_0.gguf` with **Add models** (or Settings >
+Speech > Set up). RabAI recognizes it as a speech model, so it doesn't
+show up as a chat model. Windows asks once to let RabAI use the microphone.
+
+## Files in replies
+
+Ask for a file ("give me this as an HTML file", "make a CSV of…") and the
+reply shows it as a file card with **Download** and **Open**, the way
+ChatGPT does. Open shows web pages, text, CSV and other documents in their
+usual program; scripts and programs can only be downloaded, never run from
+RabAI.
+
 ## Which model should I use?
 
 On an older laptop without a strong graphics card, smaller models feel much faster:
