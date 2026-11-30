@@ -194,6 +194,31 @@ func (s *Server) handleUploadMedia(w http.ResponseWriter, r *http.Request) {
 // mediaRefs finds media ids mentioned in a chat file.
 var mediaRefRe = regexp.MustCompile(`[a-f0-9]{24}\.(?:png|jpg|jpeg|webp|gif|wav|mp3|m4a|ogg|flac|webm|mp4|mov)`)
 
+// cleanMedia removes media files older than a day that no saved chat refers
+// to, such as pictures made in temporary chats.
+func (s *Server) cleanMedia() {
+	dir := filepath.Join(s.cfg.Store.Root(), "media")
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return
+	}
+	used := map[string]bool{}
+	for _, m := range s.cfg.Store.List() {
+		if c, err := s.cfg.Store.Get(m.ID); err == nil {
+			for _, x := range mediaRefRe.FindAllString(string(c.Messages), -1) {
+				used[x] = true
+			}
+		}
+	}
+	for _, e := range entries {
+		info, err := e.Info()
+		if err != nil || e.IsDir() || used[e.Name()] || time.Since(info.ModTime()) < 24*time.Hour {
+			continue
+		}
+		os.Remove(filepath.Join(dir, e.Name()))
+	}
+}
+
 // ---------- generation ----------
 
 type imageJob struct {
@@ -356,8 +381,13 @@ func (s *Server) runImageJob(ctx context.Context, id string, e *imagemodel.Entry
 	if mode == "cpu" && s.imagePrefs().Quality != "best" && len(greq.Init) == 0 && greq.Width*greq.Height > 800*800 {
 		greq.Width, greq.Height = fitSize(greq.Width, greq.Height, 768*768, e.Settings.SizeMultiple)
 	}
-	resume := s.makeRoomForImage(e, mode)
-	defer resume()
+	var resumes []func()
+	defer func() {
+		for i := len(resumes) - 1; i >= 0; i-- {
+			resumes[i]()
+		}
+	}()
+	resumes = append(resumes, s.makeRoomForImage(e, mode))
 
 	run := func(mode string) (*imagegen.Result, error) {
 		cfg := s.imageConfig(e, mode, dev)
@@ -385,6 +415,7 @@ func (s *Server) runImageJob(ctx context.Context, id string, e *imagemodel.Entry
 			}
 		})
 		mode = "cpu"
+		resumes = append(resumes, s.makeRoomForImage(e, mode))
 		res, err = run(mode)
 	}
 	if err != nil {
@@ -406,6 +437,7 @@ func (s *Server) runImageJob(ctx context.Context, id string, e *imagemodel.Entry
 			l.Mode, l.Reason = "cpu", "The graphics card made blank pictures with this model (often an old driver), so it uses the processor."
 		})
 		mode = "cpu"
+		resumes = append(resumes, s.makeRoomForImage(e, mode))
 		if res, err = run(mode); err != nil {
 			send(imageEvent{Status: "error", Error: err.Error()})
 			return

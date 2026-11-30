@@ -180,3 +180,16 @@ func TestExtract(t *testing.T) {
 		t.Fatal("path traversal not rejected")
 	}
 }
+
+func TestEnvForFallbacks(t *testing.T) {
+	r := LoadRequest{Env: []string{"GPU=1"}, Fallbacks: [][]string{{"a"}, {"b"}}, FallbackEnv: [][]string{{"SAFE=1"}, nil}}
+	if got := r.envFor(0); len(got) != 1 || got[0] != "GPU=1" {
+		t.Errorf("attempt 0: %v", got)
+	}
+	if got := r.envFor(1); len(got) != 1 || got[0] != "SAFE=1" {
+		t.Errorf("attempt 1: %v", got)
+	}
+	if got := r.envFor(2); got != nil {
+		t.Errorf("a processor fallback must not inherit the GPU environment: %v", got)
+	}
+}

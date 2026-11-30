@@ -72,3 +72,9 @@ func TestAgreeAndChoose(t *testing.T) {
 		t.Errorf("cpu failed: %s", m)
 	}
 }
+
+func TestGarbageWithoutCPUResult(t *testing.T) {
+	if m, _ := Choose(nil, &Bench{Text: "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!", Seconds: 1}); m != ModeCPU {
+		t.Errorf("garbage GPU output chosen: %s", m)
+	}
+}

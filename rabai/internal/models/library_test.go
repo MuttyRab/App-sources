@@ -118,7 +118,7 @@ func TestLibrary_ScanAddLearn(t *testing.T) {
 		[]byte(`{"layers":[{"mediaType":"application/vnd.ollama.image.model","digest":"sha256:abc"}]}`))
 
 	lib := Open(filepath.Join(dir, "models.json"))
-	found := lib.Scan([]string{dir}, ollama)
+	found := lib.Scan([]string{dir}, ollama, nil)
 	if len(found) != 2 {
 		t.Fatalf("found %d: %+v", len(found), found)
 	}

@@ -82,6 +82,7 @@ type Server struct {
 
 	imageState
 
+	loadMu     sync.Mutex // orders model loads: a later choice always wins
 	gpuMu      sync.Mutex
 	gpu        gpuState
 	gpuReady   chan struct{}
@@ -164,6 +165,7 @@ func New(cfg Config) *Server {
 	}
 	cfg.Engine.OnReady = s.onEngineReady
 	go s.forwardEngineEvents()
+	go s.cleanMedia()
 	if cfg.NoGPU {
 		s.setGPU(gpuState{Checked: true})
 	} else {
@@ -619,6 +621,8 @@ func (s *Server) handleLoad(w http.ResponseWriter, r *http.Request) {
 		sleep = *req.IdleUnloadMin * 60
 	}
 	lm := &loadedModel{Entry: e, Profile: p, Info: info, Prefs: prefs}
+	s.loadMu.Lock()
+	defer s.loadMu.Unlock()
 	s.mu.Lock()
 	s.loaded = nil
 	s.pending = lm
@@ -631,10 +635,21 @@ func (s *Server) handleLoad(w http.ResponseWriter, r *http.Request) {
 	// the features old drivers get wrong; the processor; then safer settings
 	// (an uncompressed cache, a small context, no image add-on).
 	mode, dev := s.accelFor(e, prefs)
-	if mode == "tune" {
+	s.mu.Lock()
+	superseded := s.pending != lm
+	s.mu.Unlock()
+	switch {
+	case superseded:
+		// Another model was chosen while this one waited for the GPU check.
+	case mode == "tune":
 		lm.Profile.Accel = "tune"
-		go s.tune(e, lm, *dev, sleep)
-	} else {
+		ctx, cancel := context.WithCancel(context.Background())
+		s.mu.Lock()
+		s.tuneCancel = cancel
+		s.mu.Unlock()
+		update := s.cfg.Engine.Prepare(e.Path, "Testing your graphics card")
+		go s.tune(ctx, cancel, update, e, lm, *dev, sleep)
+	default:
 		s.startModel(e, lm, mode, dev, sleep)
 	}
 	writeJSON(w, lm)
@@ -735,14 +750,7 @@ func (s *Server) scanDirs() []string {
 
 func (s *Server) handleScan(w http.ResponseWriter, r *http.Request) {
 	var others []string
-	var omu sync.Mutex
-	s.cfg.Library.ScanOther = func(p string) {
-		omu.Lock()
-		others = append(others, p)
-		omu.Unlock()
-	}
-	found := s.cfg.Library.Scan(s.scanDirs(), s.cfg.OllamaDir)
-	s.cfg.Library.ScanOther = nil
+	found := s.cfg.Library.Scan(s.scanDirs(), s.cfg.OllamaDir, func(p string) { others = append(others, p) })
 	out := make([]modelView, 0, len(found))
 	for _, e := range found {
 		out = append(out, s.view(e))

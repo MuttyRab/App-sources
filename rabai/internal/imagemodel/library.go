@@ -201,7 +201,7 @@ func (l *Library) Add(path string) (*Entry, error) {
 		}
 	}
 	l.data.Models[path] = e
-	if l.data.Default == "" || l.data.Models[l.data.Default] == nil {
+	if d := l.data.Models[l.data.Default]; d == nil || (!d.Ready() && e.Ready()) {
 		l.data.Default = path
 	}
 	l.saveLocked()

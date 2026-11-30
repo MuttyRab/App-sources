@@ -182,3 +182,31 @@ func TestTurboFineTuneSettings(t *testing.T) {
 		t.Errorf("LCM: %+v", s)
 	}
 }
+
+func TestReadyModelBecomesDefault(t *testing.T) {
+	dir := t.TempDir()
+	flux := filepath.Join(dir, "a", "flux1-dev.safetensors")
+	fakeSafetensors(t, flux, map[string][]int64{"double_blocks.0.img_attn.qkv.weight": {9216, 3072}, "img_in.weight": {3072, 64}})
+	sd := filepath.Join(dir, "b", "sd15.safetensors")
+	fakeSafetensors(t, sd, map[string][]int64{
+		"model.diffusion_model.input_blocks.0.0.weight":                             {320, 4, 3, 3},
+		"model.diffusion_model.middle_block.1.norm.weight":                          {1280},
+		"model.diffusion_model.output_blocks.7.1.norm.weight":                       {640},
+		"cond_stage_model.transformer.text_model.embeddings.token_embedding.weight": {49408, 768},
+		"first_stage_model.decoder.conv_in.weight":                                  {512, 4, 3, 3},
+	})
+	lib := Open(filepath.Join(dir, "lib.json"))
+	if _, err := lib.Add(flux); err != nil {
+		t.Fatal(err)
+	}
+	if lib.Default() != flux {
+		t.Fatalf("first model should be the default")
+	}
+	e, err := lib.Add(sd)
+	if err != nil || !e.Ready() {
+		t.Fatalf("sd: %+v %v", e, err)
+	}
+	if lib.Default() != sd {
+		t.Fatalf("a ready model should replace an incomplete default, got %s", lib.Default())
+	}
+}

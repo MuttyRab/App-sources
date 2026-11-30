@@ -816,7 +816,10 @@ function pictureRequest(chat, m) {
   const path = activePath(chat);
   const idx = path.findIndex((x) => x.id === m.id);
   const user = path[idx - 1];
-  if (m.redoImage) return { ...m.redoImage };
+  if (m.redoImage) {
+    const src = (user?.attachments || []).find((a) => a.type === "image");
+    return { ...m.redoImage, init: src?.dataUrl, strength: src ? 0.55 : undefined };
+  }
   if (!user || user.role !== "user") return null;
   if (!wantsPicture(user.content, !!user.imageMode)) return null;
   const text = user.content || "";

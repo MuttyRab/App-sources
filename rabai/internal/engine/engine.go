@@ -75,8 +75,8 @@ type LoadRequest struct {
 }
 
 func (r LoadRequest) envFor(attempt int) []string {
-	if attempt > 0 && attempt-1 < len(r.FallbackEnv) && r.FallbackEnv[attempt-1] != nil {
-		return r.FallbackEnv[attempt-1]
+	if attempt > 0 && attempt-1 < len(r.FallbackEnv) {
+		return r.FallbackEnv[attempt-1] // nil means "no extra variables", not "same as Env"
 	}
 	return r.Env
 }

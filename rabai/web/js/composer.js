@@ -227,7 +227,8 @@ async function addFiles(files) {
     files.map(async (f) => {
       const kind = kindOf(f);
       const placeholder = { type: "loading", name: f.name, loading: true, size: f.size };
-      if (kind && kind !== "image" && kind !== "text") {
+      const slow = kind && kind !== "image" && kind !== "text";
+      if (slow) {
         attachments.push(placeholder);
         renderChips();
         update();
@@ -236,6 +237,7 @@ async function addFiles(files) {
         const a = await readAttachment(f, { maxImageDim });
         const i = attachments.indexOf(placeholder);
         if (i >= 0) attachments.splice(i, 1, a);
+        else if (slow) return; // removed while it was being read
         else attachments.push(a);
         const c = caps();
         const ready = S.engine.status === "ready";

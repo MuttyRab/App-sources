@@ -145,15 +145,7 @@ func (s *Server) accelFor(e *models.Entry, prefs profile.Prefs) (mode string, de
 
 // tune measures model e on the graphics card and on the processor, records
 // which is better, and then starts it that way.
-func (s *Server) tune(e *models.Entry, lm *loadedModel, dev accel.Device, sleep int) {
-	update := s.cfg.Engine.Prepare(e.Path, "Testing your graphics card")
-	ctx, cancel := context.WithCancel(context.Background())
-	s.mu.Lock()
-	if s.tuneCancel != nil {
-		s.tuneCancel()
-	}
-	s.tuneCancel = cancel
-	s.mu.Unlock()
+func (s *Server) tune(ctx context.Context, cancel context.CancelFunc, update func(string, float64) bool, e *models.Entry, lm *loadedModel, dev accel.Device, sleep int) {
 	defer cancel()
 
 	// Keep the test short: a small context is enough and loads faster.

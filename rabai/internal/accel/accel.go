@@ -262,6 +262,8 @@ func Choose(cpu, gpu *Bench) (mode string, reason string) {
 	switch {
 	case gpu == nil:
 		return ModeCPU, "The graphics card couldn't run this model, so it uses the processor."
+	case Garbage(gpu.Text):
+		return ModeCPU, "The graphics card gave wrong results with this model (often an old driver), so it uses the processor."
 	case cpu == nil:
 		return ModeGPU, "Runs on the graphics card."
 	case Garbage(gpu.Text) || !Agree(cpu.Text, gpu.Text):

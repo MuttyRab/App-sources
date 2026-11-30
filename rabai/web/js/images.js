@@ -121,8 +121,19 @@ export function parseImageCall(call) {
 // ---------- jobs ----------
 
 const jobs = new Map(); // jobId -> handler
+// Events can arrive over the event stream before the request that started
+// the job has returned its id; keep them until the job is known.
+const early = new Map(); // jobId -> events
 
-on("image-event", (ev) => jobs.get(ev.jobId)?.(ev));
+on("image-event", (ev) => {
+  const fn = jobs.get(ev.jobId);
+  if (fn) return fn(ev);
+  if (!early.has(ev.jobId)) {
+    early.set(ev.jobId, []);
+    setTimeout(() => early.delete(ev.jobId), 60000);
+  }
+  early.get(ev.jobId).push(ev);
+});
 
 /**
  * Runs a picture job and keeps m.image up to date. onUpdate is called after
@@ -157,7 +168,7 @@ export function runImageJob(m, req, onUpdate, signal) {
         }
         jobId = r.jobId;
         img.model = r.model || img.model;
-        jobs.set(jobId, (ev) => {
+        const handler = (ev) => {
           if (ended) return;
           if (ev.status === "running") {
             img.stage = ev.stage;
@@ -178,7 +189,10 @@ export function runImageJob(m, req, onUpdate, signal) {
             Object.assign(img, { status: "error", error: ev.error || "The picture couldn't be made.", errorDetail: ev.errorDetail || "" });
             finish();
           }
-        });
+        };
+        jobs.set(jobId, handler);
+        for (const ev of early.get(jobId) || []) handler(ev);
+        early.delete(jobId);
         if (signal?.aborted) onAbort();
       })
       .catch((e) => {
