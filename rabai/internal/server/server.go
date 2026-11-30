@@ -28,6 +28,7 @@ import (
 	"rabai/internal/imagemodel"
 	"rabai/internal/models"
 	"rabai/internal/profile"
+	"rabai/internal/speech"
 	"rabai/internal/store"
 )
 
@@ -59,6 +60,8 @@ type Config struct {
 	NoGPU      bool // skip graphics card detection (tests)
 	ImageLib   *imagemodel.Library
 	Images     *imagegen.Manager // nil when this build has no image engine
+	Speech     *speech.Manager   // dictation engine
+	FilesDir   string            // where files opened from replies are written
 }
 
 // Server handles HTTP requests.
@@ -166,6 +169,7 @@ func New(cfg Config) *Server {
 	cfg.Engine.OnReady = s.onEngineReady
 	go s.forwardEngineEvents()
 	go s.cleanMedia()
+	go s.cleanFiles()
 	if cfg.NoGPU {
 		s.setGPU(gpuState{Checked: true})
 	} else {
@@ -214,6 +218,10 @@ func (s *Server) Handler() http.Handler {
 	api("POST /api/native/theme", s.handleTheme)
 	api("POST /api/native/save", s.handleSave)
 	api("POST /api/gpu/retest", s.handleRetestGPU)
+	api("GET /api/speech", s.handleSpeech)
+	api("POST /api/speech/action", s.handleSpeechAction)
+	api("POST /api/transcribe", s.handleTranscribe)
+	api("POST /api/files/open", s.handleOpenFile)
 	api("GET /api/images", s.handleImages)
 	api("POST /api/images/action", s.imageAction)
 	api("POST /api/images/generate", s.handleGenerate)
@@ -543,7 +551,17 @@ func (s *Server) handleAdd(w http.ResponseWriter, r *http.Request) {
 	added := []modelView{}
 	addedImages := []imageView{}
 	failed := []failure{}
+	var addedSpeech *speech.Model
 	for _, p := range paths {
+		if isSpeechFile(p) {
+			m, err := s.setSpeechModel(p)
+			if err != nil {
+				failed = append(failed, failure{Path: p, Error: err.Error()})
+			} else {
+				addedSpeech = m
+			}
+			continue
+		}
 		e, _, err := s.cfg.Library.Register(p)
 		if err == nil {
 			added = append(added, s.view(*e))
@@ -564,7 +582,7 @@ func (s *Server) handleAdd(w http.ResponseWriter, r *http.Request) {
 	if len(addedImages) > 0 {
 		s.publish("images", nil)
 	}
-	writeJSON(w, map[string]any{"added": added, "addedImages": addedImages, "failed": failed})
+	writeJSON(w, map[string]any{"added": added, "addedImages": addedImages, "addedSpeech": addedSpeech, "failed": failed})
 }
 
 func (s *Server) handleRemoveFolder(w http.ResponseWriter, r *http.Request) {

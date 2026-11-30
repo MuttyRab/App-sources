@@ -113,3 +113,21 @@ func TestOpenURLRejectsNonWebLinks(t *testing.T) {
 		t.Fatalf("code %d", w.Code)
 	}
 }
+
+func TestSafeFileName(t *testing.T) {
+	for in, want := range map[string]string{
+		"index.html":         "index.html",
+		"../../evil.html":    "evil.html",
+		`C:\Windows\x.bat`:   "x.bat",
+		"my page <1>.html":   "my page _1_.html",
+		"...":                "file.txt",
+		"report (final).csv": "report (final).csv",
+	} {
+		if got := safeFileName(in); got != want {
+			t.Errorf("%q: %q, want %q", in, got, want)
+		}
+	}
+	if openableExt["bat"] || openableExt["js"] || openableExt["exe"] || !openableExt["html"] {
+		t.Error("only viewer file types may be opened")
+	}
+}

@@ -19,6 +19,7 @@ export const DEFAULT_SETTINGS = {
   thinking: { enabled: true, effort: "", budget: 0 },
   perf: { preset: "balanced", ctx: 0, threads: 0, kvCache: "auto", gpu: "auto" },
   images: { auto: true, size: "square", quality: "auto" },
+  dictation: { language: "" },
   idleUnloadMin: 0,
   voice: { name: "", rate: 1 },
   sidebarCollapsed: false,
@@ -142,6 +143,7 @@ export function systemPrompt() {
   const parts = [];
   const today = new Date().toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
   parts.push(`You are RabAI, a helpful AI assistant running locally on the user's computer. Today is ${today}. Format answers with Markdown when it helps readability.`);
+  parts.push("When the user asks for a file (for example an HTML page, a script or a CSV), write the complete file in one fenced code block and put the file name after the language, like ```html index.html. The user gets it as a downloadable file.");
   const p = PERSONALITIES[st.personality];
   if (p?.prompt) parts.push(p.prompt);
   const c = st.custom;

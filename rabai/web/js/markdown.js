@@ -97,11 +97,16 @@ marked.use({
   ],
   renderer: {
     code({ text, lang, raw }) {
-      const language = (lang || "").trim().split(/\s+/)[0].toLowerCase();
+      let language = (lang || "").trim().split(/\s+/)[0].toLowerCase();
       const open = streamingLastCode && !/(```|~~~)\s*$/.test(raw.trimEnd());
+      const name = currentFileName;
+      if (name && (!language || FILE_NAME.test(language))) language = EXT_LANG[extOf(name)] || "";
       const body = open ? escapeHtml(text) : highlight(text, language);
+      const copy = `<button type="button" class="code-copy" aria-label="Copy code">${icon("copy", 16)}<span>Copy</span></button>`;
+      const code = `<pre><code class="hljs${language ? " language-" + escapeHtml(language) : ""}">${body}</code></pre>`;
+      if (name) return fileBlock(name, text, open, copy, code);
       const label = escapeHtml(language || "text");
-      return `<div class="code-block"><div class="code-head"><span class="code-lang">${label}</span><button type="button" class="code-copy" aria-label="Copy code">${icon("copy", 16)}<span>Copy</span></button></div><pre><code class="hljs${language ? " language-" + escapeHtml(language) : ""}">${body}</code></pre></div>`;
+      return `<div class="code-block"><div class="code-head"><span class="code-lang">${label}</span>${copy}</div>${code}</div>`;
     },
     html({ text }) {
       return escapeHtml(text);
@@ -131,6 +136,68 @@ function sanitize(html) {
   return DOMPurify.sanitize(html, PURIFY);
 }
 
+// ---------- files in replies ----------
+// A code block becomes a downloadable file (like ChatGPT's file results) when
+// it is named: ```html index.html, ```index.html, a "index.html:" line just
+// before it, or when the user asked for a file.
+
+const FILE_NAME = /^[\w][\w.\- ]{0,80}\.[a-z0-9]{1,8}$/i;
+const EXT_LANG = { html: "html", htm: "html", css: "css", js: "javascript", mjs: "javascript", ts: "typescript", tsx: "typescript", jsx: "javascript", py: "python", json: "json", csv: "csv", tsv: "csv", md: "markdown", txt: "text", sh: "bash", ps1: "powershell", bat: "bat", xml: "xml", svg: "xml", yaml: "yaml", yml: "yaml", sql: "sql", java: "java", c: "c", h: "c", cpp: "cpp", cs: "csharp", go: "go", rs: "rust", rb: "ruby", php: "php", toml: "toml", ini: "ini", swift: "swift", kt: "kotlin", lua: "lua", r: "r" };
+const LANG_EXT = { html: "html", xml: "xml", css: "css", javascript: "js", js: "js", typescript: "ts", ts: "ts", python: "py", py: "py", json: "json", csv: "csv", markdown: "md", md: "md", text: "txt", txt: "txt", plaintext: "txt", bash: "sh", sh: "sh", shell: "sh", zsh: "sh", powershell: "ps1", ps1: "ps1", bat: "bat", sql: "sql", yaml: "yaml", yml: "yaml", java: "java", c: "c", cpp: "cpp", "c++": "cpp", csharp: "cs", cs: "cs", go: "go", golang: "go", rust: "rs", rs: "rs", ruby: "rb", php: "php", svg: "svg", jsx: "jsx", tsx: "tsx", toml: "toml", ini: "ini", swift: "swift", kotlin: "kt", lua: "lua", r: "r", vue: "vue" };
+const BASE_NAME = { html: "index", css: "styles", js: "script", ts: "script", jsx: "App", tsx: "App", py: "main", json: "data", csv: "data", md: "document", txt: "notes", sh: "script", ps1: "script", bat: "script", sql: "query", yaml: "config", toml: "config", ini: "config", svg: "image", xml: "data" };
+const KIND = { html: "HTML", htm: "HTML", css: "CSS", js: "JavaScript", ts: "TypeScript", py: "Python", json: "JSON", csv: "Spreadsheet (CSV)", tsv: "Spreadsheet (TSV)", md: "Markdown", txt: "Text", sh: "Shell script", ps1: "PowerShell", bat: "Batch file", xml: "XML", svg: "SVG image", yaml: "YAML", yml: "YAML", sql: "SQL" };
+const OPENABLE = new Set(["html", "htm", "svg", "txt", "md", "csv", "tsv", "json", "xml", "log", "css", "yaml", "yml", "ini", "toml"]);
+
+let currentFileName = "";
+let labelIndex = -1;
+
+const extOf = (name) => (name.match(/\.([a-z0-9]+)$/i)?.[1] || "").toLowerCase();
+
+function fileBlock(name, text, writing, copy, code) {
+  const ext = extOf(name);
+  const kind = KIND[ext] || ext.toUpperCase() + " file";
+  const bytes = new TextEncoder().encode(text).length;
+  const size = bytes < 1024 ? `${bytes} B` : bytes < 1048576 ? `${(bytes / 1024).toFixed(bytes < 10240 ? 1 : 0)} KB` : `${(bytes / 1048576).toFixed(1)} MB`;
+  const cls = { html: "web", htm: "web", svg: "web", css: "web", csv: "sheet", tsv: "sheet", json: "data", xml: "data", md: "doc", txt: "doc", py: "code", js: "code", ts: "code" }[ext] || "code";
+  const ico = { sheet: "file-spreadsheet", doc: "file-text", web: "file-code", data: "file-code" }[cls] || "file-code";
+  const dis = writing ? " disabled" : "";
+  const openBtn = OPENABLE.has(ext) ? `<button type="button" class="file-btn file-open" aria-label="Open ${escapeHtml(name)}"${dis}>${icon("external-link", 16)}<span>Open</span></button>` : "";
+  return `<div class="code-block file-block${writing ? " writing" : ""}" data-name="${escapeHtml(name)}"><div class="file-head"><span class="file-ico ${cls}">${icon(ico, 20)}</span><span class="file-meta"><span class="file-name">${escapeHtml(name)}</span><span class="file-kind">${writing ? "Writing…" : escapeHtml(`${kind} · ${size}`)}</span></span><span class="file-actions">${copy}${openBtn}<button type="button" class="file-btn file-download primary" aria-label="Download ${escapeHtml(name)}"${dis}>${icon("download", 16)}<span>Download</span></button></span></div>${code}</div>`;
+}
+
+/** The file name a code token should have, if it's a file. */
+function fileNameFor(tokens, i, wantFile) {
+  const t = tokens[i];
+  const info = (t.lang || "").trim();
+  const attr = info.match(/\b(?:file(?:name)?|title|name)=["']?([^"'\s]+)["']?/i);
+  if (attr && FILE_NAME.test(attr[1])) return attr[1];
+  const parts = info.split(/\s+/);
+  if (parts[1] && FILE_NAME.test(parts[1]) && !parts[1].includes(" ")) return parts[1];
+  if (parts[0] && FILE_NAME.test(parts[0]) && EXT_LANG[extOf(parts[0])]) return parts[0];
+  // A label just before the block: "index.html:", "**index.html**", "### `app.py`".
+  for (let j = i - 1; j >= 0; j--) {
+    const p = tokens[j];
+    if (p.type === "space") continue;
+    if (p.type === "heading" || p.type === "paragraph") {
+      const m = p.raw.trim().match(/^(?:#{1,6}\s*)?(?:file(?:name)?\s*:\s*)?[*_`]*([\w][\w.\-]{0,80}\.[a-z0-9]{1,8})[*_`]*:?$/i);
+      if (m && EXT_LANG[extOf(m[1])]) {
+        labelIndex = j; // the card shows the name, so the label line is hidden
+        return m[1];
+      }
+    }
+    break;
+  }
+  if (!wantFile) return "";
+  const lang = parts[0].toLowerCase();
+  const ext = LANG_EXT[lang];
+  if (!ext || (t.text || "").split("\n").length < 2) return "";
+  // Name it after its kind, numbering repeats: index.html, index-2.html.
+  let n = 0;
+  for (let j = 0; j < i; j++) if (tokens[j].type === "code" && LANG_EXT[(tokens[j].lang || "").trim().split(/\s+/)[0].toLowerCase()] === ext) n++;
+  const base = BASE_NAME[ext] || "file";
+  return n ? `${base}-${n + 1}.${ext}` : `${base}.${ext}`;
+}
+
 /** Renders Markdown to sanitized HTML in one go (for finished messages). */
 export function renderMarkdown(text) {
   streamingLastCode = false;
@@ -141,7 +208,7 @@ export function renderMarkdown(text) {
  * Renders Markdown into el, reusing the DOM of top-level blocks that haven't
  * changed since the previous call. Returns the element.
  */
-export function renderInto(el, text, streaming = false) {
+export function renderInto(el, text, streaming = false, opts = {}) {
   const tokens = marked.lexer(text || "");
   const prev = el._mdRaw || [];
   let same = 0;
@@ -155,11 +222,15 @@ export function renderInto(el, text, streaming = false) {
       continue;
     }
     streamingLastCode = streaming && i === tokens.length - 1 && t.type === "code";
+    labelIndex = -1;
+    currentFileName = t.type === "code" && opts.files !== false ? fileNameFor(tokens, i, !!opts.wantFile) : "";
     const part = [t];
     part.links = tokens.links;
     el.append(blockEl(sanitize(marked.parser(part))));
+    if (labelIndex >= 0) el.children[labelIndex]?.classList.add("file-label");
   }
   streamingLastCode = false;
+  currentFileName = "";
   el._mdRaw = tokens.map((t) => t.raw);
   return el;
 }

@@ -265,7 +265,7 @@ function thinkingView(m, el) {
             w.classList.toggle("open", o);
             e.currentTarget.setAttribute("aria-expanded", String(o));
             if (el) el._thinkOpen = o;
-            if (o) renderInto(md, m.reasoning || "");
+            if (o) renderInto(md, m.reasoning || "", false, { files: false });
           },
         },
         h("span", { class: streaming ? "shimmer" : "", text: label }),
@@ -277,7 +277,7 @@ function thinkingView(m, el) {
     ),
     body,
   );
-  if (open) renderInto(md, m.reasoning || "", streaming);
+  if (open) renderInto(md, m.reasoning || "", streaming, { files: false });
   wrap._md = md;
   return wrap;
 }
@@ -303,7 +303,7 @@ function fillAssistant(el, m, isLast) {
     body.append(h("div", { class: "dots", "aria-label": "Waiting for the reply" }, h("span", { class: "dot" })));
   }
   const md = h("div", { class: "markdown" });
-  if (m.content) renderInto(md, m.content, m.status === "streaming");
+  if (m.content) renderInto(md, m.content, m.status === "streaming", { wantFile: m.wantFile });
   body.append(md);
   if (m.image) {
     const slot = h("div", { class: "gen-slot" }, imageCard(m, imageHandlers));
@@ -791,10 +791,10 @@ function paintStreaming(m) {
       if (m.content && m.thinkMs && head?.classList.contains("shimmer")) {
         fillAssistant(el, m, true); // thinking just finished: swap the header
       } else if (think.classList.contains("open") && think._md) {
-        renderInto(think._md, m.reasoning || "", !m.content);
+        renderInto(think._md, m.reasoning || "", !m.content, { files: false });
       }
     }
-    if (m.content) renderInto(el._md, m.content, true);
+    if (m.content) renderInto(el._md, m.content, true, { wantFile: m.wantFile });
   }
   placeCaret(el._md);
   scrollToBottom();
@@ -808,6 +808,9 @@ function placeCaret(md) {
   if (target.classList?.contains("md-block")) target = target.lastElementChild || target;
   if (target && !["PRE", "TABLE"].includes(target.tagName) && !target.closest?.(".code-block, .table-wrap, .katex")) target.append(h("span", { class: "caret", "aria-hidden": "true" }));
 }
+
+// "give me this as an HTML file", "a downloadable CSV", "save it as notes.md"
+const WANTS_FILE = /(\b(?:as|in|into|to|inside)\s+(?:an?\s+|one\s+|the\s+|separate\s+|single\s+|its\s+own\s+)?(?:[\w.+#-]+\s+){0,2}files?\b)|\bdownload(?:able)?\b|\b(?:html|css|js|javascript|python|py|csv|json|text|txt|markdown|md|svg|xml|sql|bash|powershell|batch|yaml)\s+files?\b|\bsave\s+(?:it|this|that)\s+as\b|\b[\w-]+\.(?:html?|css|js|py|csv|json|txt|md|svg|xml|sql|sh|ps1|yaml|yml)\b/i;
 
 const VISUAL_HINT = /\b(looks? like|visuali[sz]e|pictures?|images?|photos?|draw|drawing|paint|sketch|illustrat\w*|render|design|logo|icon|poster|wallpaper|art(?:work)?|show me|imagine|portrait|scene|cartoon|anime|comic|sticker|meme)\b/i;
 
@@ -883,6 +886,8 @@ async function generate(chat, m, opts = {}) {
     const { vision, audio } = caps();
     const path = activePath(chat);
     const idx = path.findIndex((x) => x.id === m.id);
+    const asked = path.slice(0, idx).reverse().find((x) => x.role === "user");
+    m.wantFile = WANTS_FILE.test(asked?.content || "");
     const history = await Promise.all(path.slice(0, opts.prefill ? idx + 1 : idx).map(async (msg) => ({ msg, api: await toApiMessage(msg, vision, audio) })));
     if (opts.prefill) history[history.length - 1].api.content = m.content;
     const sys = systemPrompt();

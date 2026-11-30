@@ -360,3 +360,9 @@ export function isAttachError(e) {
 }
 
 export const uploadMedia = upload;
+
+/** Converts a recording (any format the browser can decode) to 16 kHz WAV. */
+export async function recordingToWav(blob) {
+  const audio = await decodeAudio(await blob.arrayBuffer());
+  return (await toWav(audio)).blob;
+}

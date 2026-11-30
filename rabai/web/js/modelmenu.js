@@ -182,6 +182,10 @@ export async function addModels() {
       toast(failed.length === 1 ? `${name}: ${failed[0].error}` : `${failed.length} files couldn't be added. ${name}: ${failed[0].error}`, { kind: "error", timeout: 9000 });
     }
     if (added.length) toast(added.length === 1 ? `Added ${modelLabel(added[0])}` : `Added ${added.length} models`);
+    if (r.addedSpeech) {
+      actions.refreshSpeech?.();
+      toast(`Voice typing is ready with ${r.addedSpeech.name}. Click the microphone in the message box to talk.`, { timeout: 6000 });
+    }
     if (addedImages.length) {
       await refreshImages();
       const needs = addedImages.find((m) => !m.ready);

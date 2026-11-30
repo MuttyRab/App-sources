@@ -24,6 +24,7 @@ import (
 	"rabai/internal/imagegen"
 	"rabai/internal/models"
 	"rabai/internal/server"
+	"rabai/internal/speech"
 	"rabai/internal/store"
 	"rabai/internal/winui"
 	"rabai/web"
@@ -87,7 +88,17 @@ func main() {
 		fatal("The AI engine couldn't be prepared: " + err.Error())
 	}
 
-	ln, err := net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", *flagPort))
+	// The same port every time keeps the window's address stable, so
+	// permissions the user grants (the microphone for dictation) are
+	// remembered; any free port is used if it's taken.
+	port0 := *flagPort
+	if port0 == 0 {
+		port0 = preferredPort
+	}
+	ln, err := net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", port0))
+	if err != nil && *flagPort == 0 {
+		ln, err = net.Listen("tcp", "127.0.0.1:0")
+	}
 	if err != nil {
 		fatal("Couldn't start the local server: " + err.Error())
 	}
@@ -98,6 +109,7 @@ func main() {
 		log.Printf("no image engine in this build")
 	}
 	images := imagegen.New(sdExe, logsDir)
+	dictation := speech.New(exe, logsDir, h.Physical)
 	native := winui.NewNative()
 
 	var webFS fs.FS = web.FS
@@ -109,7 +121,7 @@ func main() {
 		Store: st, Library: lib, Engine: eng, HW: h, Native: native, Web: webFS,
 		Token: token, Version: version, EngineInfo: engineVersion,
 		ScanDirs: defaultScanDirs, OllamaDir: ollamaDir(), SystemDark: winui.SystemDark,
-		Images: images,
+		Images: images, Speech: dictation, FilesDir: filepath.Join(localDir, "files"),
 	})
 	srv.SetAddr(ln.Addr().String())
 	httpSrv := &http.Server{Handler: srv.Handler(), ReadHeaderTimeout: 15 * time.Second}
@@ -144,6 +156,7 @@ func main() {
 	log.Printf("shutting down")
 	eng.Shutdown()
 	images.Stop()
+	dictation.Stop()
 	httpSrv.Close()
 }
 
@@ -231,6 +244,9 @@ func resolveImageEngine(override, chatExe string) string {
 	}
 	return ""
 }
+
+// preferredPort is RabAI's usual local port (see main).
+const preferredPort = 47913
 
 func exeName(n string) string {
 	if runtime.GOOS == "windows" {

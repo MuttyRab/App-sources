@@ -49,6 +49,7 @@ export const api = {
   theme: (dark, bg) => request("POST", "/api/native/theme", { dark, bg }).catch(() => {}),
   saveFile: (name, ext, content) => request("POST", "/api/native/save", { name, ext, content }),
   saveMedia: (name, ext, media) => request("POST", "/api/native/save", { name, ext, media }),
+  openFile: (name, content) => request("POST", "/api/files/open", { name, content }),
   props: () => request("GET", "/props"),
   countTokens: (body) => request("POST", "/v1/chat/completions/input_tokens", body),
   complete: (body, signal) =>
@@ -56,6 +57,8 @@ export const api = {
   control: (id, action) => request("POST", "/v1/chat/completions/control", { id, action }),
   images: () => request("GET", "/api/images"),
   retestGPU: () => request("POST", "/api/gpu/retest"),
+  speech: () => request("GET", "/api/speech"),
+  speechAction: (action) => request("POST", "/api/speech/action", { action }),
   imageAction: (action, path, extra = {}) => request("POST", "/api/images/action", { action, path, ...extra }),
   generateImage: (req) => request("POST", "/api/images/generate", req),
   cancelImage: (jobId) => request("POST", "/api/images/cancel", { jobId }).catch(() => {}),

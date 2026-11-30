@@ -6,6 +6,7 @@ import { icon } from "./icons.js";
 import { openModal, confirmDialog, toast } from "./ui.js";
 import { metaLine, modelLabel, gpuSummary } from "./modelmenu.js";
 import { refreshImages, setDefaultImage } from "./images.js";
+import { speechStatus, openSpeechSetup } from "./dictation.js";
 
 const TABS = [
   ["general", "General", "settings"],
@@ -267,10 +268,40 @@ const PANELS = {
     return out;
   },
 
-  speech: () => {
+  speech: (panel) => {
     const synth = window.speechSynthesis;
     const voices = synth?.getVoices() || [];
-    const out = [h("h3", { text: "Speech" })];
+    const out = [h("h3", { text: "Voice typing" })];
+    const sp = S.speech;
+    const repaint = () => speechStatus().then(() => panel.replaceChildren(...PANELS.speech(panel)));
+    if (!sp) speechStatus().then(() => panel.isConnected && panel.replaceChildren(...PANELS.speech(panel)));
+    const rec = sp?.recommended || {};
+    if (sp?.model) {
+      out.push(
+        row(
+          sp.model.name || "Speech model",
+          sp.ready ? "Turns your voice into text on this PC. Click the microphone in the message box to talk." : "A file of this model is missing. It may have been moved or deleted.",
+          h(
+            "div",
+            { class: "row-controls" },
+            h("button", { type: "button", class: "btn btn-secondary sm", text: "Change", onclick: () => api.speechAction("pick").then(repaint).catch((e) => toast(e.message, { kind: "error" })) }),
+            h("button", { type: "button", class: "btn btn-ghost sm", text: "Remove", onclick: () => api.speechAction("remove").then(repaint) }),
+          ),
+        ),
+      );
+    } else {
+      out.push(
+        row(
+          "Speech model",
+          sp?.chatAudio ? "The loaded chat model can listen, so it turns speech into text for now. A dedicated speech model is faster." : `Not set up. ${rec.name || "Qwen3-ASR 0.6B"} (${rec.size || "1 GB"}) is recommended: fast on older laptops, 50+ languages.`,
+          h("button", { type: "button", class: "btn btn-secondary sm", text: "Set up", onclick: () => openSpeechSetup() }),
+        ),
+      );
+    }
+    out.push(
+      row("Language", "Choose one if you always speak the same language; automatic works for most people", select([["", "Detect automatically"], ["en", "English"], ["es", "Spanish"], ["fr", "French"], ["de", "German"], ["it", "Italian"], ["pt", "Portuguese"], ["nl", "Dutch"], ["ru", "Russian"], ["zh", "Chinese"], ["ja", "Japanese"], ["ko", "Korean"], ["ar", "Arabic"], ["hi", "Hindi"], ["tr", "Turkish"], ["pl", "Polish"], ["vi", "Vietnamese"]], S.settings.dictation?.language || "", (v) => set((s) => (s.dictation.language = v)), "Dictation language")),
+    );
+    out.push(h("h3", { text: "Read aloud", style: "margin-top:24px" }));
     if (!synth) {
       out.push(h("p", { class: "row-desc", text: "Read aloud isn't available on this PC." }));
       return out;

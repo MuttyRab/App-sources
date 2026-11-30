@@ -141,7 +141,7 @@ func (n *Native) SaveFile(suggested, ext string, data []byte) (string, error) {
 	var err error
 	ext = strings.TrimPrefix(ext, ".")
 	label := strings.ToUpper(ext) + " file"
-	title := "Export"
+	title := "Save file"
 	switch strings.ToLower(ext) {
 	case "png", "jpg", "jpeg", "webp":
 		label, title = "Picture ("+strings.ToUpper(ext)+")", "Save picture"

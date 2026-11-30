@@ -6,10 +6,11 @@ import { icon } from "./icons.js";
 import { openMenu, toast } from "./ui.js";
 import { readAttachment, isAttachError, kindOf, mediaUrl, mediaDataUrl } from "./attach.js";
 import { imagesReady, defaultImageModel, SIZES } from "./images.js";
+import { createDictation } from "./dictation.js";
 
 const PASTE_TO_FILE = 10000;
 
-let el, ta, chips, sendBtn, thinkPill, imagePill, plusBtn, fileInput;
+let el, ta, chips, sendBtn, thinkPill, imagePill, plusBtn, fileInput, dict;
 let attachments = [];
 let imageMode = null; // { size } while "Create image" is on
 
@@ -48,12 +49,12 @@ export function buildComposer() {
   thinkPill = h("button", { type: "button", class: "tool-pill", hidden: true, onclick: toggleThink });
   imagePill = h("div", { class: "tool-pill image-pill on", hidden: true });
   sendBtn = h("button", { type: "button", class: "send-btn", "aria-label": "Send message", "data-tip": "Send", onclick: onSendClick });
-  el = h(
-    "div",
-    { class: "composer" },
+  el = h("div", { class: "composer" });
+  dict = createDictation({ composer: el, insert: insertDictation });
+  el.append(
     chips,
-    h("div", { class: "composer-input-row" }, ta),
-    h("div", { class: "composer-row" }, plusBtn, thinkPill, imagePill, h("div", { class: "spacer" }), sendBtn),
+    h("div", { class: "composer-input-row" }, ta, dict.bar, dict.busy),
+    h("div", { class: "composer-row" }, plusBtn, thinkPill, imagePill, h("div", { class: "spacer" }), dict.button, sendBtn),
     fileInput,
   );
   installDragDrop();
@@ -102,6 +103,21 @@ function renderImagePill() {
       h("span", { html: icon("image", 18) }), h("span", { text: "Image" }), h("span", { class: "pill-sub", text: size.hint })),
     h("button", { type: "button", class: "pill-x", "aria-label": "Turn off image mode", "data-tip": "Turn off", html: icon("x", 14), onclick: () => setImageMode(false) }),
   );
+}
+
+/** Puts dictated text into the message box at the cursor. */
+function insertDictation(text) {
+  const start = ta.selectionStart ?? ta.value.length;
+  const end = ta.selectionEnd ?? ta.value.length;
+  const before = ta.value.slice(0, start);
+  const after = ta.value.slice(end);
+  const sep = before && !/\s$/.test(before) ? " " : "";
+  ta.value = before + sep + text + (after && !/^\s/.test(after) ? " " : "") + after;
+  const pos = (before + sep + text).length;
+  autosize();
+  update();
+  ta.focus();
+  ta.setSelectionRange(pos, pos);
 }
 
 function autosize() {

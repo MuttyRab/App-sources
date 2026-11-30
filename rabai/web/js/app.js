@@ -2,6 +2,7 @@
 import { S, actions, emit, on, loadSettings, updateSettings, applyTheme } from "./state.js";
 import { api, subscribeEvents } from "./api.js";
 import { refreshImages, imagesReady } from "./images.js";
+import { speechStatus } from "./dictation.js";
 import { h, $, copyText, mod } from "./util.js";
 import { icon } from "./icons.js";
 import { toast, openMenu, openModal, closeMenu, promptDialog } from "./ui.js";
@@ -118,6 +119,7 @@ Object.assign(actions, {
   },
   openModelMenu: (anchor, side) => openModelMenu(anchor || $(".model-switch"), side),
   openModelsManager: (tab) => openModelsManager(tab),
+  refreshSpeech: () => speechStatus(),
   hasMessages: () => activePath().length > 0,
   openSettings: (tab) => (closeMenu(), openSettings(tab)),
   openShortcuts: () => openShortcuts(),
@@ -264,6 +266,22 @@ function installGlobalHandlers() {
       api.openURL(a.href).catch((err) => toast(err.message));
       return;
     }
+    const fileBtn = e.target.closest(".file-download, .file-open");
+    if (fileBtn && !fileBtn.disabled) {
+      const block = fileBtn.closest(".file-block");
+      const name = block?.dataset.name || "file.txt";
+      const content = block?.querySelector("code")?.textContent || "";
+      if (fileBtn.classList.contains("file-open")) {
+        api.openFile(name, content).catch((err) => toast(err.message, { kind: "error" }));
+      } else {
+        const ext = (name.match(/\.([a-z0-9]+)$/i)?.[1] || "txt").toLowerCase();
+        api
+          .saveFile(name, ext, content)
+          .then((r) => r?.path && toast(`Saved ${name}`, { timeout: 6000, action: { label: "Show in folder", fn: () => api.reveal(r.path).catch(() => {}) } }))
+          .catch((err) => toast("Couldn't save the file: " + err.message, { kind: "error" }));
+      }
+      return;
+    }
     const copy = e.target.closest(".code-copy");
     if (copy) {
       const code = copy.closest(".code-block")?.querySelector("code")?.textContent || "";
@@ -393,6 +411,7 @@ async function boot() {
       emit("caps");
     } else if (ev.type === "image") emit("image-event", ev.data);
     else if (ev.type === "images") refreshImages();
+    else if (ev.type === "speech") speechStatus();
     else if (ev.type === "gpu") {
       S.gpu = ev.data;
       emit("gpu");

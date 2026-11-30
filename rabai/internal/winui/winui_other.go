@@ -80,7 +80,12 @@ func (n *Native) SaveFile(suggested, ext string, data []byte) (string, error) {
 }
 
 // OpenURL opens a link with xdg-open.
-func (n *Native) OpenURL(u string) error { return exec.Command("xdg-open", u).Start() }
+func (n *Native) OpenURL(u string) error {
+	if os.Getenv("RABAI_NO_OPEN") != "" { // automated testing
+		return nil
+	}
+	return exec.Command("xdg-open", u).Start()
+}
 
 // Reveal opens the containing folder.
 func (n *Native) Reveal(path string) error {
