@@ -76,6 +76,36 @@ function buildChat(id, title, updated, nodes, opts = {}) {
   return { id, title, created: updated, updated, messages, pinned: !!opts.pinned, modelName: "Qwen3 0.6B" };
 }
 
+const FILES_REPLY = `Here's a simple landing page for your bakery:
+
+\`\`\`html bakery-landing-page-with-menu-and-contact-form.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sunrise Bakery</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><h1>Sunrise Bakery</h1><p>Fresh bread every morning since 1987.</p></header>
+  <main>
+    <section id="menu"><h2>Today's menu</h2><ul><li>Sourdough loaf</li><li>Cinnamon rolls</li><li>Croissants</li></ul></section>
+  </main>
+</body>
+</html>
+\`\`\`
+
+And the menu prices:
+
+\`\`\`csv menu.csv
+item,price
+Sourdough loaf,6.50
+Cinnamon rolls,3.25
+Croissants,2.75
+\`\`\`
+
+Open the HTML file in your browser to see the page.`;
+
 async function seed(page) {
   const now = Date.now();
   const day = 86400000;
@@ -110,7 +140,11 @@ async function seed(page) {
     ] }),
     msg("p4", "p3", "assistant", "The recording sounds calm, and the video shows a lovely snowy path.", { model: "Qwen3 0.6B", status: "done", stats: { tps: 9.1, n: 40 } }),
   ]);
-  const chats = [showcase, pictures];
+  const files = buildChat("files", "Landing page as an HTML file", now - 0.07 * day, [
+    msg("f1", "root", "user", "Make me a simple landing page for my bakery as an HTML file, plus a CSV of the menu prices"),
+    msg("f2", "f1", "assistant", FILES_REPLY, { model: "Qwen3 0.6B", status: "done", wantFile: true, stats: { tps: 9.4, n: 380 } }),
+  ]);
+  const chats = [showcase, pictures, files];
   const titles = [
     "Plan a weekend trip to the coast with a tight budget and a dog",
     "Fix my Python import error",
@@ -208,7 +242,7 @@ async function audit(page, label) {
 }
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] });
   const sizes = [
     ["laptop", 1366, 768],
     ["fullhd", 1920, 1080],
@@ -301,6 +335,23 @@ async function audit(page, label) {
       await page.locator(".menu .menu-item", { hasText: "Create image" }).click().catch(() => {});
       await shot("07d-image-mode");
       await page.locator(".image-pill .pill-x").click().catch(() => {});
+      // files in a reply
+      if (sizeName === "narrow") await page.getByRole("button", { name: "Open sidebar" }).click();
+      await page.locator(".chat-link", { hasText: "Landing page" }).click();
+      await page.waitForSelector(".file-block");
+      await page.locator("#content").evaluate((c) => (c.scrollTop = 0));
+      await shot("07e-files");
+      if (sizeName !== "narrow") {
+        await page.locator(".chat-item", { hasText: "Landing page" }).hover();
+        await shot("07f-sidebar-hover");
+      }
+      // voice typing
+      await page.getByRole("button", { name: "Dictate" }).click();
+      await page.waitForSelector(".dict-bar:not([hidden]), .modal", { timeout: 15000 });
+      await page.waitForTimeout(1200);
+      await shot("07g-voice");
+      if (await page.locator(".modal").count()) await page.keyboard.press("Escape");
+      else await page.getByRole("button", { name: "Cancel dictation" }).click();
       if (sizeName === "narrow") {
         await ctx.close();
         continue;

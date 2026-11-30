@@ -52,14 +52,14 @@ function seg(options, value, onChange, label) {
   return wrap;
 }
 
-function slider({ min, max, step, value, def, fmt = (v) => v, onChange, label }) {
+function slider({ min, max, step, value, def, fmt = (v) => v, onChange, label, defLabel = "Model" }) {
   const val = h("span", { class: "slider-val" });
   const input = h("input", { type: "range", min, max, step, "aria-label": label });
   const reset = h("button", { type: "button", class: "link-btn", text: "Default" });
   const paint = (v) => {
     const isDef = v === null || v === undefined;
     input.value = isDef ? def : v;
-    val.textContent = isDef ? "Model" : fmt(Number(v));
+    val.textContent = isDef ? defLabel : fmt(Number(v));
     reset.hidden = isDef;
   };
   input.addEventListener("input", () => {
@@ -299,7 +299,7 @@ const PANELS = {
       );
     }
     out.push(
-      row("Language", "Choose one if you always speak the same language; automatic works for most people", select([["", "Detect automatically"], ["en", "English"], ["es", "Spanish"], ["fr", "French"], ["de", "German"], ["it", "Italian"], ["pt", "Portuguese"], ["nl", "Dutch"], ["ru", "Russian"], ["zh", "Chinese"], ["ja", "Japanese"], ["ko", "Korean"], ["ar", "Arabic"], ["hi", "Hindi"], ["tr", "Turkish"], ["pl", "Polish"], ["vi", "Vietnamese"]], S.settings.dictation?.language || "", (v) => set((s) => (s.dictation.language = v)), "Dictation language")),
+      row("Language", "Choose one if you always speak the same language; automatic works for most people", select([["", "Automatic"], ["en", "English"], ["es", "Spanish"], ["fr", "French"], ["de", "German"], ["it", "Italian"], ["pt", "Portuguese"], ["nl", "Dutch"], ["ru", "Russian"], ["zh", "Chinese"], ["ja", "Japanese"], ["ko", "Korean"], ["ar", "Arabic"], ["hi", "Hindi"], ["tr", "Turkish"], ["pl", "Polish"], ["vi", "Vietnamese"]], S.settings.dictation?.language || "", (v) => set((s) => (s.dictation.language = v)), "Dictation language")),
     );
     out.push(h("h3", { text: "Read aloud", style: "margin-top:24px" }));
     if (!synth) {
@@ -310,7 +310,7 @@ const PANELS = {
     if (!voices.length) synth.addEventListener?.("voiceschanged", () => voiceSel.replaceWith(select([["", "System default"], ...synth.getVoices().map((v) => [v.name, `${v.name} (${v.lang})`])], S.settings.voice.name, (v) => set((s) => (s.voice.name = v)), "Voice")), { once: true });
     out.push(
       row("Voice", "Voices installed in Windows", voiceSel),
-      row("Speed", null, slider({ min: 0.5, max: 2, step: 0.1, value: S.settings.voice.rate === 1 ? null : S.settings.voice.rate, def: 1, fmt: (v) => v.toFixed(1) + "×", label: "Speech speed", onChange: (v) => set((s) => (s.voice.rate = v ?? 1)) })),
+      row("Speed", null, slider({ min: 0.5, max: 2, step: 0.1, value: S.settings.voice.rate === 1 ? null : S.settings.voice.rate, def: 1, fmt: (v) => v.toFixed(1) + "×", defLabel: "1.0×", label: "Speech speed", onChange: (v) => set((s) => (s.voice.rate = v ?? 1)) })),
       row("Try it", null, h("button", { type: "button", class: "btn btn-secondary sm", onclick: () => { synth.cancel(); const u = new SpeechSynthesisUtterance("Hi! This is how I sound when I read replies aloud."); const v = synth.getVoices().find((x) => x.name === S.settings.voice.name); if (v) u.voice = v; u.rate = S.settings.voice.rate || 1; synth.speak(u); } }, h("span", { html: icon("volume-2", 16) }), "Play sample")),
     );
     return out;

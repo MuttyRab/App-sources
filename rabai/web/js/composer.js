@@ -59,6 +59,7 @@ export function buildComposer() {
   );
   installDragDrop();
   on("generating", update);
+  on("chat-opened", syncDraft);
   on("caps", update);
   on("settings", update);
   on("engine", update);
@@ -204,15 +205,41 @@ function onSendClick() {
 
 function submit() {
   if (!canSend()) return;
-  const text = ta.value.trim();
+  const raw = ta.value;
+  const kept = attachments;
+  const text = raw.trim();
   const atts = attachments.map(({ loading, ...a }) => a);
-  if (send({ text, attachments: atts, image: imageMode ? { size: imageMode.size } : null })) {
-    ta.value = "";
-    attachments = [];
-    renderChips();
-    autosize();
-    update();
+  // Empty the box first: sending can open a new chat, which swaps drafts.
+  ta.value = "";
+  attachments = [];
+  if (!send({ text, attachments: atts, image: imageMode ? { size: imageMode.size } : null })) {
+    ta.value = raw;
+    attachments = kept;
   }
+  renderChips();
+  autosize();
+  update();
+}
+
+// ---------- drafts ----------
+// Each chat keeps its own unsent text and attachments, as in ChatGPT.
+
+const drafts = new Map();
+let draftKey = "new";
+
+function syncDraft() {
+  const key = S.chat?.id || "new";
+  if (key === draftKey || !ta) return;
+  if (ta.value.trim() || attachments.length) drafts.set(draftKey, { text: ta.value, attachments });
+  else drafts.delete(draftKey);
+  draftKey = key;
+  const d = drafts.get(key);
+  drafts.delete(key);
+  ta.value = d?.text || "";
+  attachments = d?.attachments || [];
+  renderChips();
+  autosize();
+  update();
 }
 
 // ---------- attachments ----------

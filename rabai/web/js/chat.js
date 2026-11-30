@@ -810,7 +810,7 @@ function placeCaret(md) {
 }
 
 // "give me this as an HTML file", "a downloadable CSV", "save it as notes.md"
-const WANTS_FILE = /(\b(?:as|in|into|to|inside)\s+(?:an?\s+|one\s+|the\s+|separate\s+|single\s+|its\s+own\s+)?(?:[\w.+#-]+\s+){0,2}files?\b)|\bdownload(?:able)?\b|\b(?:html|css|js|javascript|python|py|csv|json|text|txt|markdown|md|svg|xml|sql|bash|powershell|batch|yaml)\s+files?\b|\bsave\s+(?:it|this|that)\s+as\b|\b[\w-]+\.(?:html?|css|js|py|csv|json|txt|md|svg|xml|sql|sh|ps1|yaml|yml)\b/i;
+const WANTS_FILE = /(\b(?:as|in|into|to|inside)\s+(?:an?\s+|one\s+|the\s+|separate\s+|single\s+|its\s+own\s+)?(?:[\w.+#-]+\s+){0,2}files?\b)|\bdownloadable\b|\b(?:can|to|let me)\s+download\s+(?:it|this|that|them|the\s+(?:file|code|page|script))\b|\b(?:html|css|js|javascript|python|py|csv|json|text|txt|markdown|md|svg|xml|sql|bash|powershell|batch|yaml)\s+files?\b|\bsave\s+(?:it|this|that)\s+as\b|\b[\w-]+\.(?:html?|css|js|py|csv|json|txt|md|svg|xml|sql|sh|ps1|yaml|yml)\b/i;
 
 const VISUAL_HINT = /\b(looks? like|visuali[sz]e|pictures?|images?|photos?|draw|drawing|paint|sketch|illustrat\w*|render|design|logo|icon|poster|wallpaper|art(?:work)?|show me|imagine|portrait|scene|cartoon|anime|comic|sticker|meme)\b/i;
 

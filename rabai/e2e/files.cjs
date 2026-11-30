@@ -102,9 +102,11 @@ console.log("hi");
     msg("u1", "root", "user", "Make me a hello world page as an HTML file"),
     msg("a1", "u1", "assistant", REPLY, { model: "Qwen3 0.6B", status: "done", wantFile: true, stats: { tps: 9, n: 120 } }),
   ]);
-  await page.evaluate(async (c) => {
-    await fetch("/api/chats/" + c.id, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(c) });
-  }, chat);
+  const other = buildChat("other", "Other chat", [msg("o1", "root", "user", "Hi"), msg("o2", "o1", "assistant", "Hello!", { status: "done" })]);
+  for (const c of [other, chat])
+    await page.evaluate(async (c) => {
+      await fetch("/api/chats/" + c.id, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(c) });
+    }, c);
   await page.reload();
   await page.locator(".chat-item", { hasText: "Hello page" }).first().click();
   await page.waitForSelector(".turn.assistant .file-block", { timeout: 15000 });
@@ -140,6 +142,17 @@ console.log("hi");
   await page.getByRole("button", { name: "Open index.html" }).click();
   await page.waitForTimeout(500);
   check("the Open button works", !(await page.locator(".toast.error").count()));
+
+  // Each chat keeps its own draft.
+  await page.locator("#composer-input").fill("half-written question");
+  await page.locator(".chat-item", { hasText: "Other chat" }).first().click();
+  await page.waitForTimeout(500);
+  const fresh = await page.locator("#composer-input").inputValue();
+  await page.locator(".chat-item", { hasText: "Hello page" }).first().click();
+  await page.waitForTimeout(500);
+  const back = await page.locator("#composer-input").inputValue();
+  check("drafts stay with their chat", fresh === "" && back === "half-written question", JSON.stringify([fresh, back]));
+  await page.locator("#composer-input").fill("");
 
   // Dark theme and a narrow window.
   await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));

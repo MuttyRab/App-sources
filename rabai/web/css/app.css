@@ -181,7 +181,7 @@ kbd { font: 12px var(--font); }
 .chat-item.active { background: var(--side-active); }
 .chat-link { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 6px; padding: 0 10px; text-align: left; color: var(--text); border-radius: 10px; }
 .chat-title { overflow: hidden; white-space: nowrap; flex: 1; min-width: 0; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
-.chat-item:hover .chat-title, .chat-item.active .chat-title, .chat-item.menu-open .chat-title { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
+.chat-item:hover .chat-title, .chat-item.active .chat-title, .chat-item.menu-open .chat-title { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 60px), transparent calc(100% - 30px)); mask-image: linear-gradient(to right, #000 calc(100% - 60px), transparent calc(100% - 30px)); }
 .chat-item .chat-more { opacity: 0; position: absolute; right: 4px; top: 3px; width: 30px; height: 30px; }
 .chat-item:hover .chat-more, .chat-item.active .chat-more, .chat-item.menu-open .chat-more, .chat-more:focus-visible { opacity: 1; }
 .chat-item .pin-mark { color: var(--text-3); flex: none; }
