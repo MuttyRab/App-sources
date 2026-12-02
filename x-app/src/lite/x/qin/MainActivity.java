@@ -77,7 +77,7 @@ import java.util.regex.Pattern;
  * Carries over the Code app's wrapper features; see x-app/README.md.
  */
 public class MainActivity extends Activity {
-    static final String VERSION = "1.1";
+    static final String VERSION = "1.2";
     static final int ICON = 0x7F020001; // R.drawable.ic_fg, written by tools/mkres.py
     static final String HOME = "https://x.com/home";
     private static final int REQ_FILE = 7;
