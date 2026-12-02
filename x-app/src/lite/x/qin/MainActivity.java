@@ -77,7 +77,7 @@ import java.util.regex.Pattern;
  * Carries over the Code app's wrapper features; see x-app/README.md.
  */
 public class MainActivity extends Activity {
-    static final String VERSION = "1.0";
+    static final String VERSION = "1.1";
     static final int ICON = 0x7F020001; // R.drawable.ic_fg, written by tools/mkres.py
     static final String HOME = "https://x.com/home";
     private static final int REQ_FILE = 7;
@@ -103,6 +103,7 @@ public class MainActivity extends Activity {
     private TextView errorView;
     private TextView pill;
     private View customView;
+    private WebView popup; // Google or Apple sign-in window, shown over X
     private WebChromeClient.CustomViewCallback customCb;
     private ValueCallback<Uri[]> fileCb;
     private ConnectivityManager.NetworkCallback netCb;
@@ -490,48 +491,22 @@ public class MainActivity extends Activity {
             return Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
         }
 
-        /** X opens outside links in a new tab. Catch the address and send it to the
-         *  phone's browser, so the X page underneath stays exactly where it was. */
+        /** X opens outside links in a new tab: those go to the phone's browser so the
+         *  X page underneath stays where it was. Google and Apple sign-in windows open
+         *  on top of X instead, like a browser pop-up, so they can hand the sign-in
+         *  back to the X page that opened them. */
         @Override
         public boolean onCreateWindow(WebView v, boolean dialog, boolean gesture, android.os.Message msg) {
-            final WebView catcher = new WebView(MainActivity.this);
-            catcher.setWebViewClient(new WebViewClient() {
-                boolean done;
-
-                private void take(String url) {
-                    if (done || url == null || url.startsWith("about:")) return;
-                    done = true;
-                    Uri u = Uri.parse(url);
-                    if ("accounts.google.com".equals(u.getHost())) {
-                        toast("Google sign-in doesn't work inside apps. Sign in with your username and password.");
-                    } else if (isX(u) && web != null) {
-                        web.loadUrl(normalize(u).toString());
-                    } else if (!route(u)) {
-                        openExternal(u);
-                    }
-                    ui.post(new Runnable() {
-                        public void run() {
-                            catcher.destroy();
-                        }
-                    });
-                }
-
-                @Override
-                public boolean shouldOverrideUrlLoading(WebView w, WebResourceRequest r) {
-                    take(r.getUrl().toString());
-                    return true;
-                }
-
-                @Override
-                public void onPageStarted(WebView w, String url, Bitmap f) {
-                    take(url);
-                    w.stopLoading();
-                }
-            });
+            WebView w = makePopup(true);
             WebView.WebViewTransport t = (WebView.WebViewTransport) msg.obj;
-            t.setWebView(catcher);
+            t.setWebView(w);
             msg.sendToTarget();
             return true;
+        }
+
+        @Override
+        public void onCloseWindow(WebView w) {
+            if (w == popup) closePopup();
         }
 
         @Override
@@ -621,7 +596,17 @@ public class MainActivity extends Activity {
         String h = u.getHost();
         if (h == null || !("https".equals(s) || "http".equals(s))) return false;
         return isX(u) || is(h, "twimg.com") || is(h, "periscope.tv") || is(h, "pscp.tv")
-                || h.equals("accounts.google.com") || h.equals("appleid.apple.com") || is(h, "arkoselabs.com");
+                || is(h, "arkoselabs.com");
+    }
+
+    /** Google and Apple pages used while signing in with them. */
+    static boolean isSignIn(Uri u) {
+        String h = u.getHost();
+        String s = u.getScheme();
+        if (h == null || !("https".equals(s) || "http".equals(s))) return false;
+        return h.matches("(.+\\.)?google(\\.[a-z]{2,3}){1,2}") || h.equals("accounts.youtube.com")
+                || is(h, "gstatic.com") || is(h, "googleusercontent.com")
+                || h.equals("appleid.apple.com") || h.equals("idmsa.apple.com") || is(h, "cdn-apple.com");
     }
 
     /** twitter.com, mobile.x.com and www.x.com all become https://x.com. */
@@ -640,6 +625,15 @@ public class MainActivity extends Activity {
         String s = u.getScheme();
         if (s == null) return false;
         if ("http".equals(s) || "https".equals(s)) {
+            if ("accounts.google.com".equals(u.getHost()) || "appleid.apple.com".equals(u.getHost())) {
+                // X's "Sign in with Google" can also move the whole page to Google.
+                WebView w = makePopup(false);
+                PopupClient c = (PopupClient) w.getTag();
+                c.decided = true;
+                showPopup(w);
+                w.loadUrl(u.toString());
+                return true;
+            }
             if (isInternal(u)) {
                 Uri n = normalize(u);
                 if (!n.equals(u)) {
@@ -748,6 +742,114 @@ public class MainActivity extends Activity {
         }
     }
 
+    // ------------------------------------------------------------------ sign-in window
+
+    /** The phone's Chrome identity without the "in-app web view" marks, which Google
+     *  uses to refuse sign-in inside apps. Used only by the sign-in window. */
+    private String browserUA() {
+        String ua = WebSettings.getDefaultUserAgent(this);
+        return ua.replace("; wv)", ")").replaceAll("Version/[0-9.]+ ", "");
+    }
+
+    private class PopupClient extends WebViewClient {
+        final boolean opener;
+        boolean decided;
+
+        PopupClient(boolean opener) {
+            this.opener = opener;
+        }
+
+        /** Returns true when the address was handled outside this window. */
+        boolean handle(WebView w, Uri u) {
+            String s = u.getScheme();
+            if (s == null || s.equals("about") || s.equals("data") || s.equals("blob") || s.equals("javascript")) {
+                return false;
+            }
+            if (isSignIn(u)) {
+                if (!decided) {
+                    decided = true;
+                    showPopup(w);
+                }
+                return false;
+            }
+            if (isX(u)) {
+                if (decided && opener) return false; // part of the hand-back to X
+                if (popup == w) closePopup();
+                else discard(w);
+                if (web != null) web.loadUrl(normalize(u).toString());
+                return true;
+            }
+            // An ordinary outside link that X opened in a new tab.
+            if (popup == w) closePopup();
+            else discard(w);
+            if (!route(u)) openExternal(u);
+            return true;
+        }
+
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView w, WebResourceRequest r) {
+            if (!r.isForMainFrame()) return false;
+            return handle(w, r.getUrl());
+        }
+
+        @Override
+        public void onPageStarted(WebView w, String url, Bitmap f) {
+            if (!decided && url != null && handle(w, Uri.parse(url))) w.stopLoading();
+        }
+    }
+
+    private WebView makePopup(boolean opener) {
+        WebView w = new WebView(this);
+        w.setBackgroundColor(Color.WHITE);
+        WebSettings s = w.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setSupportMultipleWindows(false);
+        s.setSupportZoom(false);
+        s.setUseWideViewPort(true);
+        s.setLoadWithOverviewMode(true);
+        s.setAllowFileAccess(false);
+        s.setTextZoom(textZoom());
+        s.setUserAgentString(browserUA());
+        CookieManager.getInstance().setAcceptThirdPartyCookies(w, true);
+        PopupClient c = new PopupClient(opener);
+        w.setTag(c);
+        w.setWebViewClient(c);
+        w.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onCloseWindow(WebView v) {
+                if (v == popup) closePopup();
+            }
+        });
+        return w;
+    }
+
+    private void showPopup(WebView w) {
+        if (popup == w) return;
+        if (popup != null) closePopup();
+        popup = w;
+        root.addView(w, new FrameLayout.LayoutParams(-1, -1));
+        bar.bringToFront();
+        w.requestFocus();
+    }
+
+    private void closePopup() {
+        final WebView w = popup;
+        if (w == null) return;
+        popup = null;
+        root.removeView(w);
+        discard(w);
+        if (web != null) web.requestFocus();
+    }
+
+    private void discard(final WebView w) {
+        ui.post(new Runnable() {
+            public void run() {
+                w.destroy();
+            }
+        });
+    }
+
     // ------------------------------------------------------------------ back & keys
 
     @Override
@@ -791,6 +893,11 @@ public class MainActivity extends Activity {
     private void goBack() {
         if (customView != null) {
             exitVideo();
+            return;
+        }
+        if (popup != null) {
+            if (popup.canGoBack()) popup.goBack();
+            else closePopup();
             return;
         }
         if (web == null) {

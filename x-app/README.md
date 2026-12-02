@@ -40,6 +40,10 @@ layer (`#layers`) or anything with a menu, dialog, listbox or presentation role.
 - Alerts for new notifications while the app is in the background, read from the
   unread count X shows in its tab title (checked about once a minute; needs
   "Keep loaded in background").
+- Sign in with Google or Apple (1.1): their sign-in opens in a window over X that
+  presents itself to Google as the phone's regular Chrome (the "in-app" mark is
+  removed only in that window), then hands the sign-in back to X. Google can
+  still refuse if it detects the app another way.
 - Go to… accepts @name, an x.com link, or search words.
 
 ## Not carried over (claude.ai only)
