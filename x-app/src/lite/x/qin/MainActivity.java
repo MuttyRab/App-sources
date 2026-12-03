@@ -77,7 +77,7 @@ import java.util.regex.Pattern;
  * Carries over the Code app's wrapper features; see x-app/README.md.
  */
 public class MainActivity extends Activity {
-    static final String VERSION = "1.2";
+    static final String VERSION = "1.3";
     static final int ICON = 0x7F020001; // R.drawable.ic_fg, written by tools/mkres.py
     static final String HOME = "https://x.com/home";
     private static final int REQ_FILE = 7;
@@ -87,7 +87,7 @@ public class MainActivity extends Activity {
     private static final int[] WIDTHS = {0, 320, 360, 400};
     private static final String[] WIDTH_LABELS = {
             "Phone's display size (largest, recommended)", "320 px (smaller)", "360 px (small)", "400 px (smallest)"};
-    private static final int[] TEXT = {0, 85, 100, 115, 130, 150, 175};
+    private static final int[] TEXT = {60, 70, 85, 100, 115, 130, 150, 0};
 
     // Ad and analytics hosts that the X site works fine without.
     private static final String[] TRACKERS = {
@@ -338,6 +338,8 @@ public class MainActivity extends Activity {
             JSONObject cfg = new JSONObject();
             cfg.put("width", prefs.getInt("w", 0));
             cfg.put("smooth", prefs.getBoolean("smooth", true));
+            cfg.put("textZoom", web.getSettings().getTextZoom());
+            cfg.put("fontScale", getResources().getConfiguration().fontScale);
             web.evaluateJavascript("window.__xqCfg=" + cfg + ";window.__xqVer='" + VERSION + "';" + pageJs, null);
         } catch (Exception ignored) {
         }
@@ -1126,15 +1128,16 @@ public class MainActivity extends Activity {
 
     private void pickText() {
         final String[] labels = new String[TEXT.length];
-        int cur = prefs.getInt("zoom", 0), sel = 0;
+        int cur = prefs.getInt("zoom2", 100), sel = 0;
         for (int i = 0; i < TEXT.length; i++) {
-            labels[i] = TEXT[i] == 0 ? "Follow phone's font size (" + systemTextZoom() + "%)" : TEXT[i] + "%";
+            labels[i] = TEXT[i] == 0 ? "Follow phone's font size (" + systemTextZoom() + "%)"
+                    : TEXT[i] + "%" + (TEXT[i] == 100 ? " (X's normal size, recommended)" : "");
             if (TEXT[i] == cur) sel = i;
         }
         new AlertDialog.Builder(this).setTitle("Text size")
                 .setSingleChoiceItems(labels, sel, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int which) {
-                        prefs.edit().putInt("zoom", TEXT[which]).apply();
+                        prefs.edit().putInt("zoom2", TEXT[which]).apply();
                         applySettings();
                         d.dismiss();
                     }
@@ -1159,7 +1162,7 @@ public class MainActivity extends Activity {
     }
 
     private int textZoom() {
-        int z = prefs.getInt("zoom", 0);
+        int z = prefs.getInt("zoom2", 100);
         return z == 0 ? systemTextZoom() : z;
     }
 

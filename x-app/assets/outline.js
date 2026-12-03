@@ -47,7 +47,7 @@
     ' dpr=' + devicePixelRatio + ' helper=' + (typeof W.__xqApply) +
     ' ua=' + (navigator.userAgent.match(/Chrome\/[0-9.]+/) || ['?'])[0] +
     '\npage: scrollY=' + Math.round(scrollY) + ' docH=' + de.scrollHeight + ' docW=' + de.scrollWidth +
-    ' htmlOverflow=' + getComputedStyle(de).overflow + ' bodyOverflow=' + bs.overflow + ' bodyH=' + bs.height +
+    ' htmlOverflow=' + getComputedStyle(de).overflow + ' bodyOverflow=' + bs.overflow + ' bodyH=' + bs.height + ' htmlFont=' + getComputedStyle(de).fontSize +
     ' viewport=' + (vm ? vm.getAttribute('content') : 'none') + ' cfg=' + JSON.stringify(W.__xqCfg || null) +
     '\n' + out.join('\n');
 })()
