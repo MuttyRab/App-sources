@@ -27,6 +27,6 @@ cp -r base/. "$OUT/apk/"
 java -cp "$CP" org.jf.smali.Main a -o "$OUT/apk/classes.dex" --api 26 smali
 python3 -I tools/zipapk.py "$OUT/unsigned.apk" "$OUT/apk"
 javac -nowarn -cp "$SDK/apksig-2.3.0.jar" -d "$OUT/tools" tools/Sign.java
-java -cp "$OUT/tools:$SDK/apksig-2.3.0.jar" Sign "${CODE_KEYSTORE:?}" "${CODE_KEYPASS:?}" "${CODE_KEYALIAS:-codeapp}" \
+java --add-exports java.base/sun.security.x509=ALL-UNNAMED --add-exports java.base/sun.security.pkcs=ALL-UNNAMED --add-exports java.base/sun.security.util=ALL-UNNAMED -cp "$OUT/tools:$SDK/apksig-2.3.0.jar" Sign "${CODE_KEYSTORE:?}" "${CODE_KEYPASS:?}" "${CODE_KEYALIAS:-codeapp}" \
   "$OUT/unsigned.apk" ../Code-F21Pro.apk
 echo "Built Code-F21Pro.apk $(cat version.txt)"
