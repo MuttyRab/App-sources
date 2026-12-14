@@ -6,6 +6,8 @@ import BavaKama.Geneivah
 import BavaKama.Chovel
 import BavaKama.Contradictions
 import BavaKama.Arguments
+import BavaKama.Refs.Faults
+import BavaKama.Refs.Text
 
 /-!
 # Audit
@@ -92,3 +94,36 @@ open BavaKama
 #print axioms Arguments.KimLei.pays_iff_not_capital
 #print axioms Arguments.Baalut.four_or_five_iff_still_victims
 #print axioms Arguments.Holech.mustGo_iff_perutah_of_principal
+
+-- Verse-reference audit (LEXIFINA.md)
+#print axioms Refs.book_count
+#print axioms Refs.chapter_count
+#print axioms Refs.verse_count
+#print axioms Refs.cite_count
+#print axioms Refs.cites_by_perek
+#print axioms Refs.prose_count
+#print axioms Refs.all_parsed
+#print axioms Refs.perek1_ok
+#print axioms Refs.perek2_ok
+#print axioms Refs.perek3_ok
+#print axioms Refs.perek4_ok
+#print axioms Refs.perek5_ok
+#print axioms Refs.perek6_ok
+#print axioms Refs.perek7_ok
+#print axioms Refs.perek8_ok
+#print axioms Refs.perek9_ok
+#print axioms Refs.perek10_ok
+#print axioms Refs.prose_ok
+#print axioms Refs.faults
+#print axioms Refs.none_missing
+#print axioms Refs.numerals
+#print axioms Refs.decalogue_exodus
+#print axioms Refs.decalogue_deuteronomy
+#print axioms Refs.decalogue_deuteronomy'
+#print axioms Refs.misquote_87a
+#print axioms Refs.outside_92b
+#print axioms Refs.numeral_101b
+#print axioms Refs.variant_103b
+#print axioms Refs.variant_119a
+#print axioms Refs.Text.order_3_7
+#print axioms Refs.Text.figure_4_5

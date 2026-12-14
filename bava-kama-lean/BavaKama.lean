@@ -8,4 +8,6 @@ import BavaKama.Chovel
 import BavaKama.Consistency
 import BavaKama.Contradictions
 import BavaKama.Arguments
+import BavaKama.Refs.Faults
+import BavaKama.Refs.Text
 import BavaKama.Audit
