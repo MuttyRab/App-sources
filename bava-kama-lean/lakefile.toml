@@ -1,0 +1,10 @@
+name = "BavaKama"
+version = "0.1.0"
+defaultTargets = ["BavaKama", "bavakama"]
+
+[[lean_lib]]
+name = "BavaKama"
+
+[[lean_exe]]
+name = "bavakama"
+root = "Main"
