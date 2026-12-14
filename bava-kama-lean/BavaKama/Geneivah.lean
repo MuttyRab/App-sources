@@ -1,7 +1,7 @@
 import BavaKama.Basic
 
 /-!
-# Theft: double payment, and four and five (Mishnah 7:1–7:3)
+# Theft: double payment, and four and five (Mishnah 7:1–7:4)
 
 > מרובה מדת תשלומי כפל ממדת תשלומי ארבעה וחמשה, שמדת תשלומי כפל נוהגת בין בדבר שיש בו
 > רוח חיים ובין בדבר שאין בו רוח חיים, ומדת תשלומי ארבעה וחמשה אינה נוהגת אלא בשור ושה

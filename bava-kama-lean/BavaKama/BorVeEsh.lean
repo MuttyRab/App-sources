@@ -1,7 +1,7 @@
 import BavaKama.Basic
 
 /-!
-# The pit and fire (Mishnah 5:5–5:7, chapter 6)
+# The pit and fire (Mishnah 5:5–5:7, 6:4–6:5)
 -/
 
 namespace BavaKama.Bor
@@ -17,8 +17,9 @@ inductive Victim where
   deriving DecidableEq, Repr
 
 /-- The pit's owner is liable when an animal dies in a pit deep enough to kill: ten
-handbreadths (Mishnah 5:5). Not for a person, not for vessels: שור ולא אדם, חמור ולא כלים
-(Mishnah 5:7). -/
+handbreadths (Mishnah 5:5). Not for vessels: חייב על הבהמה ופטור על הכלים (Mishnah 5:6). Not
+for a person: the Mishnah does not say so; the Gemara (54a) learns both exemptions from the
+verse: שור ולא אדם, חמור ולא כלים. -/
 def liableForDeath : Victim → Nat → Bool
   | .adam, _ => false
   | .kelim, _ => false
@@ -79,7 +80,7 @@ inductive Opinion where
   deriving DecidableEq, Repr
 
 /-- המדליק את הגדיש והיו בו כלים ודלקו — רבי יהודה אומר: ישלם מה שבתוכו, וחכמים אומרים:
-אינו משלם אלא גדיש של חטין או של שעורים (Mishnah, chapter 6). `asGrain` is what the stack would
+אינו משלם אלא גדיש של חטין או של שעורים (Mishnah 6:5). `asGrain` is what the stack would
 be worth if the space the goods took were wheat or barley. -/
 def stackPayment (op : Opinion) (stackValue goodsValue asGrain : Zuz) : Zuz :=
   match op with

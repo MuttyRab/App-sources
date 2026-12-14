@@ -65,14 +65,15 @@ def main : IO Unit := do
   IO.println ""
   IO.println "Mishnah 2:5: kal va-chomer and dayo (share of the loss / days)"
   let k := KalVachomer.kerenBireshutHanizak
-  let m := KalVachomer.miriam
   IO.println s!"  keren in the victim's domain: sages {showRat k.chachamim}, R. Tarfon {showRat k.rabbiTarfon}"
-  IO.println s!"  Miriam: sages {showRat m.chachamim}, R. Tarfon {showRat m.rabbiTarfon}"
+  IO.println s!"  Miriam, each reading the verse his own way: sages {showRat KalVachomer.miriamChachamim.chachamim}, R. Tarfon {showRat KalVachomer.miriamTarfon.rabbiTarfon}"
+  IO.println s!"  Miriam, R. Tarfon's rule with the sages' reading: {showRat KalVachomer.miriamChachamim.rabbiTarfon} days"
+  IO.println s!"  keren from regel, sages: dayo capped at keren (K) {showRat KalVachomer.readingK.chachamim}, at regel (S) {showRat KalVachomer.readingS.chachamim}"
   IO.println ""
   IO.println "Mishnah 2:4: three gorings on one day"
   IO.println s!"  mu'ad for R. Meir: {yesNo (Shor.muadRabbiMeir [7, 7, 7])}; for R. Yehuda: {yesNo (Shor.muadRabbiYehuda [7, 7, 7])}"
   IO.println ""
-  IO.println "Mishnah 7:1-7:3: multiple of the value a thief pays"
+  IO.println "Mishnah 7:1-7:4: multiple of the value a thief pays"
   let thefts : List (String × Geneivah.Theft) :=
     [ ("a vessel", { item := .inanimate }),
       ("an ox, slaughtered", { item := .shor, slaughteredOrSold := true }),
@@ -85,7 +86,15 @@ def main : IO Unit := do
   for (label, t) in thefts do
     IO.println s!"  {label}: {Geneivah.multiple t}x"
   IO.println ""
-  IO.println "Mishnah 5:5, 5:7: an ox falls into a pit"
+  IO.println "Mishnah 5:5-5:6 (a person: Gemara 54a): an ox falls into a pit"
   for depth in [9, 10] do
     IO.println s!"  {depth} handbreadths deep, ox dies: liable {yesNo (Bor.liableForDeath .shor depth)}"
   IO.println s!"  a person dies: liable {yesNo (Bor.liableForDeath .adam 20)}; vessels break: liable {yesNo (Bor.liableForDeath .kelim 20)}"
+  IO.println ""
+  IO.println "Mishnah 3:8: a mu'ad did 60 to a tam, the tam did 100 to it (positive: the mu'ad's owner pays)"
+  IO.println s!"  the Mishnah's rule (Rashi): {showRat (Arguments.Mutar.mishnahRule 1 (1 / 2) 60 100)}; each pays his own rate, then set off: {showRat (Arguments.Mutar.setOffDebts 1 (1 / 2) 60 100)}"
+  IO.println ""
+  IO.println "Mishnah 4:1, R. Shimon: shares in an ox worth 200 after each goring"
+  for shares in [Arguments.NagachArbaah.afterOne, Arguments.NagachArbaah.afterTwo, Arguments.NagachArbaah.afterThree] do
+    IO.println s!"  {shares.map showRat}"
+

@@ -5,4 +5,7 @@ import BavaKama.KalVachomer
 import BavaKama.BorVeEsh
 import BavaKama.Geneivah
 import BavaKama.Chovel
+import BavaKama.Consistency
+import BavaKama.Contradictions
+import BavaKama.Arguments
 import BavaKama.Audit

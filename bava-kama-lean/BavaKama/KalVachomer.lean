@@ -115,9 +115,14 @@ gives half everywhere. -/
 def kerenBireshutHanizak : Argument :=
   { conclusion := 1, source := 1 / 2, baseline := 1 / 2 }
 
-/-- Miriam: fourteen days a fortiori, learned from the seven of a father's rebuke, with
-nothing known otherwise. -/
-def miriam : Argument :=
+/-- Miriam as the sages read the verse (25a): the seven days of the Divine rebuke are written
+(תסגר שבעת ימים), so seven is known without the argument. -/
+def miriamChachamim : Argument :=
+  { conclusion := 14, source := 7, baseline := 7 }
+
+/-- Miriam as R. Tarfon reads it (25a): that verse is what teaches dayo (ההוא תסגר דדרשינן
+דיו הוא), so nothing is known without the argument: שבעה דשכינה לא כתיבי. -/
+def miriamTarfon : Argument :=
   { conclusion := 14, source := 7, baseline := 0 }
 
 theorem keren_chachamim : kerenBireshutHanizak.chachamim = 1 / 2 := by
@@ -127,16 +132,70 @@ theorem keren_rabbiTarfon : kerenBireshutHanizak.rabbiTarfon = 1 := by
   simp [kerenBireshutHanizak, Argument.rabbiTarfon, Argument.DayoDefeats, Argument.withDayo]
   grind
 
-/-- In Miriam's case both say seven days: dayo applies on every view. -/
-theorem miriam_seven_days : miriam.chachamim = 7 ∧ miriam.rabbiTarfon = 7 := by
-  simp [miriam, Argument.chachamim, Argument.rabbiTarfon, Argument.DayoDefeats,
-    Argument.withDayo]
+/-- Each side, reading the verse its own way, gets Miriam's seven days. -/
+theorem miriam_seven_days : miriamChachamim.chachamim = 7 ∧ miriamTarfon.rabbiTarfon = 7 := by
+  simp [miriamChachamim, miriamTarfon, Argument.chachamim, Argument.rabbiTarfon,
+    Argument.DayoDefeats, Argument.withDayo]
   grind
 
-/-- Keren is the case where dayo would defeat the argument; Miriam's is not. -/
+/-- For R. Tarfon, keren is a case where dayo would defeat the argument and Miriam is not:
+his distinction (היכא דמפריך קל וחומר). -/
 theorem defeats_keren_not_miriam :
-    kerenBireshutHanizak.DayoDefeats ∧ ¬ miriam.DayoDefeats := by
-  simp [kerenBireshutHanizak, miriam, Argument.DayoDefeats, Argument.withDayo]
+    kerenBireshutHanizak.DayoDefeats ∧ ¬ miriamTarfon.DayoDefeats := by
+  simp [kerenBireshutHanizak, miriamTarfon, Argument.DayoDefeats, Argument.withDayo]
+  grind
+
+/-- For the sages, Miriam is itself a case where dayo leaves the argument nothing to teach,
+and dayo still applies: their answer to R. Tarfon's distinction. -/
+theorem miriam_defeats_for_chachamim : miriamChachamim.DayoDefeats := by
+  simp [miriamChachamim, Argument.DayoDefeats, Argument.withDayo]
+  grind
+
+/-- R. Tarfon cannot accept the sages' reading of the verse: with it, his rule would give
+fourteen days against the written seven. Hence his reading of תסגר. -/
+theorem tarfon_needs_his_reading : miriamChachamim.rabbiTarfon = 14 := by
+  simp [miriamChachamim, Argument.rabbiTarfon, Argument.DayoDefeats, Argument.withDayo]
+  grind
+
+/-! ## The second argument: keren from regel
+
+> אמר להם: אני לא אדון קרן מקרן, אני אדון קרן מרגל: ומה במקום שהקל על השן ועל הרגל ברשות
+> הרבים — החמיר בקרן; מקום שהחמיר על השן ועל הרגל ברשות הניזק, אינו דין שנחמיר בקרן? אמרו לו:
+> דיו לבא מן הדין להיות כנדון: מה ברשות הרבים חצי נזק, אף ברשות הניזק חצי נזק.
+
+The first argument draws keren in the victim's domain from keren in the public domain (half).
+The second draws it from eating and walking in the victim's domain (full). What dayo caps the
+conclusion at depends on what "the case it is learned from" (הנדון) means:
+
+* reading S: the case the argument is drawn from. In the second argument that is eating and
+  walking in the victim's domain, full, so dayo caps at full and does nothing;
+* reading K: keren's own known measure, in the public domain: half, in both arguments.
+
+The sages' second answer caps at half ("מה ברשות הרבים חצי נזק"), so it holds under K and
+fails under S. Under K the two arguments are the same argument, and R. Tarfon's switch gains
+nothing; it does work only under S. The Gemara (24b–25a) does not take this up. -/
+
+/-- The second argument, with dayo capping at `cap`. -/
+def kerenMiregel (cap : Rat) : Argument :=
+  { conclusion := 1, source := cap, baseline := 1 / 2 }
+
+def readingS : Argument := kerenMiregel 1
+def readingK : Argument := kerenMiregel (1 / 2)
+
+/-- The sages' answer, half, comes out under K only. Under S their own rule gives full. -/
+theorem sages_answer_needs_K : readingK.chachamim = 1 / 2 ∧ readingS.chachamim = 1 := by
+  simp [readingK, readingS, kerenMiregel, Argument.chachamim, Argument.withDayo]
+  grind
+
+/-- Under K, the second argument is the first one. -/
+theorem K_second_is_first : readingK = kerenBireshutHanizak := by
+  simp [readingK, kerenMiregel, kerenBireshutHanizak]
+
+/-- R. Tarfon, as the Gemara explains him, gets full damages either way, so on the Gemara's
+account the second argument adds nothing to the first. -/
+theorem tarfon_either_reading : readingS.rabbiTarfon = 1 ∧ readingK.rabbiTarfon = 1 := by
+  simp [readingK, readingS, kerenMiregel, Argument.rabbiTarfon, Argument.DayoDefeats,
+    Argument.withDayo]
   grind
 
 /-- The two derivations reproduce the rulings in `BavaKama.Shor` for both opinions. -/
