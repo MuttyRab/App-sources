@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.SL" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:fontFamily">@font/atkinson</item>
+        <item name="fontFamily">@font/atkinson</item>
+        <item name="android:textViewStyle">@style/SL.TextView</item>
+        <item name="editTextStyle">@style/SL.EditText</item>
+        <item name="android:editTextStyle">@style/SL.EditText</item>
+        <item name="android:windowBackground">?attr/slBg</item>
+        <item name="android:colorBackground">?attr/slBg</item>
+        <item name="android:textColorPrimary">?attr/slText</item>
+        <item name="android:textColorSecondary">?attr/slMuted</item>
+        <item name="android:textColor">?attr/slText</item>
+        <item name="android:textColorHint">?attr/slMuted</item>
+        <item name="colorAccent">?attr/slAccent</item>
+        <item name="colorControlActivated">?attr/slAccent</item>
+        <item name="colorControlNormal">?attr/slMuted</item>
+        <item name="colorPrimary">?attr/slBg</item>
+        <item name="colorPrimaryDark">?attr/slBg</item>
+        <item name="android:statusBarColor">?attr/slBg</item>
+        <item name="android:navigationBarColor">?attr/slBg</item>
+        <item name="alertDialogTheme">@style/SL.Dialog</item>
+        <item name="android:listPreferredItemHeightSmall">52dp</item>
+        <item name="android:textAppearanceListItemSmall">@style/SL.ListItemText</item>
+        <item name="textAppearanceListItemSmall">@style/SL.ListItemText</item>
+        <item name="android:popupMenuStyle">@style/SL.Popup</item>
+        <item name="android:textAppearanceLargePopupMenu">@style/SL.ListItemText</item>
+        <item name="android:textAppearanceSmallPopupMenu">@style/SL.ListItemText</item>
+        <item name="textAppearanceLargePopupMenu">@style/SL.ListItemText</item>
+        <item name="textAppearanceSmallPopupMenu">@style/SL.ListItemText</item>
+    </style>
+
+    <style name="Base.SL.Light" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:fontFamily">@font/atkinson</item>
+        <item name="fontFamily">@font/atkinson</item>
+        <item name="android:textViewStyle">@style/SL.TextView</item>
+        <item name="editTextStyle">@style/SL.EditText</item>
+        <item name="android:editTextStyle">@style/SL.EditText</item>
+        <item name="android:windowBackground">?attr/slBg</item>
+        <item name="android:colorBackground">?attr/slBg</item>
+        <item name="android:textColorPrimary">?attr/slText</item>
+        <item name="android:textColorSecondary">?attr/slMuted</item>
+        <item name="android:textColor">?attr/slText</item>
+        <item name="android:textColorHint">?attr/slMuted</item>
+        <item name="colorAccent">@color/light_header</item>
+        <item name="colorControlActivated">@color/light_header</item>
+        <item name="colorControlNormal">?attr/slMuted</item>
+        <item name="colorPrimary">?attr/slBg</item>
+        <item name="colorPrimaryDark">?attr/slBg</item>
+        <item name="android:statusBarColor">?attr/slBg</item>
+        <item name="android:navigationBarColor">?attr/slBg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="alertDialogTheme">@style/SL.Dialog.Light</item>
+        <item name="android:textAppearanceListItemSmall">@style/SL.ListItemText</item>
+        <item name="textAppearanceListItemSmall">@style/SL.ListItemText</item>
+        <item name="android:textAppearanceLargePopupMenu">@style/SL.ListItemText</item>
+        <item name="android:textAppearanceSmallPopupMenu">@style/SL.ListItemText</item>
+        <item name="textAppearanceLargePopupMenu">@style/SL.ListItemText</item>
+        <item name="textAppearanceSmallPopupMenu">@style/SL.ListItemText</item>
+    </style>
+
+    <style name="Theme.SL.Dark" parent="Base.SL">
+        <item name="slBg">@color/dark_bg</item>
+        <item name="slSurface">@color/dark_surface</item>
+        <item name="slText">@color/dark_text</item>
+        <item name="slMuted">@color/dark_muted</item>
+        <item name="slAccent">@color/dark_accent</item>
+        <item name="slOnAccent">@color/dark_on_accent</item>
+        <item name="slDivider">@color/dark_divider</item>
+        <item name="slHeader">@color/dark_header</item>
+    </style>
+
+    <style name="Theme.SL.Contrast" parent="Base.SL">
+        <item name="slBg">@color/hc_bg</item>
+        <item name="slSurface">@color/hc_surface</item>
+        <item name="slText">@color/hc_text</item>
+        <item name="slMuted">@color/hc_muted</item>
+        <item name="slAccent">@color/hc_accent</item>
+        <item name="slOnAccent">@color/hc_on_accent</item>
+        <item name="slDivider">@color/hc_divider</item>
+        <item name="slHeader">@color/hc_header</item>
+    </style>
+
+    <style name="Theme.SL.Light" parent="Base.SL.Light">
+        <item name="slBg">@color/light_bg</item>
+        <item name="slSurface">@color/light_surface</item>
+        <item name="slText">@color/light_text</item>
+        <item name="slMuted">@color/light_muted</item>
+        <item name="slAccent">@color/light_accent</item>
+        <item name="slOnAccent">@color/light_on_accent</item>
+        <item name="slDivider">@color/light_divider</item>
+        <item name="slHeader">@color/light_header</item>
+    </style>
+
+    <style name="SL.Dialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:fontFamily">@font/atkinson</item>
+        <item name="fontFamily">@font/atkinson</item>
+        <item name="colorAccent">?attr/slAccent</item>
+        <item name="android:windowBackground">@drawable/dialog_bg</item>
+        <item name="android:textColorPrimary">?attr/slText</item>
+        <item name="android:textColor">?attr/slText</item>
+        <item name="android:textAppearanceListItemSmall">@style/SL.ListItemText</item>
+        <item name="textAppearanceListItemSmall">@style/SL.ListItemText</item>
+        <item name="android:listPreferredItemHeightSmall">52dp</item>
+        <item name="buttonBarButtonStyle">@style/SL.DialogButton</item>
+        <item name="android:textViewStyle">@style/SL.TextView</item>
+        <item name="editTextStyle">@style/SL.EditText</item>
+        <item name="android:windowMinWidthMajor">95%</item>
+        <item name="android:windowMinWidthMinor">95%</item>
+    </style>
+    <style name="SL.Dialog.Light" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="android:fontFamily">@font/atkinson</item>
+        <item name="fontFamily">@font/atkinson</item>
+        <item name="colorAccent">@color/light_header</item>
+        <item name="android:windowBackground">@drawable/dialog_bg</item>
+        <item name="android:textColorPrimary">?attr/slText</item>
+        <item name="android:textColor">?attr/slText</item>
+        <item name="android:textAppearanceListItemSmall">@style/SL.ListItemText</item>
+        <item name="textAppearanceListItemSmall">@style/SL.ListItemText</item>
+        <item name="android:listPreferredItemHeightSmall">52dp</item>
+        <item name="buttonBarButtonStyle">@style/SL.DialogButton</item>
+        <item name="android:textViewStyle">@style/SL.TextView</item>
+        <item name="editTextStyle">@style/SL.EditText</item>
+        <item name="android:windowMinWidthMajor">95%</item>
+        <item name="android:windowMinWidthMinor">95%</item>
+    </style>
+
+    <style name="SL.DialogButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">@font/atkinson</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:background">@drawable/row_bg</item>
+        <item name="android:textColor">@color/row_text</item>
+    </style>
+
+    <style name="SL.Popup" parent="Widget.AppCompat.PopupMenu">
+        <item name="android:popupBackground">@drawable/dialog_bg</item>
+    </style>
+
+    <style name="SL.ListItemText" parent="TextAppearance.AppCompat.Medium">
+        <item name="android:textSize">19sp</item>
+        <item name="android:fontFamily">@font/atkinson</item>
+        <item name="android:textColor">@color/row_text</item>
+    </style>
+
+    <style name="SL.TextView" parent="android:Widget.TextView">
+        <item name="android:fontFamily">@font/atkinson</item>
+    </style>
+
+    <style name="SL.EditText" parent="Widget.AppCompat.EditText">
+        <item name="android:fontFamily">@font/atkinson</item>
+        <item name="android:textSize">@dimen/text_item</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textColor">?attr/slText</item>
+        <item name="android:textColorHint">?attr/slMuted</item>
+    </style>
+
+    <!-- Reusable widget styles -->
+    <style name="SL.RowText" parent="">
+        <item name="android:textSize">@dimen/text_item</item>
+        <item name="android:textColor">@color/row_text</item>
+        <item name="android:duplicateParentState">true</item>
+    </style>
+    <style name="SL.RowDetail" parent="">
+        <item name="android:textSize">@dimen/text_detail</item>
+        <item name="android:textColor">@color/row_muted</item>
+        <item name="android:duplicateParentState">true</item>
+    </style>
+    <style name="SL.Button" parent="">
+        <item name="android:background">@drawable/button_bg</item>
+        <item name="android:textColor">@color/button_text</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="SL.Label" parent="">
+        <item name="android:textSize">@dimen/text_header</item>
+        <item name="android:textColor">?attr/slHeader</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">0dp</item>
+    </style>
+</resources>
