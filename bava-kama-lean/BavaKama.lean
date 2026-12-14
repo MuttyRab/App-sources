@@ -10,4 +10,5 @@ import BavaKama.Contradictions
 import BavaKama.Arguments
 import BavaKama.Refs.Faults
 import BavaKama.Refs.Text
+import BavaKama.Shas
 import BavaKama.Audit

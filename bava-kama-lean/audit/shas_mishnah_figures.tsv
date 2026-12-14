@@ -1,0 +1,295 @@
+copy	tractate	mishnah	location_in_copy	class	vilna	copy_text
+bavli	Berakhot	6:6	42a:10	FIGURE-ONE-SIDE	אחד	
+yer	Berakhot	4:1	4:2	FIGURE-ONE-SIDE	יהודה אומר עד שבע שעות רבי נחוניה	נחוניא
+yer	Berakhot	4:4	4:4	FIGURE-ONE-SIDE		מעין שמונה עשרה
+yer	Berakhot	6:6	6:6	FIGURE-ONE-SIDE	אחד	
+yer	Berakhot	7:3	7:3	FIGURE-ONE-SIDE	לה'	ליי
+yer	Berakhot	7:3	7:3	FIGURE-ONE-SIDE	לה'	ליי
+yer	Berakhot	9:5	9:5	FIGURE-ONE-SIDE	לה'	ליי
+yer	Berakhot	9:5	9:5	FIGURE-ONE-SIDE	לה'	ליי
+yer	Peah	2:2	2:2	FIGURE-ONE-SIDE		אחת
+yer	Peah	2:5	2:4	FIGURE-ONE-SIDE		גורן אחת עושה
+yer	Peah	5:2	5:2	FIGURE-ONE-SIDE	אחת	
+yer	Peah	8:9	8:8	FIGURE-ONE-SIDE	בה'	ביי
+yer	Demai	1:3	1:3	FIGURE-ONE-SIDE	שני	
+yer	Demai	3:2	3:2	FIGURE-ONE-SIDE	מחוסר	מעשר
+yer	Demai	4:3	4:3	FIGURE-ONE-SIDE	למעשר	על מעשר
+yer	Demai	4:5	4:4	FIGURE-ONE-SIDE	מאחר	מאחד
+yer	Demai	5:2	5:2	FIGURE-ONE-SIDE	ומאה חולין	ומהחולין
+yer	Demai	6:11	6:7	FIGURE-ONE-SIDE	אחד	
+yer	Demai	7:8	7:8	FIGURE-ONE-SIDE	עשר	
+yer	Kilayim	2:10	2:8	FIGURE-ONE-SIDE	ששהטפחים	ששה טפחים
+yer	Kilayim	3:7	3:6	FIGURE-ONE-SIDE	נותנין לה	כל שלשה דילועין
+yer	Kilayim	3:7	3:6	FIGURE-ONE-SIDE	כל שלשה דלועין	
+yer	Kilayim	4:9	4:6	FIGURE-ONE-SIDE	שמונה	
+yer	Kilayim	5:5	5:4	FIGURE-ONE-SIDE		ארבע
+yer	Kilayim	5:5	5:4	FIGURE-ONE-SIDE	ארבע	
+yer	Kilayim	5:5	5:4	FIGURE-ONE-SIDE		חמש
+yer	Kilayim	5:5	5:4	FIGURE-ONE-SIDE	חמש	
+yer	Sheviit	1:4	1:3	FIGURE-ONE-SIDE		שלשה
+yer	Sheviit	3:3	3:2	FIGURE-ONE-SIDE	שלשה	
+yer	Sheviit	3:9	3:7	FIGURE-ONE-SIDE		שלש או
+yer	Sheviit	3:9	3:7	FIGURE-ONE-SIDE	שלש	
+yer	Terumot	2:1	2:1	FIGURE-ONE-SIDE		טהורה ואחת
+yer	Terumot	2:1	2:1	FIGURE-ONE-SIDE	ואחת טהורה	
+yer	Terumot	4:3	4:3	FIGURE-ONE-SIDE		אחד
+yer	Terumot	6:5	6:2	FIGURE-ONE-SIDE	ממעשר	מעשר
+yer	Terumot	7:5	7:3	FIGURE-ONE-SIDE	אחר את	אחד מן
+yer	Terumot	7:7	7:3	FIGURE-ONE-SIDE	אחד	אחר
+yer	Terumot	8:11	8:4	FIGURE-ONE-SIDE	אחת מהן	
+yer	Maasrot	2:6	2:4	FIGURE-VALUE	בעשר	בעשרים
+yer	Maaser Sheni	2:6	2:3	FIGURE-ONE-SIDE	של מעשר	שלמעשר
+yer	Maaser Sheni	2:6	2:3	FIGURE-ONE-SIDE	של מעשר	שלמעשר
+yer	Maaser Sheni	2:9	2:4	FIGURE-ONE-SIDE	של מעשר	שלמעשר
+yer	Maaser Sheni	3:2	3:2	FIGURE-ONE-SIDE	שני	
+yer	Maaser Sheni	3:10	3:6	FIGURE-ONE-SIDE	שני	
+yer	Maaser Sheni	3:10	3:6	FIGURE-ONE-SIDE	שני	
+yer	Maaser Sheni	4:3	4:2	FIGURE-ONE-SIDE	ואחר	ואחד
+yer	Maaser Sheni	4:3	4:2	FIGURE-ONE-SIDE	ואחר	ואחד
+yer	Maaser Sheni	4:4	4:3	FIGURE-ONE-SIDE	שני	
+yer	Maaser Sheni	4:11	4:6	FIGURE-ONE-SIDE	ד'	דלי"ת
+yer	Maaser Sheni	4:11	4:6	FIGURE-ONE-SIDE	ט'	טי"ת
+yer	Orlah	2:6	2:3	FIGURE-VALUE	במאה ואחד	באחד ומאה
+yer	Orlah	3:4	3:3	FIGURE-ONE-SIDE	באחר	באחד
+yer	Bikkurim	2:6	2:4	FIGURE-ONE-SIDE	בדרך אחד	
+yer	Bikkurim	3:6	3:4	FIGURE-ONE-SIDE	לה'	ליי
+bavli	Shabbat	11:2	96a:5	FIGURE-ONE-SIDE	אחת	אתת
+bavli	Shabbat	19:5	137a:20	FIGURE-ONE-SIDE	ולשנים עשר	ולי"ב
+yer	Shabbat	2:4	2:4	FIGURE-ONE-SIDE	מפני שהוא כלי אחד	
+yer	Shabbat	11:3	11:3	FIGURE-ONE-SIDE	ארבע	ארבץ
+yer	Shabbat	11:4	11:4	FIGURE-ONE-SIDE	ארבע	ארבץ
+yer	Shabbat	11:4	11:4	FIGURE-ONE-SIDE	לתוכו ארבע	בתוכו ארבץ
+bavli	Eruvin	2:1	17b:18	FIGURE-ONE-SIDE	ארבע	
+bavli	Eruvin	4:1	41b:9	FIGURE-ONE-SIDE	מארבע אמות	מד"א
+bavli	Eruvin	4:6	45b:3	FIGURE-ONE-SIDE	שתיהן	שתים
+bavli	Eruvin	5:2	57a:11	FIGURE-ONE-SIDE	כאחת	אחד
+bavli	Eruvin	5:3	57a:12	FIGURE-ONE-SIDE	להיותן כאחד	להיות אחד
+bavli	Eruvin	5:5	58b:12	FIGURE-ONE-SIDE	לאחר	לאחד
+bavli	Eruvin	8:2	82b:13	FIGURE-ONE-SIDE		אחד
+yer	Eruvin	2:5	2:7	FIGURE-ONE-SIDE	פי שנים	כשנים
+yer	Eruvin	5:3	5:2	FIGURE-ONE-SIDE	שנים	שניהן
+yer	Eruvin	5:3	5:2	FIGURE-ONE-SIDE	להיותן כאחד	להיות אחד
+yer	Eruvin	5:5	5:4	FIGURE-ONE-SIDE	שומעין למקום שריבה ריבה לאחד ומיעט לאחר שומעין	שומעים
+yer	Eruvin	5:6	5:5	FIGURE-ONE-SIDE		שני
+yer	Eruvin	5:7	5:6	FIGURE-ONE-SIDE	אפילו אמה אחת	
+yer	Eruvin	6:7	6:7	FIGURE-ONE-SIDE	במקום אחר	למקום אחד
+yer	Eruvin	8:2	8:2	FIGURE-ONE-SIDE		ואחד
+bavli	Pesachim	1:3	10b:13	FIGURE-VALUE	ארבעה עשר ובארבעה עשר	י"ד ובי"ד
+bavli	Pesachim	5:3	61a:6	FIGURE-ONE-SIDE	אחד	אחר
+bavli	Pesachim	10:5	116b:1	FIGURE-ONE-SIDE		שנאמר שמות יב כז ואמרתם זבח פסח הוא לה' אשר פסח וגומר
+yer	Pesachim	1:3	1:3	FIGURE-ONE-SIDE	ובארבעה	וארבעה
+yer	Pesachim	7:9	7:9	FIGURE-ONE-SIDE	וישרף בששה עשר	ויצא לבית השריפה
+yer	Pesachim	10:4	10:4	FIGURE-ONE-SIDE		שבכל הלילות אנו מטבילין פעם אחת והלילה הזה שתי פעמים
+yer	Pesachim	10:4	10:4	FIGURE-ONE-SIDE	שבכל הלילות אנו מטבילין פעם אחת הלילה הזה שתי פעמים	
+yer	Shekalim	2:2	2:2	FIGURE-ONE-SIDE	מדמי מעשר	ממעשר
+yer	Shekalim	3:1	3:1	FIGURE-ONE-SIDE	למעשר	של מעשר
+yer	Shekalim	3:2	3:2	FIGURE-ONE-SIDE	מה'	מיי
+yer	Shekalim	5:2	5:2	FIGURE-VALUE	משלשה	משבעה מרכולין ושלשה
+yer	Shekalim	6:6	6:4	FIGURE-ONE-SIDE	לה'	ליי
+yer	Shekalim	6:6	6:4	FIGURE-ONE-SIDE	לה'	ליי
+yer	Shekalim	6:6	6:4	FIGURE-ONE-SIDE	מלכים ב' יב יז	
+yer	Shekalim	7:2	7:2	FIGURE-ONE-SIDE	בשעת הרגל מעשר	
+yer	Shekalim	7:3	7:2	FIGURE-ONE-SIDE		ובשעת הרגל הכל מעשר
+yer	Yoma	2:1	2:1	FIGURE-ONE-SIDE	שניהם שוין	שנים שוים
+yer	Yoma	2:2	2:1	FIGURE-ONE-SIDE	שניהם	שנים
+yer	Yoma	4:1	4:1	FIGURE-ONE-SIDE	לה'	ליי
+yer	Yoma	4:1	4:1	FIGURE-ONE-SIDE	לה'	ליי
+yer	Yoma	5:4	5:4	FIGURE-ONE-SIDE	אחת אחת ואחת אחת ושתים	
+yer	Yoma	6:1	6:1	FIGURE-ONE-SIDE		אחד מהן
+yer	Yoma	6:1	6:1	FIGURE-ONE-SIDE	זוג אחר	שנים
+yer	Yoma	6:8	6:7	FIGURE-ONE-SIDE		שלשת מלין
+yer	Yoma	6:8	6:7	FIGURE-ONE-SIDE	חדודו שלשה מילין	חורון
+yer	Yoma	8:4	8:3	FIGURE-ONE-SIDE	ולפני שנתים	וקודם שתים
+bavli	Sukkah	3:7	34b:9	FIGURE-ONE-SIDE	אחת	
+yer	Sukkah	1:7	1:8	FIGURE-ONE-SIDE		משום בית הלל או מפקפק או נוטל אחת מבינתים
+yer	Sukkah	1:7	1:8	FIGURE-ONE-SIDE	ונוטל אחת מבינתים ובית הלל אומרים מפקפק או	
+yer	Sukkah	1:11	1:12	FIGURE-ONE-SIDE		גדולה ואחת עשאה
+yer	Sukkah	1:11	1:12	FIGURE-ONE-SIDE	ואחת גדולה עשאה	
+yer	Sukkah	2:3	2:4	FIGURE-ONE-SIDE		בידי אדם ואחת באילן או שתים
+yer	Sukkah	2:3	2:4	FIGURE-ONE-SIDE	או שתים בידי אדם ואחת באילן	
+yer	Sukkah	3:7	3:7	FIGURE-ONE-SIDE	שנים	את שניהם
+yer	Sukkah	3:9	3:8	FIGURE-ONE-SIDE	לה'	ליי'
+yer	Sukkah	4:9	4:6	FIGURE-ONE-SIDE		שבעה
+yer	Sukkah	4:9	4:6	FIGURE-ONE-SIDE	אחד	
+yer	Sukkah	5:2	5:2	FIGURE-ONE-SIDE	וארבעה	
+yer	Sukkah	5:2	5:2	FIGURE-ONE-SIDE	לכל אחד ואחד	על כל מנורה ומנורה
+yer	Sukkah	5:8	5:8	FIGURE-ONE-SIDE	נוטל שש והיוצא	
+bavli	Beitzah	4:4	32a:8	FIGURE-ONE-SIDE	לשנים	
+bavli	Beitzah	4:4	32b:7	FIGURE-ONE-SIDE	לשתי נרות	
+yer	Beitzah	5:7	5:8	FIGURE-ONE-SIDE	להם מנותיהם	להן אחד במנותיהן
+yer	Rosh Hashanah	4:9	4:10	FIGURE-ONE-SIDE	כשלש	כדי שלש
+yer	Rosh Hashanah	4:9	4:10	FIGURE-ONE-SIDE	כשלש	כדי שלש
+yer	Ta'anit	1:4	1:4	FIGURE-ONE-SIDE	שלש תעניות	
+yer	Ta'anit	1:7	1:8	FIGURE-ONE-SIDE	שמואל א' יב יז	
+bavli	Megillah	1:1	2a:1	FIGURE-VALUE	באחד עשר בשנים עשר בשלשה עשר בארבעה עשר בחמשה עשר	בי"א בי"ב בי"ג בי"ד בט"ו
+yer	Megillah	1:2	1:2	FIGURE-ONE-SIDE	יום ארבעה עשר בשני	כשני
+yer	Megillah	3:5	3:6	FIGURE-ONE-SIDE	באחד לחדש	
+bavli	Yevamot	10:8	96b:1	FIGURE-ONE-SIDE		שנים
+bavli	Yevamot	11:3	98b:8	FIGURE-ONE-SIDE	חולצים לאחרת	חולצין לאחת
+bavli	Yevamot	15:4	117b:4	FIGURE-ONE-SIDE	אחר	אחד
+yer	Yevamot	3:4	3:3	FIGURE-ONE-SIDE		האחד
+yer	Yevamot	3:7	3:7	FIGURE-ONE-SIDE	של שני	שלשיני
+yer	Yevamot	3:9	3:10	FIGURE-ONE-SIDE	דברים כה ה ומת אחד מהם	
+yer	Yevamot	3:9	3:11	FIGURE-ONE-SIDE	של שני	שלשני
+yer	Yevamot	4:10	4:11	FIGURE-VALUE	אחד	אחת אלמנות ואחת
+yer	Yevamot	4:10	4:11	FIGURE-VALUE	ואחד אלמנות אחד	אחת
+yer	Yevamot	5:3	5:4	FIGURE-ONE-SIDE	ליבם אחד	
+yer	Yevamot	5:3	5:5	FIGURE-ONE-SIDE	ליבם אחד כיצד	באי זה צד
+yer	Yevamot	5:4	5:5	FIGURE-ONE-SIDE	צריכות	שני גיטין וחליצה מאמר בזו ובעל לזו
+yer	Yevamot	5:4	5:5	FIGURE-ONE-SIDE	וחליצה מאמר בזו ובעל את זו צריכות שני גיטין	
+yer	Yevamot	10:8	10:8	FIGURE-ONE-SIDE		שנים
+yer	Yevamot	11:6	11:7	FIGURE-ONE-SIDE	והם אחד חולץ ואחד מיבם	והן חולצין ומייבמין
+yer	Yevamot	12:5	12:5	FIGURE-ONE-SIDE	באחד שחלץ בינו לבינה	שחלצה בינה לבינו
+yer	Yevamot	13:7	13:7	FIGURE-ONE-SIDE	של אחת	שלאחת
+yer	Yevamot	13:8	13:8	FIGURE-ONE-SIDE	של אחת מהם	שלאחת מהן
+yer	Yevamot	14:8	14:7	FIGURE-ONE-SIDE		חרשת ואחת
+yer	Yevamot	14:8	14:7	FIGURE-ONE-SIDE	ואחת חרשת	
+yer	Yevamot	15:2	15:2	FIGURE-ONE-SIDE	מן הבציר ואחת הבאה ממדינה למדינה	ממדינת הים
+yer	Yevamot	15:4	15:4	FIGURE-ONE-SIDE		אחד
+yer	Yevamot	15:4	15:4	FIGURE-ONE-SIDE		אחד
+yer	Yevamot	15:5	15:6	FIGURE-ONE-SIDE		אחד
+yer	Yevamot	16:3	16:3	FIGURE-ONE-SIDE	שתצא נפשו	שלשה ימים
+yer	Yevamot	16:3	16:3	FIGURE-ONE-SIDE	שלשה ימים	שתצא נפשו
+yer	Yevamot	16:7	16:7	FIGURE-ONE-SIDE	הזקן נשותיהם על פי עד אחד והוחזקו להיות משיאין	את נשותיהן
+bavli	Ketubot	13:11	110b:8	FIGURE-ONE-SIDE	נוסח אחר ואחד עבדים	
+yer	Ketubot	5:1	5:2	FIGURE-ONE-SIDE	של מאתים	שלמאתים
+yer	Ketubot	5:1	5:2	FIGURE-ONE-SIDE	ממנה	ממאה
+yer	Ketubot	5:8	5:9	FIGURE-ONE-SIDE	משני קבין	מקביים
+yer	Ketubot	5:8	5:10	FIGURE-ONE-SIDE	של חמשים	שלחמשים
+yer	Ketubot	5:8	5:10	FIGURE-ONE-SIDE	של חמשים	שלחמשים
+yer	Ketubot	6:7	6:7	FIGURE-ONE-SIDE		אחת
+yer	Ketubot	7:4	7:4	FIGURE-VALUE	שלשה	שנים
+yer	Ketubot	10:4	10:4	FIGURE-ONE-SIDE	של מאתים ושל שלש	שלמתים ושלשלש
+yer	Ketubot	10:4	10:4	FIGURE-ONE-SIDE	ושל מאתים	ושלמתים
+yer	Ketubot	10:4	10:4	FIGURE-ONE-SIDE	ושל שלש	ושלשלש
+yer	Ketubot	13:11	13:11	FIGURE-ONE-SIDE	נוסח אחר ואחד עבדים	כיצד
+bavli	Nedarim	3:11	31b:7	FIGURE-ONE-SIDE	שמואל ב' א כ	
+bavli	Nedarim	4:8	43a:6	FIGURE-ONE-SIDE	לאחר	לאחד
+bavli	Nedarim	8:7	63b:6	FIGURE-ONE-SIDE	אחד	
+yer	Nedarim	5:6	5:6	FIGURE-ONE-SIDE	באחד	
+yer	Nedarim	5:6	5:6	FIGURE-ONE-SIDE		באחד
+yer	Nedarim	8:1	8:1	FIGURE-ONE-SIDE	שבוע אחד	
+yer	Nedarim	9:10	9:9	FIGURE-ONE-SIDE	שמואל ב' א כד	
+bavli	Nazir	1:3	7a:2	FIGURE-ONE-SIDE	סתם נזירות שלשים יום	
+yer	Nazir	9:5	9:6	FIGURE-ONE-SIDE	שמואל א' א יא	
+yer	Nazir	9:5	9:6	FIGURE-ONE-SIDE	שמואל א' טז ב	
+bavli	Sotah	2:6	18b:4	FIGURE-ONE-SIDE	לאחר	לאחד
+bavli	Sotah	5:4	27b:11	FIGURE-ONE-SIDE	ההלל	הלל אשירה לה' כי גאה גאה
+yer	Sotah	1:8	1:8	FIGURE-ONE-SIDE	שמואל ב' יח טו	
+yer	Sotah	1:8	1:8	FIGURE-ONE-SIDE	שנאמר שמואל ב' טז ויגנוב אבשלום את לב אנשי ישראל	
+yer	Sotah	1:8	1:8	FIGURE-ONE-SIDE	שמואל ב' יח יד	
+yer	Sotah	5:3	5:3	FIGURE-ONE-SIDE	הא כיצד	ולמה נאמר אלף ולמה נאמר אלפים אלא
+yer	Sotah	5:4	5:4	FIGURE-ONE-SIDE	לה'	ליי
+yer	Sotah	8:1	8:2	FIGURE-ONE-SIDE	ד"ה ב' כח טו	להלן
+yer	Sotah	8:2	8:4	FIGURE-ONE-SIDE		חדש ואחד הבונה בית
+yer	Sotah	8:4	8:8	FIGURE-ONE-SIDE	שנה אחת	
+yer	Sotah	8:6	8:10	FIGURE-ONE-SIDE	שמואל א' ד יז	
+yer	Sotah	8:6	8:10	FIGURE-ONE-SIDE	שמואל א' לא א	
+yer	Gittin	7:5	7:5	FIGURE-ONE-SIDE	באחד	
+yer	Gittin	7:5	7:5	FIGURE-ONE-SIDE		אחד
+yer	Gittin	8:8	8:7	FIGURE-ONE-SIDE	של שני	שלשיני
+bavli	Kiddushin	3:1	58b:12	FIGURE-ONE-SIDE		לשני
+yer	Kiddushin	4:12	4:11	FIGURE-ONE-SIDE	אדם	איש אחד
+yer	Kiddushin	4:12	4:11	FIGURE-ONE-SIDE	אף איש אחד	
+yer	Kiddushin	4:14	4:12	FIGURE-ONE-SIDE	וה'	בא בימים ויי
+bavli	Bava Kamma	4:5	41a:5	FIGURE-ONE-SIDE		מאה
+yer	Bava Kamma	4:5	4:5	FIGURE-ONE-SIDE	אחד	זהב
+yer	Bava Kamma	9:11	9:9	FIGURE-ONE-SIDE	המושב לה' לכהן מלבד איל הכפורים אשר יכפר בו עליו	וגומר
+bavli	Bava Metzia	4:3	49b:6	FIGURE-ONE-SIDE		מעשרים וארבע כסף
+bavli	Bava Metzia	10:2	116b:13	FIGURE-ONE-SIDE	של שנים	
+yer	Bava Metzia	8:6	8:6	FIGURE-ONE-SIDE		כרכין ואחד
+yer	Bava Metzia	8:6	8:6	FIGURE-ONE-SIDE	ואחד כרכים	
+yer	Bava Metzia	8:8	8:8	FIGURE-ONE-SIDE	בצפורי באחד	בציפורין
+bavli	Bava Batra	3:2	38a:4	FIGURE-ONE-SIDE		אחת
+yer	Bava Batra	2:1	2:1	FIGURE-ONE-SIDE	שלשה	ג
+yer	Bava Batra	2:1	2:1	FIGURE-ONE-SIDE	שלשה	ג
+yer	Bava Batra	2:1	2:1	FIGURE-ONE-SIDE	שלשה	ג
+yer	Bava Batra	2:1	2:1	FIGURE-ONE-SIDE	שלשה	ג
+yer	Bava Batra	2:1	2:1	FIGURE-ONE-SIDE	שלשה	ג
+yer	Bava Batra	2:2	2:2	FIGURE-ONE-SIDE	שלשה	ג
+yer	Bava Batra	2:12	2:10	FIGURE-ONE-SIDE	ארבע	ד
+yer	Bava Batra	2:12	2:10	FIGURE-ONE-SIDE	שלשה	ג
+yer	Bava Batra	3:1	3:2	FIGURE-ONE-SIDE	שלשה	ג
+yer	Bava Batra	3:5	3:7	FIGURE-ONE-SIDE	לבהמתו גבוה עשרה	גבוהה י
+yer	Bava Batra	3:5	3:7	FIGURE-ONE-SIDE	שלשה	ג
+yer	Bava Batra	3:5	3:7	FIGURE-ONE-SIDE	שלשה	ג
+yer	Bava Batra	5:3	5:1	FIGURE-ONE-SIDE	שלשה נחילין	ג נחילים
+yer	Bava Batra	5:10	5:5	FIGURE-ONE-SIDE	אחת	
+yer	Bava Batra	10:7	10:7	FIGURE-ONE-SIDE	אחר יוסף	אחד יוסה
+bavli	Sanhedrin	1:6	2a:13	FIGURE-ONE-SIDE	הרי שבעים ואחד	
+bavli	Sanhedrin	3:7	29a:18	FIGURE-ONE-SIDE	אחד מן הדיינים	
+bavli	Sanhedrin	5:3	40a:6	FIGURE-ONE-SIDE	אחד	זה
+bavli	Sanhedrin	6:1	42b:2	FIGURE-ONE-SIDE	ואדם אחד רוכב הסוס	וסוס
+bavli	Sanhedrin	6:2	43b:3	FIGURE-ONE-SIDE	לאלהי	לה' אלהי
+yer	Sanhedrin	1:1	1:1	FIGURE-ONE-SIDE	בשלשה	
+yer	Sanhedrin	2:2	2:3	FIGURE-ONE-SIDE	שמואל ב' יב ח	
+yer	Sanhedrin	2:3	2:4	FIGURE-ONE-SIDE	שמואל ב' ג לא	
+yer	Sanhedrin	3:6	3:9	FIGURE-ONE-SIDE		ואחד אומר איני יודע יוסיפו הדיינין
+yer	Sanhedrin	3:6	3:9	FIGURE-ONE-SIDE	שנים	
+yer	Sanhedrin	3:7	3:10	FIGURE-ONE-SIDE	לכשיצא אחד מן הדיינים	כשיצא
+yer	Sanhedrin	5:5	5:5	FIGURE-ONE-SIDE	ואחד	ואחר
+yer	Sanhedrin	5:5	5:5	FIGURE-ONE-SIDE	ואפילו אחד עשר מזכין ואחד עשר מחייבין ואחד אומר איני יודע	
+yer	Sanhedrin	6:1	6:1	FIGURE-ONE-SIDE	ואדם אחד רוכב	
+yer	Sanhedrin	6:2	6:3	FIGURE-ONE-SIDE	כעשר	עשר
+yer	Sanhedrin	6:5	6:9	FIGURE-VALUE	אחת	אחד לנסקלין ולנשרפין ואחד
+yer	Sanhedrin	6:5	6:10	FIGURE-ONE-SIDE	ואחת לנסקלין ולנשרפין נתעכל	נתאכל
+yer	Sanhedrin	7:2	7:2	FIGURE-ONE-SIDE	אחת	
+yer	Sanhedrin	7:6	7:9	FIGURE-ONE-SIDE	ואחד	
+yer	Sanhedrin	8:2	8:2	FIGURE-ONE-SIDE	אכל טבל ומעשר ראשון שלא נטלה תרומתו ומעשר שני והקדש שלא נפדו	
+yer	Sanhedrin	10:2	10:2	FIGURE-ONE-SIDE	ד"ה ב' לג יג	
+yer	Sanhedrin	10:3	10:4	FIGURE-ONE-SIDE	שמואל א' ב ו	
+yer	Sanhedrin	10:3	10:5	FIGURE-ONE-SIDE	עשרת השבטים שאפל	הן כשהיה אפלה
+yer	Sanhedrin	10:6	10:8	FIGURE-ONE-SIDE	שללה כליל לה' אלהיך	
+bavli	Makkot	1:7	5b:21	FIGURE-ONE-SIDE	השלשה	הג'
+yer	Makkot	2:4	2:6	FIGURE-ONE-SIDE	ואת שלש הערים תתנו בארץ כנען	
+yer	Shevuot	4:3	4:2	FIGURE-ONE-SIDE	לשנים	לעדים
+yer	Avodah Zarah	3:6	3:6	FIGURE-ONE-SIDE	ארבע אמות	
+yer	Avodah Zarah	4:11	4:12	FIGURE-ONE-SIDE	עכו"ם אחת היא	גוים כאחת
+bavli	Horayot	1:5	5a:1	FIGURE-VALUE	ובעבודה זרה שלשה עשר פרים ושלשה עשר	וי"ג
+bavli	Horayot	3:3	10a:6	FIGURE-ONE-SIDE	ועשה אחת	
+yer	Horayot	1:5	1:6	FIGURE-ONE-SIDE		שנים עשר שבטים
+bavli	Menachot	12:2	102b:14	FIGURE-ONE-SIDE	בכלי אחד כשרים	
+bavli	Menachot	12:2	102b:14	FIGURE-ONE-SIDE		בכלי אחד כשרין
+bavli	Menachot	12:4	103b:8	FIGURE-ONE-SIDE		ששים עשרון ומביא בכלי אחד אם אמר הרי עלי
+bavli	Chullin	4:5	74b:1	FIGURE-VALUE	שמנה	חמש
+bavli	Bekhorot	5:5	36b:16	FIGURE-ONE-SIDE	עשרים ושלשה לא ישחט	כהן גדול אינו נשחט
+bavli	Bekhorot	6:6	40a:5	FIGURE-VALUE	אלא כיס אחד	שני כיסין
+bavli	Bekhorot	6:9	40b:4	FIGURE-ONE-SIDE	אחד אינה	אינו
+bavli	Bekhorot	6:10	40b:9	FIGURE-VALUE	אחד מביציו	שתי ביציו אחת
+bavli	Bekhorot	8:5	48b:16	FIGURE-ONE-SIDE		שתי נקבות
+bavli	Bekhorot	8:5	48b:16	FIGURE-ONE-SIDE	ושתי נקבות	
+bavli	Bekhorot	8:6	49a:5	FIGURE-ONE-SIDE	חמש סלעים לאחר שלשים	
+bavli	Bekhorot	8:9	51b:12	FIGURE-ONE-SIDE	פי שנים	
+bavli	Bekhorot	9:5	57b:6	FIGURE-ONE-SIDE		והן גרנות של מעשר בהמה
+bavli	Arakhin	7:1	24a:12	FIGURE-ONE-SIDE		אחת
+bavli	Arakhin	8:3	27b:2	FIGURE-ONE-SIDE	נותנים תשעה	נותנין
+bavli	Arakhin	8:3	27b:2	FIGURE-VALUE	בחמשה ועשרים	ותשע בעשרים וחמש
+bavli	Arakhin	9:2	30a:8	FIGURE-ONE-SIDE	שם לאיש	ויקרא כה כז וחשב את שני ממכרו והשיב את העודף
+bavli	Arakhin	9:6	32a:10	FIGURE-ONE-SIDE	שני	
+bavli	Arakhin	9:7	33b:1	FIGURE-ONE-SIDE		החצרים שני
+bavli	Arakhin	9:7	33b:1	FIGURE-ONE-SIDE	שתי חצרות	
+bavli	Arakhin	9:7	33b:1	FIGURE-ONE-SIDE	שני	
+bavli	Temurah	1:6	13a:8	FIGURE-ONE-SIDE	והלא המעשר	והרי מעשר
+bavli	Keritot	1:6	7b:21	FIGURE-ONE-SIDE	אור לשמנים	לאור שמונים
+bavli	Keritot	1:6	7b:22	FIGURE-ONE-SIDE	לשמנים	שמונים
+bavli	Keritot	1:6	7b:23	FIGURE-ONE-SIDE	אור לשמנים	לאור שמונים
+bavli	Keritot	1:6	7b:25	FIGURE-ONE-SIDE	אור לשמנים	לאור שמונים יום
+bavli	Keritot	1:7	8a:15	FIGURE-ONE-SIDE	חמשה	ה' לידות וספק ה'
+bavli	Keritot	1:7	8a:15	FIGURE-ONE-SIDE	וספק חמשה לידות	
+bavli	Keritot	1:7	8a:15	FIGURE-ONE-SIDE	ודאות חמש זיבות	
+bavli	Keritot	3:2	11b:9	FIGURE-ONE-SIDE		אחר בהעלם אחת
+bavli	Keritot	3:7	15a:6	FIGURE-ONE-SIDE	בהעלם אחד	
+bavli	Keritot	3:7	15a:6	FIGURE-ONE-SIDE	אחת	חייב
+bavli	Keritot	3:9	15b:11	FIGURE-ONE-SIDE	אחת	חייב
+bavli	Keritot	3:10	16a:8	FIGURE-ONE-SIDE	אחת	חייב
+bavli	Keritot	5:7	23a:3	FIGURE-ONE-SIDE	חתיכה של	אחד חתיכת
+bavli	Keritot	5:7	23a:5	FIGURE-ONE-SIDE	שנים	שניהן
+bavli	Meilah	4:1	15a:1	FIGURE-ONE-SIDE		אחד
+bavli	Meilah	4:1	15a:1	FIGURE-ONE-SIDE	המזבח	מזבח ואחד
+bavli	Meilah	6:1	20a:13	FIGURE-ONE-SIDE	שתים	
+bavli	Meilah	6:1	20a:13	FIGURE-ONE-SIDE	שלש כולן	כולם
+bavli	Meilah	6:4	21a:15	FIGURE-ONE-SIDE	בפרוטה	באחת
+bavli	Tamid	4:3	31a:8	FIGURE-ONE-SIDE	בשתיהן שתים	
+bavli	Tamid	4:3	31b:2	FIGURE-ONE-SIDE		שני
+bavli	Niddah	10:2	68a:10	FIGURE-ONE-SIDE	בשניה	בשנים
+bavli	Niddah	10:3	68b:15	FIGURE-ONE-SIDE	שביעי	ז'

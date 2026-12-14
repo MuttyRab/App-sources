@@ -26,7 +26,7 @@ theorem book_count : Book.all.length = 39 := by decide
 
 theorem chapter_count : (Book.all.map (·.chapters.length)).sum = 929 := by decide +kernel
 
-theorem verse_count : (Book.all.map (·.chapters.sum)).sum = 23206 := by decide +kernel
+theorem verse_count : (Book.all.map (·.chapters.sum)).sum = 23212 := by decide +kernel
 
 theorem cite_count : cites.length = 428 := by decide +kernel
 
@@ -109,8 +109,11 @@ theorem decalogue_deuteronomy :
   decide +kernel
 
 /-- **R3. 54b, Deuteronomy again.** "למען ינוח עבדך ואמתך כמוך", cited to Deuteronomy 5:13;
-the words are in 5:14. The three Decalogue citations are all one verse early, consistent with
-an edition that divides the Decalogue's verses differently from this table. -/
+the words are in 5:14. The three Decalogue citations are all one verse early. Across all of
+Shas the Bavli's printed citations inside the Ten Commandments follow a division in which
+"אנכי" and "לא יהיה לך" are one verse (`BavaKama.Shas`, SHAS.md), so R1–R3 are that
+convention, not errors: the words are not in the verse as this table numbers it, and that is
+all the certificate claims. -/
 theorem decalogue_deuteronomy' :
     (byId "54b:28.1").ref = some ⟨.deuteronomy, 5, 13⟩ ∧
     (byId "54b:28.1").quote.take 5 = ["למען", "ינוח", "עבדך", "ואמתך", "כמוך"] ∧

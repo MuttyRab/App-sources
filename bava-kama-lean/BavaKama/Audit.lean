@@ -8,6 +8,7 @@ import BavaKama.Contradictions
 import BavaKama.Arguments
 import BavaKama.Refs.Faults
 import BavaKama.Refs.Text
+import BavaKama.Shas
 
 /-!
 # Audit
@@ -127,3 +128,75 @@ open BavaKama
 #print axioms Refs.variant_119a
 #print axioms Refs.Text.order_3_7
 #print axioms Refs.Text.figure_4_5
+
+-- All of Shas (SHAS.md)
+#print axioms BavaKama.Shas.bavli_amudim
+#print axioms BavaKama.Shas.mishnayot
+#print axioms BavaKama.Shas.MishnahVerses1.statuses
+#print axioms BavaKama.Shas.MishnahVerses1.faults_eq
+#print axioms BavaKama.Shas.BavliVerses1.statuses
+#print axioms BavaKama.Shas.BavliVerses1.faults_eq
+#print axioms BavaKama.Shas.BavliVerses2.statuses
+#print axioms BavaKama.Shas.BavliVerses2.faults_eq
+#print axioms BavaKama.Shas.BavliVerses3.statuses
+#print axioms BavaKama.Shas.BavliVerses3.faults_eq
+#print axioms BavaKama.Shas.BavliVerses4.statuses
+#print axioms BavaKama.Shas.BavliVerses4.faults_eq
+#print axioms BavaKama.Shas.BavliVerses5.statuses
+#print axioms BavaKama.Shas.BavliVerses5.faults_eq
+#print axioms BavaKama.Shas.BavliVerses6.statuses
+#print axioms BavaKama.Shas.BavliVerses6.faults_eq
+#print axioms BavaKama.Shas.BavliVerses7.statuses
+#print axioms BavaKama.Shas.BavliVerses7.faults_eq
+#print axioms BavaKama.Shas.BavliVerses8.statuses
+#print axioms BavaKama.Shas.BavliVerses8.faults_eq
+#print axioms BavaKama.Shas.BavliVerses9.statuses
+#print axioms BavaKama.Shas.BavliVerses9.faults_eq
+#print axioms BavaKama.Shas.BavliVerses10.statuses
+#print axioms BavaKama.Shas.BavliVerses10.faults_eq
+#print axioms BavaKama.Shas.BavliVerses11.statuses
+#print axioms BavaKama.Shas.BavliVerses11.faults_eq
+#print axioms BavaKama.Shas.BavliVerses12.statuses
+#print axioms BavaKama.Shas.BavliVerses12.faults_eq
+#print axioms BavaKama.Shas.RashiVerses1.statuses
+#print axioms BavaKama.Shas.RashiVerses1.faults_eq
+#print axioms BavaKama.Shas.RashiVerses2.statuses
+#print axioms BavaKama.Shas.RashiVerses2.faults_eq
+#print axioms BavaKama.Shas.RashiVerses3.statuses
+#print axioms BavaKama.Shas.RashiVerses3.faults_eq
+#print axioms BavaKama.Shas.TosafotVerses1.statuses
+#print axioms BavaKama.Shas.TosafotVerses1.faults_eq
+#print axioms BavaKama.Shas.BartenuraVerses1.statuses
+#print axioms BavaKama.Shas.BartenuraVerses1.faults_eq
+#print axioms BavaKama.Shas.BartenuraVerses2.statuses
+#print axioms BavaKama.Shas.BartenuraVerses2.faults_eq
+#print axioms BavaKama.Shas.YerushalmiVerses1.statuses
+#print axioms BavaKama.Shas.YerushalmiVerses1.faults_eq
+#print axioms BavaKama.Shas.YerushalmiVerses2.statuses
+#print axioms BavaKama.Shas.YerushalmiVerses2.faults_eq
+#print axioms BavaKama.Shas.RashiPages1.statuses
+#print axioms BavaKama.Shas.RashiPages1.faults_eq
+#print axioms BavaKama.Shas.RashiPages2.statuses
+#print axioms BavaKama.Shas.RashiPages2.faults_eq
+#print axioms BavaKama.Shas.RashiPages3.statuses
+#print axioms BavaKama.Shas.RashiPages3.faults_eq
+#print axioms BavaKama.Shas.TosafotPages1.statuses
+#print axioms BavaKama.Shas.TosafotPages1.faults_eq
+#print axioms BavaKama.Shas.TosafotPages2.statuses
+#print axioms BavaKama.Shas.TosafotPages2.faults_eq
+#print axioms BavaKama.Shas.TosafotPages3.statuses
+#print axioms BavaKama.Shas.TosafotPages3.faults_eq
+#print axioms BavaKama.Shas.TosafotPages4.statuses
+#print axioms BavaKama.Shas.TosafotPages4.faults_eq
+#print axioms BavaKama.Shas.TosafotPages5.statuses
+#print axioms BavaKama.Shas.TosafotPages5.faults_eq
+#print axioms BavaKama.Shas.TosafotPages6.statuses
+#print axioms BavaKama.Shas.TosafotPages6.faults_eq
+#print axioms BavaKama.Shas.TosafotPages7.statuses
+#print axioms BavaKama.Shas.TosafotPages7.faults_eq
+#print axioms BavaKama.Shas.TosafotPages8.statuses
+#print axioms BavaKama.Shas.TosafotPages8.faults_eq
+#print axioms BavaKama.Shas.BartenuraPages1.statuses
+#print axioms BavaKama.Shas.BartenuraPages1.faults_eq
+#print axioms BavaKama.Shas.MishnahRefs.statuses
+#print axioms BavaKama.Shas.MishnahRefs.faults_eq

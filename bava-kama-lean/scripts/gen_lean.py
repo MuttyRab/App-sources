@@ -31,9 +31,11 @@ with open(f"{OUT}/Tanakh.lean", "w", encoding="utf-8") as f:
 # The Tanakh's structure
 
 Every book of the Tanakh with the number of verses in each chapter, from Sefaria's
-"Tanach with Text Only" (public domain). This is the table a citation's chapter and verse are
-checked against. Sefaria numbers 23,206 verses; editions differ slightly in how they divide a
-few chapters (the Decalogue above all), so a count is only as standard as this source.
+"Tanach with Text Only" (public domain), 23,212 verses. That edition prints the four short
+commandments ("לא תרצח לא תנאף לא תגנב לא תענה") as one verse in Exodus 20 and Deuteronomy 5;
+they are split here into four, the standard numbering the Talmud's editors cite by. Inside the
+Decalogue itself the editors often follow an older division, so a citation there that is a
+verse or so off is a numbering convention, not an error (see SHAS.md).
 -/
 
 namespace BavaKama.Refs

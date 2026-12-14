@@ -25,7 +25,7 @@ is mine; no independent reader has checked it.
 | Layer | Method | Checked | Faults |
 |---|---|---|---|
 | Verse citations exist | proved | 428 | **0** missing chapters or verses |
-| Quoted words are in the cited verse | proved | 428 | **5** (3 in the web edition's editorial citations, 2 in the Talmud's own text) |
+| Quoted words are in the cited verse | proved | 428 | **2** in the Talmud's own text; 3 more follow the editors' Decalogue numbering (a convention, see [SHAS.md](SHAS.md)) |
 | Prose quotations ("דכתיב", "אמר קרא" …) | proved | 80 | 0 |
 | Citation numerals well formed | proved | 856 numerals | **1** typo |
 | Mishnah vs the Bavli's copy of it | mechanical, all hits read | 4,261 words | 169 differences → **5** that matter, none a contradiction |
@@ -34,7 +34,7 @@ is mine; no independent reader has checked it.
 | Invalid arguments | proved ([REPORT.md](REPORT.md)) | 10 arguments | 0 (six rest on an unstated premise) |
 
 Lexifina's counts are large because the US Code is large: 2.6 million subdivisions and 1.2
-million references. Bava Kamma has 4,314 segments and 508 checkable verse references, and it
+million references. [SHAS.md](SHAS.md) runs the same audit over all of Shas. Bava Kamma has 4,314 segments and 508 checkable verse references, and it
 has had a millennium and a half of proofreaders. The same method finds a handful of faults,
 almost all textual. **It found no new logical error.**
 
@@ -50,19 +50,22 @@ first word may differ by one prefix letter or a final ה (`BavaKama/Refs/Check.l
   match on one word (below). `all_parsed` proves the stored numbers are the printed letters.
 * **No citation points to a verse that does not exist** (`none_missing`).
 
-### The 5 faults, each with a certificate
+### Five citations that fail, each with a certificate: two faults and three conventions
 
 | # | Where | Citation | Fault | Whose |
 |---|---|---|---|---|
-| R1 | 54b | (שמות כ, ט) "עבדך ואמתך ובהמתך" | Words are in Exodus 20:10, not 20:9 | web edition |
-| R2 | 54b | (דברים ה, יג) "ושורך וחמורך וכל בהמתך" | In Deuteronomy 5:14, not 5:13 | web edition |
-| R3 | 54b | (דברים ה, יג) "למען ינוח עבדך ואמתך כמוך" | In Deuteronomy 5:14, not 5:13 | web edition |
+| R1 | 54b | (שמות כ, ט) "עבדך ואמתך ובהמתך" | Words are in Exodus 20:10, not 20:9 | convention, not a fault |
+| R2 | 54b | (דברים ה, יג) "ושורך וחמורך וכל בהמתך" | In Deuteronomy 5:14, not 5:13 | convention, not a fault |
+| R3 | 54b | (דברים ה, יג) "למען ינוח עבדך ואמתך כמוך" | In Deuteronomy 5:14, not 5:13 | convention, not a fault |
 | R4 | 87a | (דברים ו, א) "ואלה המצות החקים והמשפטים" | The verse reads "וזאת המצוה החקים והמשפטים". No verse has the Gemara's wording, which blends Deut 6:1 with the opening of Deut 12:1 ("ואלה החקים והמשפטים") | **Talmud text** (the Vilna text reads the same) |
 | R5 | 92b | (בן סירא יג, יד) "כל עוף למינו ישכון ובני אדם לדומה לו" | Quoted as "משולש בכתובים", one of the Writings, but the line is Ben Sira, which is outside the 39 books | **Talmud text** |
 
-R1–R3 all point one verse early, inside the Decalogue, where editions divide the verses
-differently. The citations are editorial: the Vilna Talmud prints none there. So these are the
-counterpart of Lexifina's "mis-aimed references". R4 and R5 are in the Gemara's own words, and the commentators
+**Correction.** This file first counted R1–R3 as the editor's mistakes. The audit of all of
+Shas ([SHAS.md](SHAS.md)) shows they are a convention: inside the Ten Commandments the
+Bavli's printed citations consistently follow a division in which "אנכי" and "לא יהיה לך" are
+one verse (so the Sabbath verses come one number early), in 49 citations across the Talmud.
+Lean still proves that the words are not in the verse as this table numbers it, which is all a
+certificate can say; the reading decides it is a convention. R4 and R5 are in the Gemara's own words, and the commentators
 saw both. For R5, Tosafot (92b): "כל עוף למינו ישכון — אין זה מקרא בכל התורה, ושמא בספר בן
 סירא הוא". For R4, the Netziv (Haamek Davar on Deut 6:3) and the Torah Temimah (on Deut 6:1)
 quote the passage with the verse's own wording, "וזאת המצוה", correcting it silently, and the

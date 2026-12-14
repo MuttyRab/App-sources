@@ -1,0 +1,423 @@
+corpus	tractate	location	printed	kind	status	triage	found_instead
+mishnah	Mishnah Rosh Hashanah	3:8	(שמות יז, יא)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Exodus', 17, 16]
+mishnah	Mishnah Sotah	1:8	(שמואל ב' טז)	chapter	miss	real: misdirected citation	['II_Samuel', 15, 6]
+mishnah	Mishnah Sanhedrin	2:4	(דברים יז, טז)	verse	miss	real: misdirected citation	['Deuteronomy', 17, 19]
+mishnah	Mishnah Sanhedrin	2:5	(דברים יז, טז)	verse	miss	real: misdirected citation	['Deuteronomy', 17, 15]
+mishnah	Mishnah Sanhedrin	6:1	(ויקרא כד, ד)	verse	miss	real: misdirected citation	['Leviticus', 24, 14]
+mishnah	Mishnah Sanhedrin	10:6	(דברים יג, טז)	verse	miss	real: misdirected citation	['Deuteronomy', 13, 17]
+mishnah	Mishnah Makkot	1:3	(שמות כ, יג)	verse	decalogue-division	convention: Decalogue verse division	
+mishnah	Mishnah Makkot	3:10	(דברים כה, ג)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+mishnah	Mishnah Avodah Zarah	3:5	(דברים ז, יב)	verse	miss	real: misdirected citation	['Deuteronomy', 12, 2]
+mishnah	Pirkei Avot	3:6	(שמות כ, כ)	verse	miss	convention: Decalogue chapter numbering	['Exodus', 20, 24]
+mishnah	Mishnah Temurah	6:3	(דברים כג)	chapter	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['I_Samuel', 29, 3]
+bavli	Berakhot	6b:31	(שמות כ, טו)	verse	miss	convention: Decalogue chapter numbering	['Exodus', 20, 18]
+bavli	Berakhot	13a:1	(ישעיהו מג, יט)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Berakhot	17b:1	(ישעיהו מו, יב)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Berakhot	20b:10	(שמות כ, ז)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Berakhot	20b:10	(דברים ה, יא)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Deuteronomy', 26, 18]
+bavli	Berakhot	33a:35	(שמות כ, ו)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Shabbat	23a:11	(ויקרא יט, ט)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Shabbat	23b:1	(ויקרא יט, ט)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Shabbat	33b:8	(שמות כ, ז)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Shabbat	33b:8	(דברים ה, יא)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Exodus', 3, 15]
+bavli	Shabbat	86b:5	(שמות כ, ז)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Shabbat	105a:4	(ויקרא כג, יד)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Proverbs', 9, 11]
+bavli	Shabbat	114b:6	(שמות כ, ט)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Shabbat	117b:8	(שמות כ, ט)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Shabbat	120b:11	(שמות כ, ג)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Shabbat	129a:12	(דברים כ, יט)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Shabbat	153b:7	(שמות כ, ט)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Eruvin	53a:3	(בראשית כג, ט)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Eruvin	53a:6	(בראשית יד, א)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Eruvin	53a:7	(שמות א, ח)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Numbers', 18, 11]
+bavli	Pesachim	47b:10	(שמות כ, ט)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Pesachim	48a:12	(שמות כ, ט)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Pesachim	106a:5	(שמות כ, ז)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Pesachim	117b:8	(שמות כ, ז)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Rosh Hashanah	7a:18	(דברים יא, יב)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Deuteronomy', 14, 22]
+bavli	Rosh Hashanah	8b:6	(דברים יא, יב)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Deuteronomy', 14, 22]
+bavli	Rosh Hashanah	9b:11	(דברים יא, יב)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Deuteronomy', 14, 22]
+bavli	Rosh Hashanah	23a:7	(ישעיהו לג, כא)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Rosh Hashanah	24b:3	(שמות כ, יט)	verse	miss	convention: Decalogue chapter numbering	['Exodus', 20, 23]
+bavli	Rosh Hashanah	24b:6	(שמות כ, ג)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Rosh Hashanah	24b:7	(שמות כ, ג)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Yoma	86a:1	(שמות כ, ו)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Sukkah	47a:10	(במדבר כט, ו)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Genesis', 43, 5]
+bavli	Beitzah	15b:4	(שמות כ, ז)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Megillah	9a:12	(בראשית א, כו)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Megillah	30b:10	(במדבר ז, ב)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Megillah	31a:8	(חבקוק ג, א)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Megillah	31a:8	(יחזקאל א, א)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Megillah	31a:17	(זכריה ב, יד)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Megillah	31a:17	(מלכים א ז, מ)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Chagigah	14a:16	(שמות כ, ו)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Yevamot	48b:5	(דברים ה, יג)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Ketubot	6b:4	(יחזקאל כד, יז)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Ketubot	103a:26	(שמות כ, יא)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Nedarim	31b:14	(בראשית לד, כה)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Nedarim	32a:6	(שמות לד, כז)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Judges', 7, 11]
+bavli	Nedarim	35b:5	(ויקרא יג, יב)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Nedarim	38a:7	(שמות כו, טז)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Nedarim	40a:9	(תהלים מא, ד)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Exodus', 34, 16]
+bavli	Sotah	10b:12	(דברים ה, יט)	verse	miss	convention: Decalogue chapter numbering	['Deuteronomy', 5, 22]
+bavli	Sotah	31a:9	(שמות כ, ה)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Sotah	38a:11	(שמות כ, כא)	verse	miss	convention: Decalogue chapter numbering	['Exodus', 20, 24]
+bavli	Gittin	57b:15	(שמות כ, ב)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Kiddushin	30a:2	(משלי כב, ו)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Kiddushin	30a:11	(ויקרא יג, לג)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Kiddushin	31a:6	(שמות כ, ב)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Kiddushin	31a:7	(שמות כ, יא)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Kiddushin	32a:2	(שמות כ, יא)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Kiddushin	32a:8	(דברים כ, יט)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Kiddushin	32a:16	(שמות יג, כא)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Psalms', 38, 5]
+bavli	Kiddushin	40a:5	(דברים ה, טו)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Bava Kamma	54b:13	(שמות כ, ט)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Bava Kamma	54b:13	(דברים ה, יג)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Bava Kamma	54b:28	(דברים ה, יג)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Bava Kamma	92b:13	(בן סירא יג, יד)	verse	outside-tanakh	real: Talmud text cites a book outside the Tanakh	
+bavli	Bava Metzia	5b:19	(שמות כ, יג)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Bava Metzia	16b:5	(דברים כה, ה)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Bava Metzia	16b:5	(ויקרא יח, יח)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Jeremiah', 7, 24]
+bavli	Bava Metzia	32a:16	(שמות כ, יא)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Bava Metzia	61b:2	(שמות כ, יב)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Bava Metzia	88b:12	(דברים כג, כו)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['I_Chronicles', 2, 41]
+bavli	Bava Metzia	111a:9	(ויקרא יט, יג)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Deuteronomy', 24, 14]
+bavli	Bava Metzia	113a:2	(ויקרא יט, יג)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Genesis', 19, 4]
+bavli	Bava Metzia	116a:2	(שמות יב, ט)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['I_Kings', 19, 5]
+bavli	Bava Batra	74a:5	(במדבר טז, לב)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Genesis', 45, 24]
+bavli	Bava Batra	123b:4	(דברי הימים א ה, כד)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Genesis', 50, 23]
+bavli	Sanhedrin	10a:10	(שמות כ, יב)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Sanhedrin	17a:12	(דברים ה, יח)	verse	miss	convention: Decalogue chapter numbering	['Deuteronomy', 5, 22]
+bavli	Sanhedrin	32b:4	(דברים טז, כא)	verse	miss	real: misdirected citation	['Deuteronomy', 16, 20]
+bavli	Sanhedrin	35b:8	(שמות לה, ג)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Sanhedrin	52b:11	(ירמיהו לד, ה)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Sanhedrin	56b:6	(שמות כ, ב)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Sanhedrin	56b:10	(הושע ה, יב)	verse	miss	real: misdirected citation	['Hosea', 5, 11]
+bavli	Sanhedrin	61a:15	(שמות כ, ג)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Sanhedrin	61b:20	(שמות כ, ד)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Sanhedrin	61b:20	(שמות כ, ד)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Sanhedrin	86a:15	(שמות כ, יב)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Sanhedrin	86a:16	(שמות כ, יב)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Makkot	2b:7	(שמות כ, יב)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Makkot	4a:12	(שמות כ, יג)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Makkot	4b:10	(שמות כ, יג)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Makkot	9a:10	(בראשית כ, ו)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Exodus', 32, 33]
+bavli	Makkot	18a:1	(דברים יב, ו)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['II_Kings', 17, 39]
+bavli	Shevuot	20b:6	(שמות כ, ו)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Shevuot	20b:9	(דברים ה, יא)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Exodus', 31, 14]
+bavli	Shevuot	21a:6	(שמות כ, ו)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Shevuot	31a:6	(שמות כ, יב)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Shevuot	33b:9	(ויקרא ה, א)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Shevuot	33b:9	(ויקרא ה, כא)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Shevuot	33b:10	(במדבר לה, כא)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Shevuot	33b:12	(במדבר ה, יד)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Shevuot	35b:6	(תהלים קמד, טו)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Shevuot	39a:1	(שמות כ, ו)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Shevuot	45b:4	(ויקרא יט, יג)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Genesis', 30, 16]
+bavli	Shevuot	45b:4	(ויקרא יט, יג)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Shevuot	47b:4	(שמות כ, יג)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Avodah Zarah	5a:7	(דברים ה, כז)	verse	miss	convention: Decalogue chapter numbering	['Deuteronomy', 5, 30]
+bavli	Avodah Zarah	5a:8	(דברים ה, כו)	verse	miss	convention: Decalogue chapter numbering	['Deuteronomy', 5, 29]
+bavli	Avodah Zarah	5a:14	(דברים ה, כו)	verse	miss	convention: Decalogue chapter numbering	['Deuteronomy', 5, 29]
+bavli	Avodah Zarah	5a:21	(דברים ה, כז)	verse	miss	convention: Decalogue chapter numbering	['Deuteronomy', 5, 29]
+bavli	Avodah Zarah	51a:16	(בראשית ז, ג)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Horayot	8a:21	(שמות כ, ב)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Horayot	8a:21	(שמות כ, ב)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Zevachim	18a:1	(ויקרא י, ט)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Zevachim	18a:1	(שמות כט, ט)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Zevachim	40a:11	(ויקרא טז, לד)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Zevachim	58a:5	(שמות כ, כ)	verse	miss	convention: Decalogue chapter numbering	['Exodus', 20, 24]
+bavli	Zevachim	58a:10	(שמות כ, כ)	verse	miss	convention: Decalogue chapter numbering	['Exodus', 20, 24]
+bavli	Zevachim	60a:1	(שמות לח, טו)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['II_Samuel', 7, 28]
+bavli	Zevachim	61b:4	(שמות כ, כא)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Genesis', 4, 10]
+bavli	Zevachim	66a:1	(שמות כא, לג)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Zevachim	70a:18	(ויקרא ז, כד)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Menachot	39b:2	(דברים כב, יב)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Isaiah', 8, 1]
+bavli	Menachot	44b:13	(במדבר כט, ו)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Menachot	51b:22	(במדבר יט, ט)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Menachot	77b:23	(ויקרא כב, יד)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Chullin	7b:9	(דברים כ, יט)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Chullin	142a:3	(דברים ה, טו)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Bekhorot	6a:22	(ויקרא יח)	chapter	miss	real: misdirected citation	['Leviticus', 11, 4]
+bavli	Bekhorot	56b:4	(דברים כג, יט)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Bekhorot	56b:4	(ויקרא יח, כט)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Temurah	29b:13	(דברים כג, יט)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Keritot	3b:3	(שמות כ, כ)	verse	miss	convention: Decalogue chapter numbering	['Exodus', 20, 23]
+bavli	Keritot	26a:17	(במדבר לה, לד)	verse	miss	real: misdirected citation	['Numbers', 35, 33]
+bavli	Niddah	13b:4	(שמות כ, יג)	verse	decalogue-division	convention: Decalogue verse division	
+bavli	Niddah	19a:15	(ויקרא י״ג:ל״ט)	verse	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	
+bavli	Niddah	23b:3	(דברים כח )	chapter	miss	intended or extraction (read): exegesis, naming, paraphrase, spelling	['Genesis', 49, 3]
+bavli	Niddah	63a:8	(מיכה ג )	chapter	miss	real: misdirected citation	['Micah', 2, 13]
+rashi	Berakhot	5b:18:2	(בראשית מ)	chapter	miss	candidate (unread): nowhere	
+rashi	Berakhot	12b:15:1	(ויקרא כ״ה:ל״ו)	verse	miss	candidate (unread): nowhere	
+rashi	Berakhot	28b:8:1	(מלכים א ז׳:ט״ו)	verse	miss	candidate (unread): other book	['II_Chronicles', 3, 17]
+rashi	Berakhot	29a:1:1	(בראשית יט)	chapter	miss	candidate (unread): nowhere	
+rashi	Berakhot	32a:12:1	(בראשית א)	chapter	miss	candidate (unread): nowhere	
+rashi	Berakhot	33b:22:2	(נחמיה ט)	chapter	miss	candidate (unread): other book	['Ezra', 9, 4]
+rashi	Berakhot	56a:14:1	(בראשית כח)	chapter	miss	candidate (unread): nowhere	
+rashi	Berakhot	62b:8:1	(שמות כ״ב:א׳)	verse	miss	candidate (unread): nowhere	
+rashi	Berakhot	63a:9:2	(מלכים א י״ח:ז׳)	verse	miss	candidate (unread): nowhere	
+rashi	Berakhot	63a:20:3	(שמות כו)	chapter	miss	candidate (unread): nowhere	
+rashi	Berakhot	63a:27:1	(דף קכב.)	talmud	no-such-page	unresolved: page not in the tractates named nearby (read context)	
+rashi	Shabbat	2b:2:2	(שמואל א ב׳:ל״ו)	verse	miss	candidate (unread): nowhere	
+rashi	Shabbat	10b:8:6	(יחזקאל ט״ז:מ״ט)	verse	miss	candidate (unread): nowhere	
+rashi	Shabbat	32b:1:1	(חגיגה דף כז:)	talmud	no-such-page	real: page past the end (Chagigah ends 27a)	
+rashi	Shabbat	53a:7:3	(בראשית מא)	chapter	miss	candidate (unread): nowhere	
+rashi	Shabbat	68a:4:4	(ויקרא כ״ה:ז׳)	verse	miss	candidate (unread): nowhere	
+rashi	Shabbat	88b:4:2	(שמות כ׳:ט״ו)	verse	miss	candidate (unread): nowhere	
+rashi	Shabbat	108a:7:1	(ויקרא יט)	chapter	miss	candidate (unread): nowhere	
+rashi	Shabbat	129b:12:3	(ויקרא ינ)	chapter	malformed-numeral	real: misprinted chapter or verse number	
+rashi	Shabbat	145b:15:4	(שמות כב, כה)	verse	miss	candidate (unread): nowhere	
+rashi	Eruvin	6b:7:2	(בראשית כו)	chapter	miss	candidate (unread): nowhere	
+rashi	Eruvin	18b:11:1	(בראשית ג)	chapter	miss	candidate (unread): nowhere	
+rashi	Eruvin	39a:2:1	(ישעיהו נ״ח:י״ג)	verse	miss	candidate (unread): nowhere	
+rashi	Eruvin	81b:9:1	(ויקרא ס)	chapter	no-such-chapter	unclear: 'ס' likely 'סוף' (end of the book)	
+rashi	Eruvin	104b:8:3	(שמות כ״ז:י׳)	verse	miss	candidate (unread): nowhere	
+rashi	Pesachim	29a:10:1	(בראשית מ״ב:ל״ח)	verse	miss	candidate (unread): same book, other chapter	['Genesis', 44, 29]
+rashi	Pesachim	37a:11:3	(שמות טז)	chapter	miss	candidate (unread): nowhere	
+rashi	Pesachim	38b:9:1	(דברים י״ב:י״ז)	verse	miss	candidate (unread): same book, other chapter	['Deuteronomy', 14, 23]
+rashi	Pesachim	44b:14:1	(דברים י״ד:כ״א)	verse	miss	candidate (unread): nowhere	
+rashi	Pesachim	61b:10:1	(ויקרא ו)	chapter	miss	candidate (unread): same book, other chapter	['Leviticus', 7, 18]
+rashi	Pesachim	75b:3:1	(ויקרא ט״ז:י״ב)	verse	miss	candidate (unread): nowhere	
+rashi	Pesachim	83a:5:3	(שמות ל)	chapter	miss	candidate (unread): nowhere	
+rashi	Pesachim	92a:14:2	(דברים כ״ג:י״ב)	verse	miss	candidate (unread): adjacent verse	['Deuteronomy', 23, 11]
+rashi	Pesachim	94a:8:1	(בראשית י״ט:כ״ג)	verse	miss	candidate (unread): same chapter	['Genesis', 19, 15]
+rashi	Pesachim	120b:14:2	(שמות יג)	chapter	miss	candidate (unread): nowhere	
+rashi	Rosh Hashanah	3a:2:2	(דברים ט״ו:ז׳)	verse	miss	candidate (unread): nowhere	
+rashi	Rosh Hashanah	16b:4:2	(ישעיהו כ״א:י״ד)	verse	miss	candidate (unread): adjacent verse	['Isaiah', 21, 13]
+rashi	Rosh Hashanah	18b:11:1	(זכריה ז׳:ה׳)	verse	miss	candidate (unread): nowhere	
+rashi	Rosh Hashanah	26a:4:1	(שמות י״ט:י״ט)	verse	miss	candidate (unread): same chapter	['Exodus', 19, 13]
+rashi	Yoma	4a:2:4	(ויקרא ח׳:ל״ג)	verse	miss	candidate (unread): same chapter	['Leviticus', 8, 30]
+rashi	Yoma	5a:8:3	(ויקרא ח׳:ל״ג)	verse	miss	candidate (unread): other book	['Jeremiah', 9, 24]
+rashi	Yoma	9b:9:2	(ישעיהו ד)	chapter	miss	candidate (unread): nowhere	
+rashi	Yoma	12a:10:1	(ויקרא טו)	chapter	miss	candidate (unread): same book, other chapter	['Leviticus', 16, 4]
+rashi	Yoma	15b:3:2	(בראשית מט)	chapter	miss	candidate (unread): nowhere	
+rashi	Yoma	35b:11:1	(שמות נב)	chapter	no-such-chapter	real: misprinted chapter or verse number	
+rashi	Yoma	42a:6:1	(במדבר י״ט:ג׳)	verse	miss	candidate (unread): other book	['Joshua', 8, 32]
+rashi	Yoma	50b:6:1	(דברים כו)	chapter	miss	candidate (unread): nowhere	
+rashi	Yoma	53a:23:1	(במדבר כת)	chapter	malformed-numeral	real: misprinted chapter or verse number	
+rashi	Yoma	58b:12:1	(דברי הימים ב ד׳:ד׳)	verse	miss	candidate (unread): other book	['Isaiah', 6, 3]
+rashi	Yoma	59a:13:1	(ויקרא ד׳:ז׳)	verse	miss	candidate (unread): nowhere	
+rashi	Yoma	69b:14:5	(דניאל ט)	chapter	miss	candidate (unread): other book	['Joel', 4, 10]
+rashi	Yoma	70a:12:1	(במדבר כ״ט:ד׳)	verse	miss	candidate (unread): nowhere	
+rashi	Sukkah	28a:6:9	(ירמיהו כה)	chapter	miss	candidate (unread): nowhere	
+rashi	Sukkah	36b:4:1	(ויקרא כ״ג:ל״ט)	verse	miss	candidate (unread): nowhere	
+rashi	Sukkah	49a:3:4	(שמות כה)	chapter	miss	candidate (unread): nowhere	
+rashi	Beitzah	13a:14:2	(שמות כג)	chapter	miss	candidate (unread): same book, other chapter	['Exodus', 22, 28]
+rashi	Beitzah	27b:12:1	(נחמיה י״ג:ט״ז)	verse	miss	candidate (unread): nowhere	
+rashi	Beitzah	32a:11:4	(ויקרא ט״ו:י״א)	verse	miss	candidate (unread): nowhere	
+rashi	Taanit	15a:11:3	(מלכים א ח׳:ל״ז)	verse	miss	candidate (unread): nowhere	
+rashi	Taanit	23a:9:5	(מלכים א י'ז:י')	verse	miss	candidate (unread): same chapter	['I_Kings', 17, 1]
+rashi	Taanit	24b:1:4	(בראשית ח)	chapter	miss	candidate (unread): nowhere	
+rashi	Taanit	26b:10:1	(ויקרא י׳:ט׳)	verse	miss	candidate (unread): nowhere	
+rashi	Taanit	27a:12:2	(דברי הימים א כד)	chapter	miss	candidate (unread): nowhere	
+rashi	Megillah	5a:14:1	(שמות מ)	chapter	miss	candidate (unread): same book, other chapter	['Exodus', 23, 15]
+rashi	Megillah	7b:21:3	(ויקרא י״ח:כ״ט)	verse	miss	candidate (unread): nowhere	
+rashi	Megillah	11b:12:7	(עזרא א׳:ב׳)	verse	miss	candidate (unread): nowhere	
+rashi	Megillah	14b:5:1	(ירמיהו א)	chapter	miss	candidate (unread): nowhere	
+rashi	Megillah	16b:19:1	(עזרא ז׳:ח׳)	verse	miss	candidate (unread): nowhere	
+rashi	Megillah	17a:3:1	(בראשית מ״ה:ו׳)	verse	miss	candidate (unread): other book	['Ezekiel', 44, 23]
+rashi	Megillah	20b:7:1	(ויקרא ט״ז:י׳)	verse	miss	candidate (unread): nowhere	
+rashi	Megillah	26a:2:1	(במדבר י״ז:ג׳)	verse	miss	candidate (unread): nowhere	
+rashi	Moed Katan	16a:18:1	(משלי כ״א:ל׳)	verse	miss	candidate (unread): nowhere	
+rashi	Chagigah	5a:17:2	(ויקרא כה)	chapter	miss	candidate (unread): nowhere	
+rashi	Chagigah	6a:17:1	(שמות כ׳:כ״א)	verse	miss	convention: Decalogue chapter numbering	['Exodus', 20, 24]
+rashi	Chagigah	13b:5:1	(ישעיהו ו׳:א׳)	verse	miss	candidate (unread): nowhere	
+rashi	Chagigah	26b:3:1	(שמות כח)	chapter	miss	candidate (unread): same book, other chapter	['Exodus', 27, 21]
+rashi	Yevamot	5b:5:2	(בראשית כז)	chapter	miss	candidate (unread): nowhere	
+rashi	Yevamot	100a:7:2	(דברים כו)	chapter	miss	candidate (unread): nowhere	
+rashi	Yevamot	100a:10:1	(ויקרא ב׳:ג׳)	verse	miss	candidate (unread): same book, other chapter	['Leviticus', 5, 12]
+rashi	Yevamot	101a:11:1	(דברים כ״ה:ט׳)	verse	miss	candidate (unread): same chapter	['Deuteronomy', 25, 7]
+rashi	Ketubot	18b:5:1	(ויקרא ה)	chapter	miss	candidate (unread): nowhere	
+rashi	Ketubot	27a:7:1	(דברים כ)	chapter	miss	candidate (unread): nowhere	
+rashi	Ketubot	29a:1:4	(יהושע ט׳:כ״ג)	verse	miss	candidate (unread): nowhere	
+rashi	Ketubot	74a:6:2	(במדבר ל״ב:ב׳)	verse	miss	candidate (unread): same book, other chapter	['Numbers', 5, 14]
+rashi	Nedarim	4b:1:1	(במדבר ו׳:י״ד)	verse	miss	candidate (unread): other book	['Genesis', 4, 7]
+rashi	Nedarim	10b:10:1	(דה"א לז)	chapter	no-such-chapter	real: misprinted chapter or verse number	
+rashi	Nazir	34b:6:2	(בראשית מ)	chapter	miss	candidate (unread): nowhere	
+rashi	Nazir	52a:1:1	(ויקרא י״א:ל״א)	verse	miss	candidate (unread): nowhere	
+rashi	Sotah	35a:22:1	(שמות כז)	chapter	miss	candidate (unread): nowhere	
+rashi	Sotah	35b:5:3	(דברי הימים א כו)	chapter	miss	candidate (unread): nowhere	
+rashi	Sotah	37b:3:1	(שמות כ׳:כ״א)	verse	miss	convention: Decalogue chapter numbering	['Exodus', 20, 24]
+rashi	Sotah	38a:7:1	(שמות מ׳:ב׳)	verse	miss	candidate (unread): other book	['Genesis', 4, 20]
+rashi	Gittin	28b:7:1	(דברים כ)	chapter	miss	candidate (unread): nowhere	
+rashi	Gittin	43a:12:1	(שמות כ״א:ל״ב)	verse	miss	candidate (unread): nowhere	
+rashi	Gittin	43b:1:1	(דברים כ״ה:ה׳)	verse	miss	candidate (unread): nowhere	
+rashi	Gittin	57b:1:1	(דברי הימים ב כ״ד:י״ז)	verse	miss	candidate (unread): nowhere	
+rashi	Kiddushin	14b:7:1	(דברים ט״ו:י״ח)	verse	miss	candidate (unread): nowhere	
+rashi	Kiddushin	34b:3:1	(דברים ל״א:י״ג)	verse	miss	candidate (unread): same chapter	['Deuteronomy', 31, 11]
+rashi	Kiddushin	48a:12:2	(במדבר לא)	chapter	miss	candidate (unread): nowhere	
+rashi	Kiddushin	49a:1:5	(דף קסד:)	talmud	no-such-page	unresolved: page not in the tractates named nearby (read context)	
+rashi	Kiddushin	64a:7:3	(לעיל קידושין סו:)	talmud	wrong-direction	real: 'לעיל' (earlier) points to a later page (66b)	
+rashi	Kiddushin	70b:9:6	(בראשית כו)	chapter	miss	candidate (unread): nowhere	
+rashi	Bava Kamma	16b:19:2	(בראשית א)	chapter	miss	candidate (unread): nowhere	
+rashi	Bava Kamma	38a:7:1	(דברים ב׳:י״ג)	verse	miss	candidate (unread): nowhere	
+rashi	Bava Kamma	38a:7:1	(דברים ב׳:י״ב)	verse	miss	candidate (unread): nowhere	
+rashi	Bava Kamma	51b:7:2	(בראשית כו)	chapter	miss	candidate (unread): nowhere	
+rashi	Bava Kamma	67b:10:1	(בראשית נ)	chapter	miss	candidate (unread): nowhere	
+rashi	Bava Kamma	103a:8:2	(ויקרא ה)	chapter	miss	candidate (unread): nowhere	
+rashi	Bava Kamma	110b:12:1	(במדבר יח)	chapter	miss	candidate (unread): nowhere	
+rashi	Bava Metzia	21a:8:3	(בראשית ל״ז:ז׳)	verse	miss	candidate (unread): nowhere	
+rashi	Bava Metzia	41a:10:1	(שמות כ״ב:י׳)	verse	miss	candidate (unread): adjacent verse	['Exodus', 22, 9]
+rashi	Bava Metzia	56b:2:2	(ויקרא כה)	chapter	miss	candidate (unread): nowhere	
+rashi	Bava Metzia	90b:12:2	(דברים כה)	chapter	miss	candidate (unread): nowhere	
+rashi	Bava Metzia	91a:1:2	(ויקרא ס)	chapter	no-such-chapter	unclear: 'ס' likely 'סוף' (end of the book)	
+rashi	Bava Metzia	95a:1:1	(דברים כב)	chapter	miss	candidate (unread): nowhere	
+rashi	Bava Metzia	116b:14:1	(נחמיה ג׳:ח׳)	verse	miss	candidate (unread): other book	['I_Kings', 15, 4]
+rashi	Bava Metzia	118a:2:3	(ויקרא י״ט:י״ג)	verse	miss	candidate (unread): nowhere	
+rashi	Bava Batra	8a:4:1	(דברים ו)	chapter	miss	candidate (unread): other book	['Isaiah', 23, 15]
+rashi	Bava Batra	15a:10:1	(מלכים א ד)	chapter	miss	candidate (unread): nowhere	
+rashi	Sanhedrin	4b:4:1	(ויקרא ד)	chapter	miss	candidate (unread): nowhere	
+rashi	Sanhedrin	13b:11:2	(שמות כב)	chapter	miss	candidate (unread): nowhere	
+rashi	Sanhedrin	14a:10:2	(שמות י)	chapter	miss	candidate (unread): nowhere	
+rashi	Sanhedrin	31b:20:1	(שמות כב)	chapter	miss	candidate (unread): nowhere	
+rashi	Sanhedrin	49a:9:3	(דברים כב)	chapter	miss	candidate (unread): same book, other chapter	['Deuteronomy', 21, 11]
+rashi	Sanhedrin	60b:5:1	(דברים יב)	chapter	miss	candidate (unread): nowhere	
+rashi	Sanhedrin	61b:4:1	(דברים י״ז:ג׳)	verse	miss	candidate (unread): nowhere	
+rashi	Sanhedrin	66a:17:1	(נחמיה ג׳:ל״ד)	verse	miss	candidate (unread): nowhere	
+rashi	Sanhedrin	84a:13:1	(במדבר יז)	chapter	miss	candidate (unread): nowhere	
+rashi	Sanhedrin	85b:18:1	(שמות כב)	chapter	miss	candidate (unread): same book, other chapter	['Exodus', 21, 16]
+rashi	Sanhedrin	87b:16:2	(ויקרא ינ)	chapter	malformed-numeral	real: misprinted chapter or verse number	
+rashi	Makkot	2a:4:2	(דף צ.)	talmud	no-such-page	unresolved: page not in the tractates named nearby (read context)	
+rashi	Makkot	13a:11:1	(דברים י״ב:י״ג)	verse	miss	candidate (unread): nowhere	
+rashi	Shevuot	2b:12:2	(ויקרא יט)	chapter	miss	candidate (unread): nowhere	
+rashi	Shevuot	6b:16:2	(ויקרא ז׳:כ׳)	verse	miss	candidate (unread): nowhere	
+rashi	Avodah Zarah	12b:5:4	(בראשית יט)	chapter	miss	candidate (unread): nowhere	
+rashi	Zevachim	13b:5:1	(ויקרא ג)	chapter	miss	candidate (unread): nowhere	
+rashi	Zevachim	24b:3:2	(ויקרא ד)	chapter	miss	candidate (unread): nowhere	
+rashi	Zevachim	40a:1:2	(ויקרא י״ד:ט״ז)	verse	miss	candidate (unread): same chapter	['Leviticus', 14, 2]
+rashi	Zevachim	43b:15:1	(ויקרא כ״ב:ה׳)	verse	miss	candidate (unread): adjacent verse	['Leviticus', 22, 4]
+rashi	Zevachim	45a:5:2	(ויקרא כ״ב:י״ח)	verse	miss	candidate (unread): nowhere	
+rashi	Zevachim	46b:5:2	(ויקרא ז׳:י״ט)	verse	miss	candidate (unread): other book	['Daniel', 4, 16]
+rashi	Zevachim	47b:5:1	(ויקרא י״ד:כ״ה)	verse	miss	candidate (unread): nowhere	
+rashi	Zevachim	55b:7:2	(עודף)	talmud	malformed-numeral	extraction noise	
+rashi	Zevachim	55b:11:4	(ד"ה א כו)	chapter	miss	candidate (unread): nowhere	
+rashi	Zevachim	59b:7:2	(שמות כ״ז:א׳)	verse	miss	candidate (unread): same book, other chapter	['Exodus', 38, 30]
+rashi	Zevachim	63b:11:2	(ויקרא ה)	chapter	miss	candidate (unread): nowhere	
+rashi	Zevachim	90a:1:2	(ויקרא יז)	chapter	miss	candidate (unread): same book, other chapter	['Leviticus', 19, 6]
+rashi	Zevachim	105a:7:1	(ויקרא טז)	chapter	miss	candidate (unread): nowhere	
+rashi	Zevachim	113b:12:1	(בראשית ו׳:י״ד)	verse	miss	candidate (unread): nowhere	
+rashi	Zevachim	119b:18:1	(ויקרא י״ז:ו׳)	verse	miss	candidate (unread): nowhere	
+rashi	Menachot	5b:6:1	(שמות כ׳:כ״א)	verse	miss	convention: Decalogue chapter numbering	['Exodus', 20, 24]
+rashi	Menachot	7b:15:3	(ויקרא ו׳:כ׳)	verse	miss	candidate (unread): nowhere	
+rashi	Menachot	8a:10:2	(ויקרא ו׳:ט״ו)	verse	miss	candidate (unread): nowhere	
+rashi	Menachot	19a:12:1	(במדבר ז)	chapter	miss	candidate (unread): same book, other chapter	['Numbers', 6, 21]
+rashi	Menachot	19a:16:2	(ויקרא ו׳:ז׳)	verse	miss	candidate (unread): nowhere	
+rashi	Menachot	20b:1:1	(ויקרא ז׳:ל״ח)	verse	miss	candidate (unread): nowhere	
+rashi	Menachot	44a:7:1	(במדבר ט״ו:מ״א)	verse	miss	candidate (unread): nowhere	
+rashi	Menachot	44a:16:1	(שמות י״ג:י׳)	verse	miss	candidate (unread): same chapter	['Exodus', 13, 5]
+rashi	Menachot	45b:10:1	(ויקרא כג)	chapter	miss	candidate (unread): nowhere	
+rashi	Menachot	46a:8:1	(ויקרא ז)	chapter	miss	candidate (unread): nowhere	
+rashi	Menachot	48a:3:3	(ויקרא כ״ג:כ׳)	verse	miss	candidate (unread): nowhere	
+rashi	Menachot	52b:12:2	(ויקרא ז׳:י״ג)	verse	miss	candidate (unread): nowhere	
+rashi	Menachot	63b:9:2	(שמות יז)	chapter	miss	candidate (unread): same book, other chapter	['Exodus', 16, 36]
+rashi	Menachot	64b:3:2	(ויקרא כג)	chapter	miss	candidate (unread): nowhere	
+rashi	Menachot	92b:17:1	(ויקרא ז)	chapter	miss	candidate (unread): nowhere	
+rashi	Chullin	10a:6:4	(דברים יב)	chapter	miss	candidate (unread): nowhere	
+rashi	Chullin	36b:1:1	(ויקרא י״א:ל״ח)	verse	miss	candidate (unread): nowhere	
+rashi	Chullin	38a:6:3	(ויקרא יג)	chapter	miss	candidate (unread): nowhere	
+rashi	Chullin	84b:8:3	(ויקרא יב)	chapter	miss	candidate (unread): nowhere	
+rashi	Chullin	92a:13:2	(ירמיהו מז)	chapter	miss	candidate (unread): nowhere	
+rashi	Chullin	120a:23:1	(ויקרא יז)	chapter	miss	candidate (unread): nowhere	
+rashi	Chullin	134b:14:4	(ויקרא ז)	chapter	miss	candidate (unread): other book	['Genesis', 29, 20]
+rashi	Bekhorot	15b:8:3	(דברים ט״ו:כ״א)	verse	miss	candidate (unread): adjacent verse	['Deuteronomy', 15, 22]
+rashi	Bekhorot	31b:7:1	(במדבר י״ח:י״ז)	verse	miss	candidate (unread): nowhere	
+rashi	Bekhorot	42a:3:1	(ויקרא ז)	chapter	miss	candidate (unread): same book, other chapter	['Leviticus', 3, 1]
+rashi	Bekhorot	51b:7:2	(ויקרא כ״ז:כ״ג)	verse	miss	candidate (unread): nowhere	
+rashi	Arakhin	14b:7:2	(ויקרא כ״ז:כ״א)	verse	miss	candidate (unread): same book, other chapter	['Leviticus', 25, 30]
+rashi	Arakhin	25b:21:1	(במדבר יח)	chapter	miss	candidate (unread): other book	['II_Samuel', 20, 14]
+rashi	Temurah	17b:16:2	(דברים י״ב:כ״ז)	verse	miss	candidate (unread): other book	['Numbers', 13, 24]
+rashi	Keritot	2a:3:1	(שמות ל)	chapter	miss	candidate (unread): nowhere	
+rashi	Keritot	11a:22:1	(ויקרא יט)	chapter	miss	candidate (unread): nowhere	
+rashi	Meilah	10b:4:3	(ויקרא יא)	chapter	miss	candidate (unread): nowhere	
+rashi	Meilah	13a:8:1	(דברים כג)	chapter	miss	candidate (unread): nowhere	
+rashi	Meilah	17b:5:2	(בראשית טז)	chapter	miss	candidate (unread): nowhere	
+rashi	Niddah	34b:8:1	(דברים ה׳:כ״ז)	verse	miss	convention: Decalogue chapter numbering	['Deuteronomy', 5, 30]
+tosafot	Shabbat	9a:7:1	(עירובין דף פמ: ושם)	talmud	malformed-numeral	real: impossible page numeral 'פמ'	
+tosafot	Shabbat	9b:1:1	(דף צפ: ושם)	talmud	malformed-numeral	real: impossible page numeral 'צפ'	
+tosafot	Shabbat	14a:2:2	(כרה פ"ח משנה ז)	mishnah	no-tractate	extraction noise	
+tosafot	Shabbat	20a:5:1	(ויקרא כ״ג:כ״א)	verse	miss	candidate (unread): nowhere	
+tosafot	Shabbat	41a:6:1	(רות נ)	chapter	no-such-chapter	real: misprinted chapter or verse number	
+tosafot	Shabbat	54a:4:1	(לקמן שבת דף כג:)	talmud	wrong-direction	real: 'לקמן' (later) points to an earlier page; 23b for 63b	
+tosafot	Shabbat	69a:6:1	(שמות כ״ג:י״ב)	verse	miss	candidate (unread): nowhere	
+tosafot	Shabbat	75a:6:1	(כלאים פ"מ משנה ה)	mishnah	no-such-chapter	real: no such Mishnah chapter (Kilayim has 9)	
+tosafot	Shabbat	83a:6:1	(פ"ר משנה ה)	mishnah	no-such-chapter	real: no such Mishnah chapter ('פ"ר' = 200)	
+tosafot	Shabbat	85b:3:1	(פ"ג משנה נ)	mishnah	no-such-mishnah	real: no such mishnah ('משנה נ' = 50)	
+tosafot	Shabbat	86a:3:1	(שמות ינו)	chapter	malformed-numeral	real: misprinted chapter or verse number	
+tosafot	Shabbat	89b:9:2	(מעילה נח.)	talmud	no-such-page	real: page past the end (Meilah ends 22a)	
+tosafot	Eruvin	80b:18:1	(לקמן דף פנ:)	talmud	malformed-numeral	real: impossible page numeral 'פנ'	
+tosafot	Pesachim	59a:18:1	(תזריע יולדת פרק ד מ"ג)	mishnah	no-tractate	extraction noise	
+tosafot	Pesachim	67a:8:1	(שמות י״ב:י׳)	verse	miss	candidate (unread): other book	['Genesis', 39, 10]
+tosafot	Rosh Hashanah	3b:1:1	(בראשית ח׳:י״ג)	verse	miss	candidate (unread): other book	['Leviticus', 5, 11]
+tosafot	Rosh Hashanah	13a:13:1	(ויקרא כ״ג:ל״ד)	verse	miss	candidate (unread): nowhere	
+tosafot	Rosh Hashanah	28a:13:1	(יבמות דף קנ: ושם)	talmud	no-such-page	real: page past the end (Yevamot ends 122b; 103b fits)	
+tosafot	Rosh Hashanah	33a:5:1	(דף צד.)	talmud	no-such-page	unresolved: page not in the tractates named nearby (read context)	
+tosafot	Yoma	51b:6:2	(שמות כ״ו:ל״ג)	verse	miss	candidate (unread): nowhere	
+tosafot	Yoma	54a:17:1	(שמות כ׳:ד׳)	verse	miss	candidate (unread): nowhere	
+tosafot	Yoma	69a:8:1	(שמות בח)	chapter	miss	candidate (unread): same book, other chapter	['Exodus', 28, 38]
+tosafot	Chagigah	6b:15:1	(פרק ד מ"ה)	mishnah	no-such-chapter	unresolved: page not in the tractates named nearby (read context)	
+tosafot	Chagigah	11a:12:2	(ויקרא יא)	chapter	miss	candidate (unread): nowhere	
+tosafot	Chagigah	19b:3:1	(פ"ח מ"א)	mishnah	no-such-chapter	unresolved: page not in the tractates named nearby (read context)	
+tosafot	Chagigah	19b:3:1	(בפ"ז מ"ה)	mishnah	no-such-chapter	unresolved: page not in the tractates named nearby (read context)	
+tosafot	Chagigah	19b:3:1	(פ"י מ"א)	mishnah	no-such-chapter	unresolved: page not in the tractates named nearby (read context)	
+tosafot	Yevamot	3b:5:1	(דברים כ״ד:ד׳)	verse	miss	candidate (unread): nowhere	
+tosafot	Yevamot	23a:13:1	(דברים ז׳:א׳)	verse	miss	candidate (unread): adjacent verse	['Deuteronomy', 7, 2]
+tosafot	Yevamot	31b:10:1	(דברים י״ט:ט״ו)	verse	miss	candidate (unread): nowhere	
+tosafot	Yevamot	32b:8:1	(ויקרא כ״ב:ב׳)	verse	miss	candidate (unread): nowhere	
+tosafot	Yevamot	53b:12:2	(דברים כ״ב:כ״ו)	verse	miss	candidate (unread): nowhere	
+tosafot	Yevamot	104b:8:1	(במדבר טו)	chapter	miss	candidate (unread): nowhere	
+tosafot	Ketubot	26a:5:2	(נחמיה י)	chapter	miss	candidate (unread): same book, other chapter	['Nehemiah', 13, 5]
+tosafot	Nedarim	7b:4:2	(שמות כ׳:כ״א)	verse	miss	candidate (unread): other book	['Deuteronomy', 12, 13]
+tosafot	Nedarim	10a:13:1	(שמות כ״ב:י׳)	verse	miss	candidate (unread): nowhere	
+tosafot	Nedarim	78a:11:1	(במדבר כח)	chapter	miss	candidate (unread): nowhere	
+tosafot	Nazir	23b:6:1	(בראשית י״ח:י״ב)	verse	miss	candidate (unread): nowhere	
+tosafot	Nazir	52b:7:2	(פ"א מ"ח)	mishnah	no-such-mishnah	unresolved: page not in the tractates named nearby (read context)	
+tosafot	Kiddushin	2a:1:6	(עזרא ד,ט)	verse	miss	candidate (unread): nowhere	
+tosafot	Kiddushin	2a:4:2	(ויקרא כ,יז)	verse	miss	candidate (unread): nowhere	
+tosafot	Kiddushin	2b:1:1	(ויקרא כה,נא)	verse	miss	candidate (unread): nowhere	
+tosafot	Kiddushin	2b:7:1	(יחזקאל ב,ט)	verse	miss	candidate (unread): nowhere	
+tosafot	Kiddushin	2b:8:1	(דברים כח,ז)	verse	miss	candidate (unread): nowhere	
+tosafot	Kiddushin	3b:7:1	(דברים כ״ב:ט״ז)	verse	miss	candidate (unread): nowhere	
+tosafot	Kiddushin	66b:9:1	(ויקרא א)	chapter	miss	candidate (unread): nowhere	
+tosafot	Bava Metzia	5a:15:1	(שבועות דף.)	talmud	malformed-numeral	real: page number missing	
+tosafot	Bava Metzia	88b:7:1	(דברים יד)	chapter	miss	candidate (unread): same book, other chapter	['Deuteronomy', 28, 51]
+tosafot	Bava Batra	26b:8:1	(מלאכי א׳:י״ג)	verse	miss	candidate (unread): nowhere	
+tosafot	Bava Batra	81b:4:2	(תמיד כט. מדות פ"ג מ"ח)	mishnah	no-tractate	extraction noise	
+tosafot	Sanhedrin	15b:7:1	(שמואל א יג)	chapter	miss	candidate (unread): nowhere	
+tosafot	Sanhedrin	19a:15:1	(שמואל א כ״ה:ל״ה)	verse	miss	candidate (unread): same chapter	['I_Samuel', 25, 13]
+tosafot	Makkot	14a:9:1	(דף נ.)	talmud	no-such-page	unresolved: page not in the tractates named nearby (read context)	
+tosafot	Shevuot	11b:5:1	(דברים יב)	chapter	miss	candidate (unread): nowhere	
+tosafot	Shevuot	12b:2:1	(ויקרא ה׳:י״ג)	verse	miss	candidate (unread): same book, other chapter	['Leviticus', 7, 14]
+tosafot	Zevachim	19b:13:1	(דף כח. פרק א מ"ד)	mishnah	no-tractate	extraction noise	
+tosafot	Zevachim	58a:13:1	(ויקרא ט״ז:י״ב)	verse	miss	candidate (unread): nowhere	
+tosafot	Zevachim	61b:8:1	(לקמן זבחים כג.)	talmud	wrong-direction	real: 'לקמן' and 'לעיל' point the wrong way	
+tosafot	Zevachim	61b:8:1	(לעיל זבחים דף ע:)	talmud	wrong-direction	real: 'לקמן' and 'לעיל' point the wrong way	
+tosafot	Menachot	18b:2:1	(במדבר ז)	chapter	miss	candidate (unread): nowhere	
+tosafot	Menachot	25b:3:2	(פרק שני מ"ו)	mishnah	malformed-numeral	extraction noise	
+tosafot	Menachot	33b:10:1	(תהלים נג)	chapter	miss	candidate (unread): same book, other chapter	['Psalms', 57, 1]
+tosafot	Menachot	39b:15:2	(ויקרא יא)	chapter	miss	candidate (unread): nowhere	
+tosafot	Menachot	58b:4:1	(במדבר ו)	chapter	miss	candidate (unread): nowhere	
+tosafot	Chullin	110b:3:1	(דברים טו)	chapter	miss	candidate (unread): nowhere	
+tosafot	Chullin	115a:3:1	(ויקרא כג)	chapter	miss	candidate (unread): same book, other chapter	['Leviticus', 22, 25]
+tosafot	Bekhorot	24b:7:1	(פ"ט משנה ו"ז)	mishnah	malformed-numeral	extraction noise	
+tosafot	Bekhorot	34a:4:1	(אסתר ז)	chapter	miss	candidate (unread): nowhere	
+tosafot	Bekhorot	37a:15:1	(עמוס ג)	chapter	miss	candidate (unread): nowhere	
+tosafot	Arakhin	13b:4:1	(דברי הימים ב ה)	chapter	miss	candidate (unread): nowhere	
+tosafot	Temurah	33b:17:2	(דברים יב)	chapter	miss	candidate (unread): other book	['II_Samuel', 16, 5]
+tosafot	Meilah	3b:9:1	(ויקרא ז)	chapter	miss	candidate (unread): other book	['Genesis', 18, 22]
+tosafot	Meilah	7b:14:1	(ויקרא ז)	chapter	miss	candidate (unread): nowhere	
+tosafot	Niddah	50a:15:1	(כריתות דף)	talmud	malformed-numeral	real: page number missing	
+bartenura	Mishnah Berakhot	4:6:1	(דברי הימים ב ב)	chapter	miss	candidate (unread): nowhere	
+bartenura	Mishnah Peah	6:1:2	(שמות כה)	chapter	miss	candidate (unread): same book, other chapter	['Exodus', 23, 11]
+bartenura	Mishnah Bikkurim	4:3:2	(ועין תוספות יום טוב בבא בתרא פרק ט משנה ב)	mishnah	no-tractate	extraction noise	
+bartenura	Mishnah Shabbat	19:3:4	(בראשית טז)	chapter	miss	candidate (unread): same book, other chapter	['Genesis', 17, 10]
+bartenura	Mishnah Shabbat	19:6:3	(שמות י)	chapter	miss	candidate (unread): same book, other chapter	['Exodus', 12, 45]
+bartenura	Mishnah Pesachim	1:1:3	(בראשית מ)	chapter	miss	candidate (unread): same book, other chapter	['Genesis', 44, 12]
+bartenura	Mishnah Beitzah	1:2:3	(במדבר כח)	chapter	miss	candidate (unread): nowhere	
+bartenura	Mishnah Ta'anit	2:4:3	(שמואל ב כא)	chapter	miss	candidate (unread): nowhere	
+bartenura	Mishnah Ta'anit	4:5:1	(נחמיה ו)	chapter	miss	candidate (unread): same book, other chapter	['Nehemiah', 10, 35]
+bartenura	Mishnah Bava Batra	8:1:5	(במדבר לז)	chapter	no-such-chapter	real: misprinted chapter or verse number	
+bartenura	Mishnah Menachot	11:5:1	(שמות כח)	chapter	miss	candidate (unread): same book, other chapter	['Exodus', 25, 23]
+bartenura	Mishnah Keritot	2:4:7	(במדבר ח)	chapter	miss	candidate (unread): same book, other chapter	['Numbers', 5, 6]
+bartenura	Mishnah Oholot	2:2:9	(איוב כח)	chapter	miss	candidate (unread): same book, other chapter	['Job', 25, 6]
+bartenura	Mishnah Tahorot	6:4:1	(במדבר ד)	chapter	miss	candidate (unread): same book, other chapter	['Numbers', 5, 13]

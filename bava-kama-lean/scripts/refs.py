@@ -45,6 +45,16 @@ def tanakh():
     raw = load.tanakh_raw()
     verses = {}   # (book, ch, v) -> {"k": tokens (ketiv), "q": tokens (qeri), "text": str}
     counts = {}
+    raw = {b: [list(c) for c in chs] for b, chs in raw.items()}
+    # Sefaria's "Text Only" prints the four short commandments as one verse (Exod 20:13,
+    # Deut 5:17); standard Bibles number them as four, and the Talmud's editors cite by
+    # the standard numbering. Split them so the table matches.
+    for b, c, v, sep in (("Exodus", 20, 13, " לא "), ("Deuteronomy", 5, 17, " ולא ")):
+        text = raw[b][c - 1][v - 1]
+        parts = text.split(sep)
+        if len(parts) == 4:
+            parts = [parts[0]] + [sep.strip() + " " + x for x in parts[1:]]
+            raw[b][c - 1][v - 1:v] = parts
     for b, chs in raw.items():
         counts[b] = [len(c) for c in chs]
         for ci, c in enumerate(chs, 1):

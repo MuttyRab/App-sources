@@ -4,9 +4,11 @@
 # The Tanakh's structure
 
 Every book of the Tanakh with the number of verses in each chapter, from Sefaria's
-"Tanach with Text Only" (public domain). This is the table a citation's chapter and verse are
-checked against. Sefaria numbers 23,206 verses; editions differ slightly in how they divide a
-few chapters (the Decalogue above all), so a count is only as standard as this source.
+"Tanach with Text Only" (public domain), 23,212 verses. That edition prints the four short
+commandments ("לא תרצח לא תנאף לא תגנב לא תענה") as one verse in Exodus 20 and Deuteronomy 5;
+they are split here into four, the standard numbering the Talmud's editors cite by. Inside the
+Decalogue itself the editors often follow an older division, so a citation there that is a
+verse or so off is a numbering convention, not an error (see SHAS.md).
 -/
 
 namespace BavaKama.Refs
@@ -101,10 +103,10 @@ def Book.hebrew : Book → String
 /-- Verses in each chapter, chapter 1 first. -/
 def Book.chapters : Book → List Nat
   | .genesis => [31, 25, 24, 26, 32, 22, 24, 22, 29, 32, 32, 20, 18, 24, 21, 16, 27, 33, 38, 18, 34, 24, 20, 67, 34, 35, 46, 22, 35, 43, 54, 33, 20, 31, 29, 43, 36, 30, 23, 23, 57, 38, 34, 34, 28, 34, 31, 22, 33, 26]
-  | .exodus => [22, 25, 22, 31, 23, 30, 29, 28, 35, 29, 10, 51, 22, 31, 27, 36, 16, 27, 25, 23, 37, 30, 33, 18, 40, 37, 21, 43, 46, 38, 18, 35, 23, 35, 35, 38, 29, 31, 43, 38]
+  | .exodus => [22, 25, 22, 31, 23, 30, 29, 28, 35, 29, 10, 51, 22, 31, 27, 36, 16, 27, 25, 26, 37, 30, 33, 18, 40, 37, 21, 43, 46, 38, 18, 35, 23, 35, 35, 38, 29, 31, 43, 38]
   | .leviticus => [17, 16, 17, 35, 26, 23, 38, 36, 24, 20, 47, 8, 59, 57, 33, 34, 16, 30, 37, 27, 24, 33, 44, 23, 55, 46, 34]
   | .numbers => [54, 34, 51, 49, 31, 27, 89, 26, 23, 36, 35, 16, 33, 45, 41, 35, 28, 32, 22, 29, 35, 41, 30, 25, 18, 65, 23, 31, 39, 17, 54, 42, 56, 29, 34, 13]
-  | .deuteronomy => [46, 37, 29, 49, 30, 25, 26, 20, 29, 22, 32, 31, 19, 29, 23, 22, 20, 22, 21, 20, 23, 29, 26, 22, 19, 19, 26, 69, 28, 20, 30, 52, 29, 12]
+  | .deuteronomy => [46, 37, 29, 49, 33, 25, 26, 20, 29, 22, 32, 31, 19, 29, 23, 22, 20, 22, 21, 20, 23, 29, 26, 22, 19, 19, 26, 69, 28, 20, 30, 52, 29, 12]
   | .joshua => [18, 24, 17, 24, 15, 27, 26, 35, 27, 43, 23, 24, 33, 15, 63, 10, 18, 28, 51, 9, 45, 34, 16, 33]
   | .judges => [36, 23, 31, 24, 31, 40, 25, 35, 57, 18, 40, 15, 25, 20, 20, 31, 13, 31, 30, 48, 25]
   | .oneSamuel => [28, 36, 21, 22, 12, 21, 17, 22, 27, 27, 15, 25, 23, 52, 35, 23, 58, 30, 24, 42, 16, 23, 28, 23, 44, 25, 12, 25, 11, 31, 13]
