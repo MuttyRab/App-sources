@@ -285,7 +285,11 @@ theorem resolved_consistent : Consistent [meitavMuad, tamMigufo] :=
 end Meitav
 
 /-! ## 6. "In every place" (1:2) against eating in the public domain (2:2).
-Not addressed in the Gemara pages read (9b–10a, 13b–14a); the resolution is this project's. -/
+Not addressed in the Gemara pages read (9b–10a, 13b–14a). The commentators answer it from the
+text: Melekhet Shlomo reports that R. Yehosef deleted the words "ובכל מקום" and found them
+missing "in all the books", and the Kaufmann manuscript lacks them. Without them, 1:2 claims
+nothing about the public domain and there is no clash. The reading below, that 1:2's place
+clause is qualified by chapter 2, also removes it. -/
 
 namespace BechalMakom
 
@@ -311,8 +315,9 @@ theorem literal_contradiction : ¬ Consistent [everywhere, shenPublic] :=
       rw [h] at h₂
       cases h₂
 
-/-- The reading that removes the clash (this project's): 1:2's place clause is qualified by
-chapter 2 for eating and walking. -/
+/-- A reading that removes the clash while keeping the words: 1:2's place clause is qualified
+by chapter 2 for eating and walking (cf. Bartenura and Tosafot Yom Tov on 1:2, citing Rashi
+13b: eating and walking need "בשדה אחר"). -/
 def everywhereButShenRegel : Ruling (Damager × Domain) Bool :=
   fun f => ∀ d, d ≠ .shen → d ≠ .regel → f (d, .reshutHarabim) = true
 
@@ -475,7 +480,9 @@ theorem resolved_consistent : Consistent [exempt44, guardianMuad] :=
 end Apotropos
 
 /-! ## 10. "An ox pays only for the damage" (8:2) against kofer and the thirty sela'im (4:5).
-Not addressed in the Gemara pages read (87a); the resolution is this project's. -/
+Not addressed in the Gemara pages read (87a). Bartenura on 8:2 grounds "only the damage" in
+"איש בעמיתו — ולא שור בעמיתו", which concerns the payments for an injury; so 8:2 compares
+injuries, as modelled here. -/
 
 namespace RakNezek
 
@@ -518,7 +525,9 @@ theorem resolved_consistent : Consistent [onlyNezekForInjury, deathPayments] := 
 end RakNezek
 
 /-! ## 11. "All robbers pay as at the time of the robbery" (9:1) against "here is yours before
-you" (9:2, 10:5). For land, Gemara 117b; for 9:2, the resolution is this project's. -/
+you" (9:2, 10:5). For land, Gemara 117b. For 9:2, Bartenura and Tosafot Yom Tov on 9:1–9:2: the
+robber pays the old value only where the object changed (שינוי קונה, from "אשר גזל", Lev 5:23,
+through the Gemara at 66a–67a); an unchanged object is returned. -/
 
 namespace KeshaatHagezelah
 
@@ -622,7 +631,9 @@ inductive Obligation where
   | emancipation
   deriving DecidableEq, Repr
 
-/-- Read with one sense of liability, the two clash. 3:10: והוא שסימא את עין עבדו... חייב. -/
+/-- Read with one sense of liability, the two clash. 3:10: והוא שסימא את עין עבדו... חייב.
+Rambam on 3:10: "חייב" means the slave goes free, as the verse says; Bartenura and Tiferet
+Yisrael agree. That is the two-obligation reading below. -/
 def liable310 : Ruling Unit Bool := fun f => f () = true
 
 /-- 8:5: והחובל בעבד כנעני שלו — פטור מכלן. -/

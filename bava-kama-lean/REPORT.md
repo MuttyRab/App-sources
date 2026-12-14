@@ -15,7 +15,8 @@ logical problem found by the method below, and gives the Lean theorem that prove
 4. **Resolution.** The rulings are then restated as the Gemara qualifies them. Lean proves
    them consistent by exhibiting a decision that satisfies them all (`…_consistent`). A
    resolution is credited to the Gemara only if it was read on the page cited. Where the
-   pages read do not address a clash, the resolution is marked as this project's.
+   pages read do not address a clash, the commentators on the Mishnah were checked (Rambam,
+   Bartenura, Tosafot Yom Tov, Melekhet Shlomo, Tiferet Yisrael), and the source is named.
 5. **Arguments.** Where the Mishnah argues, counts or computes, the step is checked: an
    a-fortiori argument, a reductio, a sum, a recursion.
 
@@ -53,9 +54,10 @@ no `sorry`. The second command re-checks one file from source, bypassing Lake's 
   - **Resolved by the Gemara on the pages read (10):** C1, C2, C3, C4, C5, C7, C8, C9,
     C13, C14. C7's exemptions get their reasons partly from the Gemara and partly from the
     Mishnah itself.
-  - **Not addressed on the pages read (4).** For these the resolution offered is this
-    project's: C6, C10 and C12; and in C11, the 9:2 cases (the land case of C11 is
-    resolved at 117b).
+  - **Resolved by the commentators (4):** C6, C10, C12, and the 9:2 cases of C11 (its land
+    case is resolved at 117b). The Gemara pages read do not address them; the commentators
+    do, three of them the way this project first proposed. For C6 they go further: the
+    words "ובכל מקום" are probably not original (Melekhet Shlomo; absent in Kaufmann).
   - Every resolved set is proved consistent.
 - **No argument in the Mishnah is invalid given its premises.** R. Tarfon's a-fortiori
   arguments, the Sages' dayo, Rabban Shimon ben Gamliel's reductio, the counts, the sums in
@@ -82,13 +84,13 @@ no `sorry`. The second command re-checks one file from source, bypassing Lake's 
 | C3 | 1:4 | "חמשה מועדין", then eleven are named. | `Counts.chamishah_muadin_names_eleven` | The text is abbreviated (חסורי מחסרא). | Gemara 16a (Ravina) |
 | C4 | 1:4 / 4:5, 4:3 | "The only difference between tam and mu'ad" is half against full. But 4:5 says a tam is exempt from kofer, and 4:3 says a gentile's tam pays in full. | `MahBein.clash_with_kofer`, `MahBein.clash_with_gentile` | 1:4 is R. Yosei HaGelili (a tam pays half kofer); 4:5 is the Sages. For gentiles there is a separate verse. | Gemara 15a; 38a |
 | C5 | 1:1, 1:2 / 1:4 | Every payment is "from the best of his land". A tam pays "from its body". | `Meitav.literal_contradiction` | 1:1 speaks of what is mu'ad from the outset. | Gemara 4a |
-| C6 | 1:2 / 2:2 | Liability "in every place" except the damager's own and the shared domain, so the public domain is included. 2:2: eating in the public domain is exempt. | `BechalMakom.literal_contradiction` | 1:2's place clause is qualified by chapter 2 for eating and walking. | Not found on 9b–10a or 13b–14a; the resolution is this project's |
+| C6 | 1:2 / 2:2 | Liability "in every place" except the damager's own and the shared domain, so the public domain is included. 2:2: eating in the public domain is exempt. | `BechalMakom.literal_contradiction` | The words "ובכל מקום" are probably not original: R. Yehosef deleted them and found them missing "in all the books"; the Kaufmann manuscript lacks them. Keeping them, 1:2's place clause is qualified by chapter 2 for eating and walking. | Melekhet Shlomo on 1:2; Bartenura and Tosafot Yom Tov on 1:2 (citing Rashi 13b). Not found on 9b–10a or 13b–14a |
 | C7 | 2:6 / 3:1, 3:5, 3:6, 8:5, 8:7 | "A person is always mu'ad… pays in full". Six rulings exempt a person. | `AdamMuad.clash` (any exemption) | 2:6 means a person never pays half. Each exemption has its own reason: people don't watch the road (27b); both had the right to walk (3:5); running at Friday dusk is permitted (32a); a capital crime (8:5); a waiver (8:7). | Gemara 27b, 32a; Mishnah 3:5, 8:5, 8:7 |
 | C8 | 5:3 / 4:5 | An ox that falls into a pit onto a father or son "pays kofer". A tam is exempt from kofer. | `KoferBabor.literal_contradiction` | Rav: an ox mu'ad to fall on people in pits. Shmuel: R. Yosei HaGelili. Ulla: R. Yosei HaGelili together with R. Tarfon. | Gemara 48b ("ואמאי? הא תם הוא!") |
 | C9 | 4:4 | The ox of a deaf-mute, imbecile or minor is exempt, yet the court appoints a guardian for it. | `Apotropos.literal_contradiction` | Rava: the guardian is appointed once the ox is shown to gore habitually, to make it mu'ad. | Gemara 39a ("הא גופא קשיא") |
-| C10 | 8:2 / 4:5 | "An ox pays only for the damage". 4:5: kofer, and thirty sela'im for a slave. | `RakNezek.literal_contradiction` | 8:2 compares injuries, not deaths. | Not found on 87a; the resolution is this project's |
-| C11 | 9:1 / 9:2, 10:5 | "All robbers pay as at the time of the robbery". Yet in five cases the robber says "here is yours before you". | `KeshaatHagezelah.clash_9_2`, `clash_10_5` | Land is not subject to robbery's payments (כלל ופרט וכלל). In 9:2, the robber pays where the object itself changed, and returns it where it is whole and lost value only through its legal status. | Land: Gemara 117b. The 9:2 reading is this project's, drawn from 9:2's own pairs |
-| C12 | 3:10 / 8:5 | Blinding his own slave: "liable". Wounding his own slave: "exempt from all". | `EvedKenaani.literal_contradiction` | The two words name different obligations: freeing the slave (Exodus 21:26–27), and the five payments. | The verse; the resolution is this project's |
+| C10 | 8:2 / 4:5 | "An ox pays only for the damage". 4:5: kofer, and thirty sela'im for a slave. | `RakNezek.literal_contradiction` | 8:2 compares injuries, not deaths: "only the damage" comes from "איש בעמיתו — ולא שור בעמיתו". | Bartenura on 8:2. Not found on 87a |
+| C11 | 9:1 / 9:2, 10:5 | "All robbers pay as at the time of the robbery". Yet in five cases the robber says "here is yours before you". | `KeshaatHagezelah.clash_9_2`, `clash_10_5` | Land is not subject to robbery's payments (כלל ופרט וכלל). In 9:2, the robber pays where the object itself changed, and returns it where it is whole and lost value only through its legal status. | Land: Gemara 117b. The 9:2 cases: Bartenura and Tosafot Yom Tov on 9:1–9:2 (שינוי קונה, from "אשר גזל"; Gemara 66a–67a) |
+| C12 | 3:10 / 8:5 | Blinding his own slave: "liable". Wounding his own slave: "exempt from all". | `EvedKenaani.literal_contradiction` | The two words name different obligations: freeing the slave (Exodus 21:26–27), and the five payments. | Rambam on 3:10 ("the slave goes free, as the verse explains"); Bartenura, Tiferet Yisrael |
 | C13 | 4:3 | The consecrated-ox rulings rest on רעהו and are symmetric; the gentile rulings are not. No reading of רעהו yields both gentile rulings. | `Reiehu.mimah_nafshach` | A different verse (ראה ויתר גוים). | Gemara 38a (the Gemara's own ממה נפשך) |
 | C14 | 4:9 | R. Yehuda: a guarded tam pays, a guarded mu'ad does not. Everywhere else a mu'ad pays at least what a tam does. | `Shemirah.literal_breaks_order` | Rav Adda bar Ahava: only the mu'ad's extra half is exempt; it still pays a tam's half. | Gemara 45b |
 

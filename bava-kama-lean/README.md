@@ -6,8 +6,8 @@ checks every proof. There are 154 theorems and no `sorry`. It uses core Lean onl
 Mathlib); a full build takes about three minutes, mostly the verse-reference checks.
 
 **[REPORT.md](REPORT.md)** covers the whole tractate (79 mishnayot). It lists the 14
-contradictions found under a literal reading, how the Gemara resolves each (or that the
-pages read do not), and the checks of the Mishnah's arguments and arithmetic, all with
+contradictions found under a literal reading, how the Gemara or, for four, the commentators
+on the Mishnah resolve each, and the checks of the Mishnah's arguments and arithmetic, all with
 the Lean theorems that prove them.
 
 **[LEXIFINA.md](LEXIFINA.md)** applies Lexifina's method for the US Code to the whole

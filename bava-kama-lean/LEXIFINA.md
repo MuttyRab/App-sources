@@ -30,7 +30,7 @@ is mine; no independent reader has checked it.
 | Citation numerals well formed | proved | 856 numerals | **1** typo |
 | Mishnah vs the Bavli's copy of it | mechanical, all hits read | 4,261 words | 169 differences → **5** that matter, none a contradiction |
 | Source integrity | mechanical, read | 236 amudim, 4,314 segments | 1 segment break inside a parenthesis |
-| Contradictions between rulings | proved + reading ([REPORT.md](REPORT.md)) | 79 mishnayot | 14 literal clashes: 10 resolved by the Gemara, 4 not addressed on the pages read |
+| Contradictions between rulings | proved + reading ([REPORT.md](REPORT.md)) | 79 mishnayot | 14 literal clashes: 10 resolved by the Gemara, 4 by the commentators |
 | Invalid arguments | proved ([REPORT.md](REPORT.md)) | 10 arguments | 0 (six rest on an unstated premise) |
 
 Lexifina's counts are large because the US Code is large: 2.6 million subdivisions and 1.2
@@ -62,9 +62,11 @@ first word may differ by one prefix letter or a final ה (`BavaKama/Refs/Check.l
 
 R1–R3 all point one verse early, inside the Decalogue, where editions divide the verses
 differently. The citations are editorial: the Vilna Talmud prints none there. So these are the
-counterpart of Lexifina's "mis-aimed references". R4 and R5 are in the Gemara's own words. R4 is a misquotation; I
-have not checked what the commentators say about it. R5 attributes a non-canonical text to
-Scripture, a well-known case.
+counterpart of Lexifina's "mis-aimed references". R4 and R5 are in the Gemara's own words, and the commentators
+saw both. For R5, Tosafot (92b): "כל עוף למינו ישכון — אין זה מקרא בכל התורה, ושמא בספר בן
+סירא הוא". For R4, the Netziv (Haamek Davar on Deut 6:3) and the Torah Temimah (on Deut 6:1)
+quote the passage with the verse's own wording, "וזאת המצוה", correcting it silently, and the
+Steinsaltz edition cites it as "ראה דברים ו, א".
 
 ### Also proved
 
@@ -108,8 +110,8 @@ Kaufmann manuscript:
    (`Text.figure_4_5`).
 2. **9:9, wording that is wrong if read literally.** The Bavli's copy has "משלם קרן וחומש
    **ואשם** לבניו". Read literally, the guilt-offering, a sacrifice, is paid to the heirs.
-   The Vilna Mishnah and Kaufmann lack "ואשם". It reads sensibly only if the asham is taken as a
-   separate obligation.
+   The Vilna Mishnah and Kaufmann lack "ואשם", and Melekhet Shlomo on 9:9 says it must go:
+   "קרן וחומש לבניו — כך צ״ל, ומלת ואשם צריך למחוק אותה".
 3. **9:7, a threshold worded three ways.** Chomesh is paid on chomesh "until the principal is
    less than a perutah" (Vilna Mishnah), "…from a perutah" (Bavli), or "…a perutah" (Kaufmann).
    The Vilna wording is what [REPORT.md](REPORT.md) A7 models.
