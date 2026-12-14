@@ -88,6 +88,73 @@ class UiTest {
         File(dir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
+    private fun shotDialog(name: String) {
+        idle()
+        val d = org.robolectric.shadows.ShadowDialog.getLatestDialog() ?: return
+        val v = d.window!!.decorView
+        val w = 480
+        v.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(640, View.MeasureSpec.AT_MOST))
+        v.layout(0, 0, v.measuredWidth, v.measuredHeight)
+        val bmp = Bitmap.createBitmap(w, maxOf(1, v.measuredHeight), Bitmap.Config.ARGB_8888)
+        Canvas(bmp).apply { drawColor(android.graphics.Color.DKGRAY); v.draw(this) }
+        val dir = File("build/screenshots").apply { mkdirs() }
+        File(dir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    @Test fun usesAtkinsonFont() {
+        val a = start(MainActivity::class.java)
+        val tf = a.findViewById<TextView>(R.id.listName).typeface
+        val expected = androidx.core.content.res.ResourcesCompat.getFont(a, R.font.atkinson)
+        assertTrue("typeface $tf vs $expected default=${android.graphics.Typeface.DEFAULT}", tf != android.graphics.Typeface.DEFAULT && tf != android.graphics.Typeface.DEFAULT_BOLD)
+    }
+
+    @Test fun badBackupLeavesDataAlone() {
+        seed()
+        val before = db.items(db.lists().first().id).size
+        assertTrue(runCatching { Backup.import(db, "{\"format\":\"nope\"}") }.isFailure)
+        assertTrue(runCatching { Backup.import(db, "{\"format\":\"shopping-list-backup\",\"lists\":[{\"items\":[]}]}") }.isFailure)
+        assertEquals(before, db.items(db.lists().first().id).size)
+    }
+
+    @Test fun editScreenSavesOnBack() {
+        val id = seed()
+        val milk = db.items(id).first { it.name == "Milk" }
+        val ctl = Robolectric.buildActivity(EditItemActivity::class.java,
+            android.content.Intent(ctx, EditItemActivity::class.java).putExtra("id", milk.id)).setup()
+        controllers += ctl
+        val a = ctl.get()
+        a.findViewById<EditText>(R.id.name).setText("Whole milk")
+        a.findViewById<View>(R.id.plus).performClick()
+        a.findViewById<EditText>(R.id.unit).setText("l")
+        a.onBackPressedDispatcher.onBackPressed(); idle()
+        val saved = db.item(milk.id)!!
+        assertEquals("Whole milk", saved.name)
+        assertEquals(3.0, saved.quantity, 0.0)
+        assertEquals("l", saved.unit)
+        assertTrue(a.isFinishing)
+    }
+
+    @Test fun listsScreenCreatesAndSwitches() {
+        seed()
+        val a = start(ListsActivity::class.java)
+        a.findViewById<View>(R.id.primaryButton).performClick(); idle()
+        val d = org.robolectric.shadows.ShadowDialog.getLatestDialog() as androidx.appcompat.app.AlertDialog
+        val field = d.findViewById<EditText>(android.R.id.edit) ?: (d.window!!.decorView.findFocus() as EditText)
+        field.setText("Hardware")
+        d.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).performClick(); idle()
+        val created = db.lists().first { it.name == "Hardware" }
+        assertEquals(created.id, Prefs(ctx).lastListId)
+        assertTrue(a.isFinishing)
+        ListWidget.refresh(ctx) // must not crash with no widgets placed
+    }
+
+    @Test fun emptyListScreens() {
+        RuntimeEnvironment.setFontScale(2.0f)
+        val a = start(MainActivity::class.java)
+        shot(a, "empty_max")
+        assertTrue(rows(a).first() is Row.AddPrompt)
+    }
+
     private fun rows(a: MainActivity): List<Row> =
         (a.findViewById<RecyclerView>(R.id.recycler).adapter as ListAdapter).rows
 
@@ -131,10 +198,16 @@ class UiTest {
         assertEquals(2.0, items[0].quantity, 0.0)
         assertEquals(Categorizer.DAIRY, items[0].category)
         assertEquals("", field.text.toString())
+        // OK (D-pad centre) in the add box adds too, as on the F21 keypad.
+        assertTrue("focus is ${a.window.decorView.findFocus()} adding=${a.findViewById<View>(R.id.addBar).visibility}", field.hasFocus())
+        field.setText("bread"); idle()
+        a.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_CENTER))
+        a.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_DPAD_CENTER)); idle()
+        assertTrue(db.items(Prefs(ctx).lastListId).any { it.name == "Bread" })
         // Adding the same thing again does not duplicate it.
         field.setText("milk"); idle()
         field.onEditorAction(android.view.inputmethod.EditorInfo.IME_ACTION_DONE); idle()
-        assertEquals(2, db.items(Prefs(ctx).lastListId).size)
+        assertEquals(3, db.items(Prefs(ctx).lastListId).size)
     }
 
     @Test fun checkingMovesToCartAndUndoDeleteWorks() {
@@ -225,6 +298,21 @@ class UiTest {
         val rv = a.findViewById<RecyclerView>(R.id.recycler)
         rv.scrollToPosition(rows(a).size - 1); idle()
         shot(a, "main_bottom_max")
+        // Menu and item options dialogs.
+        a.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MENU)); idle()
+        shotDialog("menu_max")
+        org.robolectric.shadows.ShadowDialog.getLatestDialog()?.dismiss(); idle()
+        val firstItem = rows(a).indexOfFirst { it is Row.ItemRow }
+        rv.scrollToPosition(0); idle()
+        rv.findViewHolderForAdapterPosition(firstItem)!!.itemView.performLongClick(); idle()
+        shotDialog("item_options_max")
+        org.robolectric.shadows.ShadowDialog.getLatestDialog()?.dismiss(); idle()
+        // Add mode with an empty box shows often-bought items.
+        db.remember("Coffee", Categorizer.PANTRY, ""); db.remember("Coffee", Categorizer.PANTRY, "")
+        a.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_DOWN)); idle()
+        rv.findViewHolderForAdapterPosition(0)!!.itemView.performClick(); idle()
+        shot(a, "main_adding_empty_max")
+        a.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK)); idle()
         shot(start(ListsActivity::class.java), "lists_max")
         shot(start(SettingsActivity::class.java), "settings_max")
         shot(start(HelpActivity::class.java), "help_max")

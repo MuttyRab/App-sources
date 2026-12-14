@@ -51,7 +51,7 @@ class ListsActivity : SimpleScreen() {
         opts += "Rename" to {
             prompt("Rename list", list.name, "Save") { n -> if (n.isNotBlank()) { db.renameList(id, n); refresh("$id") } }
         }
-        opts += "Copy as new list" to {
+        opts += "Copy" to {
             prompt("Name for the copy", "${list.name} copy", "Copy") { n ->
                 if (n.isNotBlank()) { val nid = db.duplicateList(id, n); refresh("$nid") }
             }
@@ -61,7 +61,7 @@ class ListsActivity : SimpleScreen() {
             startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain")
                 .putExtra(Intent.EXTRA_SUBJECT, list.name).putExtra(Intent.EXTRA_TEXT, text), "Share ${list.name}"))
         }
-        opts += "Move up or down" to { startMove(row.key) }
+        opts += "Move" to { startMove(row.key) }
         opts += "Delete" to {
             val n = list.total
             confirm("Delete ${list.name}?", if (n > 0) "It has $n items. This can't be undone." else null, "Delete") {

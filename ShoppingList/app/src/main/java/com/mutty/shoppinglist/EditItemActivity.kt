@@ -73,6 +73,18 @@ class EditItemActivity : BaseActivity() {
         }
     }
 
+    /** OK on a text box moves to the next box; on the last one it saves. */
+    override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
+        val f = window.decorView.findFocus()
+        if (event.keyCode == android.view.KeyEvent.KEYCODE_DPAD_CENTER && f is EditText) {
+            if (event.action == android.view.KeyEvent.ACTION_UP) {
+                if (f === note) saveAndClose() else f.focusSearch(View.FOCUS_DOWN)?.requestFocus()
+            }
+            return true
+        }
+        return super.dispatchKeyEvent(event)
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString("category", category)

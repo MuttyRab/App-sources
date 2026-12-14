@@ -280,6 +280,8 @@ class MainActivity : BaseActivity() {
         }
         addText(text)
         addField.setText("")
+        // Reset any half-typed T9 word so the next item starts clean.
+        (getSystemService(INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager).restartInput(addField)
     }
 
     private fun addText(text: String) = addParsedList(QuickAdd.parseAll(text))
@@ -429,15 +431,15 @@ class MainActivity : BaseActivity() {
     private fun itemActions(item: Item) {
         val opts = ArrayList<Pair<String, () -> Unit>>()
         opts += "Edit" to { openEdit(item.id) }
-        opts += (if (item.checked) "Put back on list" else "Mark as in cart") to {
+        opts += (if (item.checked) "Uncheck" else "Check off") to {
             val p = adapter.rows.indexOfFirst { it is Row.ItemRow && it.item.id == item.id }
             toggle(item, p.coerceAtLeast(0))
         }
-        opts += "Quantity +1" to { changeQty(item, +1.0) }
-        if (item.quantity > 1) opts += "Quantity −1" to { changeQty(item, -1.0) }
-        if (!item.checked || prefs.checkedMode == Prefs.CheckedMode.KEEP_IN_PLACE) opts += "Move up or down" to { startMove(item.id) }
-        opts += "Change aisle" to { pickCategory(item) }
-        if (db.lists().size > 1) opts += "Move to another list" to { moveToList(item) }
+        opts += "One more" to { changeQty(item, +1.0) }
+        if (item.quantity > 1) opts += "One less" to { changeQty(item, -1.0) }
+        if (!item.checked || prefs.checkedMode == Prefs.CheckedMode.KEEP_IN_PLACE) opts += "Move" to { startMove(item.id) }
+        opts += "Aisle" to { pickCategory(item) }
+        if (db.lists().size > 1) opts += "Other list" to { moveToList(item) }
         opts += "Delete" to { deleteItems(listOf(item)) }
         choose(item.name, opts.map { it.first }) { opts[it].second() }
     }
@@ -612,7 +614,12 @@ class MainActivity : BaseActivity() {
                 KeyEvent.KEYCODE_5, KeyEvent.KEYCODE_ESCAPE -> return true
             }
         }
-        if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0 && currentFocus !is EditText) {
+        // OK in the add box adds the item (a text box would otherwise just reopen the keyboard).
+        if (event.keyCode == KeyEvent.KEYCODE_DPAD_CENTER && addField.isFocused) {
+            if (event.action == KeyEvent.ACTION_UP) addFromField()
+            return true
+        }
+        if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0 && window.decorView.findFocus() !is EditText) {
             when (event.keyCode) {
                 KeyEvent.KEYCODE_STAR -> { openLists(); return true }
                 KeyEvent.KEYCODE_POUND -> { focusedItem()?.let { itemActions(it) } ?: showMenu(); return true }
@@ -664,24 +671,24 @@ class MainActivity : BaseActivity() {
         val anyChecked = items.any { it.checked }
         val opts = ArrayList<Pair<String, () -> Unit>>()
         opts += "Lists" to { openLists() }
-        opts += "Share this list" to { shareList() }
-        if (anyChecked) opts += "Uncheck all (shop again)" to {
+        opts += "Share" to { shareList() }
+        if (anyChecked) opts += "Uncheck all" to {
             val snapshot = items
             db.uncheckAll(listId); reloadItems()
             offerUndo("Unchecked all") { db.restoreItems(snapshot); reloadItems() }
         }
-        if (anyChecked) opts += "Delete items in cart" to { deleteItems(items.filter { it.checked }) }
-        opts += (if (prefs.groupByCategory) "Group by aisle: on" else "Group by aisle: off") to {
+        if (anyChecked) opts += "Clear cart" to { deleteItems(items.filter { it.checked }) }
+        opts += (if (prefs.groupByCategory) "Ungroup aisles" else "Group by aisle") to {
             prefs.groupByCategory = !prefs.groupByCategory; render()
         }
         opts += "Sort A to Z" to { sortAZ() }
         opts += "Paste items" to { pasteItems() }
-        opts += "Aisles (categories)" to { startActivity(Intent(this, CategoriesActivity::class.java)) }
-        if (items.isNotEmpty()) opts += "Delete all items" to {
+        opts += "Aisles" to { startActivity(Intent(this, CategoriesActivity::class.java)) }
+        if (items.isNotEmpty()) opts += "Delete all" to {
             confirm("Delete all ${items.size} items?", "You can undo this right after.", "Delete all") { deleteItems(items) }
         }
         opts += "Settings" to { startActivity(Intent(this, SettingsActivity::class.java)) }
-        opts += "Help and keys" to { startActivity(Intent(this, HelpActivity::class.java)) }
+        opts += "Help" to { startActivity(Intent(this, HelpActivity::class.java)) }
         choose(null, opts.map { it.first }) { opts[it].second() }
     }
 

@@ -12,7 +12,7 @@ class HelpActivity : SimpleScreen() {
         SimpleRow("k3", "Any letter or number", "Start adding an item"),
         SimpleRow("k4", "*", "Switch lists"),
         SimpleRow("k5", "Menu key", "Share, uncheck all, sort, settings"),
-        SimpleRow("k6", "Moving an item", "Press # then Move up or down. Use ▲ ▼ (or 2 and 8), then OK"),
+        SimpleRow("k6", "Moving an item", "Press #, pick Move, use ▲ ▼ (or 2 and 8), then OK"),
         SimpleRow("k7", "Back", "Clears the add box first, then leaves"),
         SimpleRow("h1", "Touch", header = true),
         SimpleRow("t1", "Tap", "Check off"),

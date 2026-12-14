@@ -4,7 +4,15 @@ import android.content.Context
 import android.content.res.Configuration
 import android.os.Bundle
 import android.text.InputType
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.util.TypedValue
 import android.view.KeyEvent
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import android.widget.BaseAdapter
+import android.widget.ImageView
+import android.widget.TextView
 import android.view.View
 import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
@@ -35,6 +43,11 @@ open class BaseActivity : AppCompatActivity() {
         appliedScale = prefs.textScale
         setTheme(themeRes(prefs.theme))
         super.onCreate(savedInstanceState)
+        val light = prefs.theme == Prefs.Theme.LIGHT
+        androidx.core.view.WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = light
+            isAppearanceLightNavigationBars = light
+        }
     }
 
     override fun onResume() {
@@ -53,15 +66,44 @@ open class BaseActivity : AppCompatActivity() {
 
     // ---------- Dialog helpers, all keypad friendly ----------
 
+    /** A list of choices in the app's own large, keypad-friendly rows. [checked] marks the current value. */
     fun choose(title: String?, options: List<String>, checked: Int = -1, onPick: (Int) -> Unit): AlertDialog {
+        val inflater = LayoutInflater.from(this)
+        val adapter = object : BaseAdapter() {
+            override fun getCount() = options.size
+            override fun getItem(position: Int) = options[position]
+            override fun getItemId(position: Int) = position.toLong()
+            override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                val v = convertView ?: inflater.inflate(R.layout.dialog_row, parent, false)
+                v.findViewById<TextView>(R.id.label).text = options[position]
+                val icon = v.findViewById<ImageView>(R.id.icon)
+                if (checked >= 0) {
+                    icon.visibility = View.VISIBLE
+                    icon.setImageResource(if (position == checked) R.drawable.ic_check_on else R.drawable.ic_check_off)
+                    v.contentDescription = options[position] + if (position == checked) ", selected" else ""
+                } else icon.visibility = View.GONE
+                return v
+            }
+        }
         val b = AlertDialog.Builder(this)
         if (title != null) b.setTitle(title)
-        if (checked >= 0) {
-            b.setSingleChoiceItems(options.toTypedArray(), checked) { d, which -> d.dismiss(); onPick(which) }
-        } else {
-            b.setItems(options.toTypedArray()) { _, which -> onPick(which) }
+        b.setAdapter(adapter) { _, which -> onPick(which) }
+        val d = b.create()
+        d.listView?.apply {
+            selector = ColorDrawable(Color.TRANSPARENT)
+            divider = ColorDrawable(resolveColor(R.attr.slDivider))
+            dividerHeight = 1
+            itemsCanFocus = false
         }
-        return b.show()
+        d.show()
+        d.listView?.let { lv -> if (checked in options.indices) lv.post { lv.setSelection(checked) } }
+        return d
+    }
+
+    fun resolveColor(attr: Int): Int {
+        val tv = TypedValue()
+        theme.resolveAttribute(attr, tv, true)
+        return tv.data
     }
 
     fun confirm(title: String, message: String?, yes: String, onYes: () -> Unit) {
@@ -96,6 +138,12 @@ open class BaseActivity : AppCompatActivity() {
                 (ev != null && ev.keyCode == KeyEvent.KEYCODE_ENTER && ev.action == KeyEvent.ACTION_DOWN)
             ) {
                 dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick(); true
+            } else false
+        }
+        field.setOnKeyListener { _, keyCode, ev ->
+            if (keyCode == KeyEvent.KEYCODE_DPAD_CENTER) {
+                if (ev.action == KeyEvent.ACTION_UP) dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+                true
             } else false
         }
         dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)

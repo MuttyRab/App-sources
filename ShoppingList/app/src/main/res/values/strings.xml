@@ -6,12 +6,7 @@
     <string name="add_hint">Add item</string>
     <string name="voice_add">Add by voice</string>
     <string name="drag">Drag to reorder</string>
-    <string name="undo">Undo</string>
     <string name="back">Back</string>
-    <string name="cancel">Cancel</string>
     <string name="save">Save</string>
-    <string name="delete">Delete</string>
-    <string name="done">Done</string>
-    <string name="rename">Rename</string>
     <string name="widget_desc">Your current shopping list</string>
 </resources>

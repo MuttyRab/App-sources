@@ -16,7 +16,7 @@ class CategoriesActivity : SimpleScreen() {
 
     override fun onRowLongClick(row: SimpleRow) {
         val name = row.key
-        val opts = listOf("Rename", "Move up or down", "Delete")
+        val opts = listOf("Rename", "Move", "Delete")
         choose(name, opts) { which ->
             when (which) {
                 0 -> prompt("Rename aisle", name, "Save") { n -> if (n.isNotBlank()) { db.renameCategory(name, n); refresh(n) } }
