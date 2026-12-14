@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark: "aisle at night" ink navy with a shelf-tag yellow focus -->
+    <color name="dark_bg">#0F1724</color>
+    <color name="dark_surface">#1A2538</color>
+    <color name="dark_text">#F3F5F9</color>
+    <color name="dark_muted">#AEB8CB</color>
+    <color name="dark_accent">#FFC83D</color>
+    <color name="dark_on_accent">#0F1724</color>
+    <color name="dark_divider">#2B3850</color>
+    <color name="dark_header">#8FD3B0</color>
+    <!-- Light: cool paper -->
+    <color name="light_bg">#F3F6FA</color>
+    <color name="light_surface">#FFFFFF</color>
+    <color name="light_text">#121826</color>
+    <color name="light_muted">#4E596B</color>
+    <color name="light_accent">#FFC83D</color>
+    <color name="light_on_accent">#121826</color>
+    <color name="light_divider">#D5DCE6</color>
+    <color name="light_header">#1E6B48</color>
+    <!-- Max contrast -->
+    <color name="hc_bg">#000000</color>
+    <color name="hc_surface">#000000</color>
+    <color name="hc_text">#FFFFFF</color>
+    <color name="hc_muted">#E6E6E6</color>
+    <color name="hc_accent">#FFE600</color>
+    <color name="hc_on_accent">#000000</color>
+    <color name="hc_divider">#FFFFFF</color>
+    <color name="hc_header">#7CFFB2</color>
+    <color name="launcher_bg">#0F1724</color>
+    <color name="launcher_fg">#FFC83D</color>
+</resources>
