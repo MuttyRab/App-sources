@@ -11,16 +11,20 @@
 
 Nobody reads 8 million words in one sitting, me included. I used the corpus to search Shas-wide for every parallel to the sugya and then read the relevant hits closely.
 
-**What I could not get:** *Chiddushei Rabbeinu Chaim HaLevi* itself.
+> **Update (21 Dec 2026).** Since this was first written, I have read Rav Chaim's actual text: the 31 sections of *Chiddushei Rabbeinu Chaim HaLevi* transcribed on Hebrew Wikisource, and the מפי השמועה Bava Kamma, Bava Metzia and Bava Basra. The details, the measured style data and the remaining gaps are in **`sources-and-reconstruction.md`**. The paragraph below describes the first version only.
+
+**First version only:** at that point I could not get *Chiddushei Rabbeinu Chaim HaLevi* itself.
 
 - It isn't on Sefaria.
 - HebrewBooks.org refuses automated downloads (HTTP 403).
 - Archive.org has no copy under that title.
 
-So the principles below come from two places:
+So the principles below came from two places:
 
 1. My existing knowledge of the sefer and the Brisker derech.
 2. The 22 places in the downloaded corpus where his talmid **Rav Isser Zalman Meltzer (Even HaAzel)** quotes and summarizes Rav Chaim's chiddushim. Those are cited below so you can check them.
+
+The style markers in the list further down now have measured counts in `sources-and-reconstruction.md`. That file also corrects two of them: he ends pieces with "וכמו שנתבאר", not "ודו"ק", and he rarely uses the word "גדר".
 
 ---
 
@@ -111,15 +115,15 @@ Rav Chaim uses mainly the Gemara, Rashi, Tosafos, the Ra'avad and the Rambam's o
 
 ## Style markers (Hebrew)
 
-- **Opening:** heading (פ"יב הי"ח), the Rambam quoted verbatim, then "עכ"ל." Next, "והשיג עליו הראב"ד וז"ל ... עכ"ל."
+- **Opening:** heading (פרק י"ב הלכה י"ח), the Rambam quoted verbatim in bold, then "עכ"ל." Next, "ובהשגות ז"ל: ״...״ עכ"ל" (his formula, 10 times as a paragraph opener).
 - **Framing the question:** והנה דברי הרמב"ם צריכים ביאור / ויש להקשות / חדא ... ועוד / וא"כ ... מאי טעמא / ומהיכא נפקא ליה.
-- **Turning to the answer:** ונראה בזה, דהנה / והנראה בזה / ונראה לומר.
-- **The chakira:** יש לעיין בגדרו, אי נימא ... או דנימא ... / ונפקא מינה בין שני הגדרים.
+- **Turning to the answer:** ונראה לומר / והנראה לומר (בזה), דהנה — together the most common paragraph openers in his text.
+- **The chakira:** תרי גווני / שני דינים / חדא ... ועוד ... / יש לעיין אי ... או דנימא ...
 - **Proof:** והנה בגמ' ... / הרי ד... / ומבואר ד... / ומוכח מזה ד... / ויתירה מזו.
 - **Applying it:** ולפי זה מבואר היטב / ומעתה / ובזה ניחא / וזהו שכתב הרמב"ם / ודייק וכתב / ומשו"ה סתם הרמב"ם.
-- **Concepts:** גדר / עיקר הדין / דין בפני עצמו / שם (e.g., שם בור) / חלות / מתורת / מדין / ממילא / לחודיה / מיהת / גופא.
+- **Concepts:** דין ... ביה / חלות / מעשה / עיקר הדין / דין בפני עצמו / חפצא / מדין / ממילא (207 times) / בעל כרחך / אכן (93). He uses "גדר" only once in the transcribed text.
 - **Clearing objections:** ואין להקשות / ובזה סרה / ואין צורך להגיה / ואדרבה, מהא גופא מוכח.
-- **Closing:** ונמצא ד... כולן מבוארות / ודו"ק.
+- **Closing:** וכמו שנתבאר (89 times) / וכמו שכתבנו. "ודו"ק" does not occur, and he does not end with a summary of cases.
 - **Syntax:** long sentences joined by commas, with heavy Aramaic connectives (דהא, דהרי, הא, אלא, ע"כ, וא"כ, אפ"ה) and dense ראשי תיבות. Paragraphs are few and long.
 
 ---
