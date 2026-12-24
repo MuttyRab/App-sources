@@ -24,6 +24,11 @@ class ListWidget : AppWidgetProvider() {
             refresh(context)
             return
         }
+        if (intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) {
+            // After an update, redraw widgets that are already on the home screen with the new layout.
+            refresh(context)
+            return
+        }
         super.onReceive(context, intent)
     }
 
@@ -46,7 +51,9 @@ class ListWidget : AppWidgetProvider() {
             val list = db.list(prefs.lastListId) ?: db.lists().firstOrNull()
             val views = RemoteViews(context.packageName, R.layout.widget_list)
             views.setTextViewText(R.id.widgetTitle, list?.name ?: "Shopping List")
-            views.setTextViewText(R.id.widgetCount, list?.let { if (it.remaining == 0) "done" else "${it.remaining} left" } ?: "")
+            // Just the number, so the list name keeps the room on a small screen at large text.
+            views.setTextViewText(R.id.widgetCount, list?.let { if (it.remaining == 0) "✓" else "${it.remaining}" } ?: "")
+            views.setContentDescription(R.id.widgetCount, list?.let { if (it.remaining == 0) "All done" else "${it.remaining} left" } ?: "")
             val open = PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             views.setOnClickPendingIntent(R.id.widgetHeader, open)

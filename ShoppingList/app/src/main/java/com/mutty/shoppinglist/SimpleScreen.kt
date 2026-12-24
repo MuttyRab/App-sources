@@ -151,7 +151,8 @@ abstract class SimpleScreen : BaseActivity() {
     fun focusKey(key: String) {
         val p = adapter.rows.indexOfFirst { it.key == key }
         if (p < 0) return
-        recycler.scrollToPosition(p)
+        // Near the top, keep the first rows in view instead of pushing them off screen.
+        recycler.scrollToPosition(if (p <= 2) 0 else p)
         recycler.post {
             recycler.findViewHolderForAdapterPosition(p)?.itemView?.requestFocus() ?: recycler.post {
                 recycler.findViewHolderForAdapterPosition(p)?.itemView?.requestFocus()

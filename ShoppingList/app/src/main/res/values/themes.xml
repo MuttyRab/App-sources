@@ -131,6 +131,10 @@
         <item name="android:fontFamily">@font/atkinson</item>
         <item name="android:textStyle">bold</item>
         <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:layout_marginStart">6dp</item>
         <item name="android:background">@drawable/row_bg</item>
         <item name="android:textColor">@color/row_text</item>
     </style>
