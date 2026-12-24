@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="slBg" format="color" />
+    <attr name="slSurface" format="color" />
+    <attr name="slText" format="color" />
+    <attr name="slMuted" format="color" />
+    <attr name="slAccent" format="color" />
+    <attr name="slOnAccent" format="color" />
+    <attr name="slDivider" format="color" />
+    <attr name="slHeader" format="color" />
+</resources>

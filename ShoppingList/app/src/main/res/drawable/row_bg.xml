@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelf-tag focus: a rounded yellow tag inset from the screen edge, so the edge of the tag reads on a tiny screen. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <inset android:insetLeft="3dp" android:insetRight="3dp" android:insetTop="1dp" android:insetBottom="1dp">
+            <shape>
+                <solid android:color="?attr/slAccent" />
+                <stroke android:width="2dp" android:color="?attr/slOnAccent" android:dashWidth="6dp" android:dashGap="4dp" />
+                <corners android:radius="10dp" />
+            </shape>
+        </inset>
+    </item>
+    <item android:state_focused="true">
+        <inset android:insetLeft="3dp" android:insetRight="3dp" android:insetTop="1dp" android:insetBottom="1dp">
+            <shape><solid android:color="?attr/slAccent" /><corners android:radius="10dp" /></shape>
+        </inset>
+    </item>
+    <item android:state_selected="true">
+        <inset android:insetLeft="3dp" android:insetRight="3dp" android:insetTop="1dp" android:insetBottom="1dp">
+            <shape><solid android:color="?attr/slAccent" /><corners android:radius="10dp" /></shape>
+        </inset>
+    </item>
+    <item android:state_pressed="true">
+        <inset android:insetLeft="3dp" android:insetRight="3dp" android:insetTop="1dp" android:insetBottom="1dp">
+            <shape><solid android:color="?attr/slSurface" /><corners android:radius="10dp" /></shape>
+        </inset>
+    </item>
+    <item><shape><solid android:color="@android:color/transparent" /></shape></item>
+</selector>
