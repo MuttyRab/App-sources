@@ -92,18 +92,42 @@ class MainActivity : BaseActivity() {
             override fun afterTextChanged(s: Editable?) { render() }
         })
         addField.setOnEditorActionListener { _, actionId, ev ->
-            val enter = ev != null && ev.action == KeyEvent.ACTION_DOWN &&
-                (ev.keyCode == KeyEvent.KEYCODE_ENTER || ev.keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER)
-            if (actionId == EditorInfo.IME_ACTION_DONE || actionId == EditorInfo.IME_ACTION_GO || enter) {
-                addFromField(); true
-            } else false
+            val isEnter = ev != null && (ev.keyCode == KeyEvent.KEYCODE_ENTER || ev.keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER)
+            when {
+                // A hardware Enter also sends its key-up here; swallow it so it can't close the box we just used.
+                isEnter && ev!!.action != KeyEvent.ACTION_DOWN -> true
+                actionId == EditorInfo.IME_ACTION_DONE || actionId == EditorInfo.IME_ACTION_GO || isEnter -> {
+                    addFromField(); true
+                }
+                else -> false
+            }
         }
 
         val canVoice = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).resolveActivity(packageManager) != null
         micButton.visibility = if (canVoice) View.VISIBLE else View.GONE
         micButton.setOnClickListener { startVoice() }
 
+        findViewById<KeyRootLayout>(R.id.root).beforeKeyboard = ::openAddBeforeKeyboard
+
         handleIncomingShare(intent)
+    }
+
+    /** Key-down of the T9 key that opened the add box, so its literal digit can be dropped if the keyboard app passes on it. */
+    private var openingDigit: Int = -1
+
+    /**
+     * A T9 number key pressed on the list: open the add box before the keyboard app sees the key,
+     * so the keyboard app (not this app) turns it into a letter, with T9 or multi-tap as the person set it.
+     */
+    private fun openAddBeforeKeyboard(event: KeyEvent) {
+        val kc = event.keyCode
+        if (event.action != KeyEvent.ACTION_DOWN || event.repeatCount != 0) return
+        if (kc !in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9 || movingId >= 0) return
+        if (event.unicodeChar.let { it != 0 && Character.isLetter(it) }) return
+        if (window.decorView.findFocus() is EditText) return
+        if (event.isCtrlPressed || event.isAltPressed) return
+        openingDigit = kc
+        enterAddMode(null)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -296,13 +320,16 @@ class MainActivity : BaseActivity() {
 
     // ---------- Adding ----------
 
+    private var lastAddAt = 0L
+
     private fun addFromField() {
         val text = addField.text.toString()
         if (text.isBlank()) {
-            // OK on an empty add box closes it.
-            exitAddMode()
+            // OK on an empty add box closes it, but not a second "done" that arrives right after an add.
+            if (android.os.SystemClock.uptimeMillis() - lastAddAt > 600) exitAddMode()
             return
         }
+        lastAddAt = android.os.SystemClock.uptimeMillis()
         addText(text)
         addField.setText("")
         // Reset any half-typed T9 word so the next item starts clean.
@@ -543,7 +570,7 @@ class MainActivity : BaseActivity() {
         moveDirty = false
         render()
         focusItem(id)
-        offerAction("Moving. Use ▲ ▼, then OK", "Done") { finishMove() }
+        offerAction("Moving: ▲ ▼, then OK", "Done") { finishMove() }
     }
 
     private fun moveBy(delta: Int) {
@@ -657,6 +684,13 @@ class MainActivity : BaseActivity() {
                 KeyEvent.KEYCODE_5, KeyEvent.KEYCODE_ESCAPE -> return true
             }
         }
+        // The key that opened the add box reached here, so the keyboard app passed on it:
+        // drop it rather than type a stray digit.
+        if (openingDigit >= 0 && event.keyCode == openingDigit) {
+            if (event.action == KeyEvent.ACTION_UP) openingDigit = -1
+            return true
+        }
+        if (event.action == KeyEvent.ACTION_DOWN) openingDigit = -1
         // OK in the add box adds the item (a text box would otherwise just reopen the keyboard).
         if (event.keyCode == KeyEvent.KEYCODE_DPAD_CENTER && addField.isFocused) {
             if (event.action == KeyEvent.ACTION_UP) addFromField()
@@ -678,10 +712,8 @@ class MainActivity : BaseActivity() {
                     // A real letter key (QWERTY keyboard): type it straight in.
                     enterAddMode(String(Character.toChars(ch)).uppercase())
                 } else {
-                    // A T9 number key: open the add box and hand the same key to the keyboard app,
-                    // so 2 becomes "a" with T9 instead of a stray "2".
+                    // A number key the keyboard app did not take (focus was elsewhere): open the add box.
                     enterAddMode(null)
-                    replayKeyToKeyboard(kc)
                 }
                 return true
             }
@@ -691,15 +723,6 @@ class MainActivity : BaseActivity() {
             if (adding) { exitAddMode(); return true }
         }
         return super.dispatchKeyEvent(event)
-    }
-
-    private fun replayKeyToKeyboard(keyCode: Int) {
-        handler.postDelayed({
-            if (!addField.hasFocus()) return@postDelayed
-            Thread {
-                runCatching { android.app.Instrumentation().sendKeyDownUpSync(keyCode) }
-            }.start()
-        }, 180)
     }
 
     private fun focusedItem(): Item? {
@@ -785,7 +808,7 @@ class MainActivity : BaseActivity() {
         bottomAction.text = label
         bottomAction.visibility = View.VISIBLE
         bottomBar.visibility = View.VISIBLE
-        handler.postDelayed(hideBottom, if (label == "Done") 60_000 else 7_000)
+        handler.postDelayed(hideBottom, if (label == "Done") 60_000 else 10_000)
     }
 
     private fun showMessage(msg: String) {

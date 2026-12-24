@@ -8,4 +8,4 @@
     android:paddingStart="6dp"
     android:paddingEnd="6dp"
     android:textColor="@color/dark_text"
-    android:textSize="17sp" />
+    android:textSize="15sp" />

@@ -201,6 +201,31 @@ class UiTest {
         assertFalse(Prefs(ctx).suggestionsOpen)
     }
 
+    @Test fun t9KeyOnTheListOpensTheAddBoxBeforeTheKeyboard() {
+        seed()
+        val a = start(MainActivity::class.java)
+        val field = a.findViewById<EditText>(R.id.addField)
+        val down = KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_6)
+        // The pre-keyboard pass moves focus into the add box, so the keyboard app gets the key next.
+        a.window.decorView.dispatchKeyEventPreIme(down)
+        idle()
+        assertTrue(field.hasFocus())
+        assertEquals(View.VISIBLE, a.findViewById<View>(R.id.addBar).visibility)
+        // A keyboard app without T9 passes on the key: no stray "6" is typed.
+        a.dispatchKeyEvent(down)
+        a.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_6)); idle()
+        assertEquals("", field.text.toString())
+        // Later keys type as normal.
+        field.append("Milk"); idle()
+        field.onEditorAction(android.view.inputmethod.EditorInfo.IME_ACTION_DONE); idle()
+        assertTrue(field.hasFocus())
+        // A hardware Enter's key-up after an add must not close the box.
+        field.onEditorAction(android.view.inputmethod.EditorInfo.IME_NULL)
+        val up = KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ENTER)
+        field.onKeyUp(KeyEvent.KEYCODE_ENTER, up); idle()
+        assertEquals(View.VISIBLE, a.findViewById<View>(R.id.addBar).visibility)
+    }
+
     @Test fun keepsScrollPlaceIncludingFrom100() {
         val id = seed()
         RuntimeEnvironment.setFontScale(2.0f)

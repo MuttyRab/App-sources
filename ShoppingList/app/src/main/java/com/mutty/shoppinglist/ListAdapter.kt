@@ -138,12 +138,8 @@ class ListAdapter(
                 v.contentDescription = h.cartLabel.text.toString() + if (row.collapsed) ", hidden. Press to show" else ", shown. Press to hide"
             }
             is Row.SuggestToggle -> {
-                h.cartLabel!!.text = SpannableStringBuilder("Suggestions").apply {
-                    append("  ")
-                    val start = length
-                    append(row.count.toString())
-                    setSpan(StyleSpan(Typeface.NORMAL), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                }
+                // The count is read out but not shown, so the label stays on one line at the largest text.
+                h.cartLabel!!.text = "Suggestions"
                 h.chevron!!.setImageResource(if (row.open) R.drawable.ic_chevron_down else R.drawable.ic_chevron_right)
                 v.contentDescription = "Suggestions, ${row.count} items you often buy" + if (row.open) ", shown. Press to hide" else ", hidden. Press to show"
             }

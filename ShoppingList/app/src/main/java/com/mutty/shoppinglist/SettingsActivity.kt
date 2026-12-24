@@ -77,7 +77,7 @@ class SettingsActivity : SimpleScreen() {
                     .onFailure { choose("This phone has no file picker. Share the backup instead?", listOf("Share backup")) { shareBackup() } }
             }
             "restore" -> runCatching { openDoc.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }
-                .onFailure { confirm("No file picker", "This phone can't open files from here.", "OK") {} }
+                .onFailure { inform("No file picker", "This phone can't open files from here.") }
             "history" -> confirm("Clear typing suggestions?", "Items on your lists stay. Only the suggestions are cleared.", "Clear") {
                 db.clearHistory(); refresh("history")
             }
@@ -93,21 +93,21 @@ class SettingsActivity : SimpleScreen() {
     private fun writeBackup(uri: Uri) {
         runCatching {
             contentResolver.openOutputStream(uri, "wt")!!.use { it.write(Backup.export(db).toByteArray()) }
-        }.onSuccess { confirm("Backup saved", "Keep this file somewhere safe.", "OK") {} }
-            .onFailure { confirm("Backup not saved", it.message ?: "The file could not be written.", "OK") {} }
+        }.onSuccess { inform("Backup saved", "Keep this file somewhere safe.") }
+            .onFailure { inform("Backup not saved", it.message ?: "The file could not be written.") }
     }
 
     private fun readBackup(uri: Uri) {
         val text = runCatching { contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() } }.getOrNull()
-        if (text == null) { confirm("Can't read that file", null, "OK") {}; return }
+        if (text == null) { inform("Can't read that file", null); return }
         confirm("Replace everything?", "All current lists will be replaced by the backup.", "Restore") {
             runCatching { Backup.import(db, text) }
                 .onSuccess { n ->
                     prefs.lastListId = db.lists().first().id
-                    confirm("Restored", "$n lists restored.", "OK") {}
+                    inform("Restored", "$n lists restored.")
                     refresh()
                 }
-                .onFailure { confirm("Restore failed", it.message ?: "That file is not a backup.", "OK") {} }
+                .onFailure { inform("Restore failed", it.message ?: "That file is not a backup.") }
         }
     }
 }

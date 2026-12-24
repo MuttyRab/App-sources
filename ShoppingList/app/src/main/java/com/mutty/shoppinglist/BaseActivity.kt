@@ -114,6 +114,13 @@ open class BaseActivity : AppCompatActivity() {
         b.show()
     }
 
+    /** A message with a single OK, for results that need no choice. */
+    fun inform(title: String, message: String?) {
+        val b = AlertDialog.Builder(this).setTitle(title).setPositiveButton("OK", null)
+        if (message != null) b.setMessage(message)
+        b.show()
+    }
+
     fun prompt(title: String, initial: String, ok: String, numeric: Boolean = false, onOk: (String) -> Unit) {
         val field = EditText(this).apply {
             setText(initial)
