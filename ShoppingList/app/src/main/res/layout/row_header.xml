@@ -4,5 +4,5 @@
     style="@style/SL.Label"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingStart="10dp"
+    android:paddingStart="12dp"
     android:paddingEnd="10dp" />

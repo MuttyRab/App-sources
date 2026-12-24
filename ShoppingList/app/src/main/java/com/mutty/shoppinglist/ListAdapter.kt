@@ -5,6 +5,7 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import android.text.SpannableStringBuilder
 import android.text.Spanned
+import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
 import android.view.LayoutInflater
 import android.view.MotionEvent
@@ -31,9 +32,14 @@ sealed class Row {
         override val key get() = "cart"
     }
 
-    /** "Add item" entry at the top of the list. */
+    /** "Add item" entry under the items still to get. */
     object AddPrompt : Row() {
         override val key get() = "add"
+    }
+
+    /** Collapsible "Suggestions" section header at the very bottom. */
+    data class SuggestToggle(val count: Int, val open: Boolean) : Row() {
+        override val key get() = "suggest"
     }
 
     data class Total(val text: String) : Row() {
@@ -93,6 +99,7 @@ class ListAdapter(
         is Row.AddPrompt -> 4
         is Row.Total -> 5
         is Row.Note -> 6
+        is Row.SuggestToggle -> 7
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
@@ -100,7 +107,7 @@ class ListAdapter(
         val layout = when (viewType) {
             0, 5 -> R.layout.row_header
             6 -> R.layout.row_note
-            2 -> R.layout.row_cart
+            2, 7 -> R.layout.row_cart
             else -> R.layout.row_item
         }
         return VH(inf.inflate(layout, parent, false))
@@ -113,7 +120,15 @@ class ListAdapter(
         v.isFocusedByDefault = row.key == defaultFocusKey
         when (row) {
             is Row.Header -> {
-                (v as TextView).text = if (row.count > 1) "${row.category}  (${row.count})" else row.category
+                val tv = v as TextView
+                tv.text = if (row.count > 1) SpannableStringBuilder(row.category).apply {
+                    append("  ")
+                    val start = length
+                    append(row.count.toString())
+                    setSpan(ForegroundColorSpan(mutedColor(tv)), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                    setSpan(StyleSpan(Typeface.NORMAL), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                } else row.category
+                tv.contentDescription = if (row.count > 1) "${row.category}, ${row.count} items" else row.category
                 v.isFocusable = false
                 return
             }
@@ -121,6 +136,16 @@ class ListAdapter(
                 h.cartLabel!!.text = "In cart: ${row.count} of ${row.total}"
                 h.chevron!!.setImageResource(if (row.collapsed) R.drawable.ic_chevron_right else R.drawable.ic_chevron_down)
                 v.contentDescription = h.cartLabel.text.toString() + if (row.collapsed) ", hidden. Press to show" else ", shown. Press to hide"
+            }
+            is Row.SuggestToggle -> {
+                h.cartLabel!!.text = SpannableStringBuilder("Suggestions").apply {
+                    append("  ")
+                    val start = length
+                    append(row.count.toString())
+                    setSpan(StyleSpan(Typeface.NORMAL), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                }
+                h.chevron!!.setImageResource(if (row.open) R.drawable.ic_chevron_down else R.drawable.ic_chevron_right)
+                v.contentDescription = "Suggestions, ${row.count} items you often buy" + if (row.open) ", shown. Press to hide" else ", hidden. Press to show"
             }
             is Row.Total -> {
                 (v as TextView).text = row.text
@@ -139,20 +164,33 @@ class ListAdapter(
         v.setOnLongClickListener { val p = h.bindingAdapterPosition; if (p != RecyclerView.NO_POSITION) onLongClick(rows[p], p); true }
     }
 
+    private fun mutedColor(v: View): Int {
+        val tv = android.util.TypedValue()
+        v.context.theme.resolveAttribute(R.attr.slMuted, tv, true)
+        return tv.data
+    }
+
+    private fun tint(h: VH, color: Int) {
+        h.check!!.imageTintList = androidx.core.content.ContextCompat.getColorStateList(h.itemView.context, color)
+    }
+
     @SuppressLint("ClickableViewAccessibility")
     private fun bindItem(h: VH, row: Row.ItemRow) {
         val it = row.item
         val q = it.quantityLabel()
         h.name!!.text = if (q.isEmpty()) it.name else SpannableStringBuilder().apply {
-            append(q.removePrefix("×"), StyleSpan(Typeface.BOLD), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-            append("\u00A0")
+            // Keep "1.5 kg" together; the name may wrap after it.
+            append(q.removePrefix("×").replace(' ', '\u00A0'), StyleSpan(Typeface.BOLD), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            append(if (q.contains(' ')) " " else "\u00A0")
             append(it.name)
         }
+        h.name.setTextColor(androidx.core.content.ContextCompat.getColorStateList(h.itemView.context, R.color.row_text))
         val checkedLook = it.checked && strikeChecked
         h.name.paintFlags = if (checkedLook) h.name.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
         else h.name.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
         h.name.alpha = if (it.checked) 0.7f else 1f
         h.check!!.setImageResource(if (it.checked) R.drawable.ic_check_on else R.drawable.ic_check_off)
+        tint(h, R.color.row_muted)
         h.check.alpha = if (it.checked) 0.7f else 1f
         val parts = ArrayList<String>()
         if (showPrices) it.lineTotal()?.let { t -> parts += money.format(t) }
@@ -180,10 +218,12 @@ class ListAdapter(
     private fun bindAddPrompt(h: VH) {
         h.name!!.text = "Add item"
         h.name.paintFlags = h.name.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
-        h.name.alpha = 0.85f
+        h.name.alpha = 1f
+        h.name.setTextColor(androidx.core.content.ContextCompat.getColorStateList(h.itemView.context, R.color.row_muted))
         h.detail!!.visibility = View.GONE
         h.check!!.alpha = 1f
         h.check.setImageResource(R.drawable.ic_add)
+        tint(h, R.color.add_tint)
         h.itemView.isActivated = false
         h.handle!!.visibility = View.GONE
         h.handle.setOnTouchListener(null)
@@ -192,6 +232,7 @@ class ListAdapter(
 
     private fun bindSuggest(h: VH, row: Row.Suggest) {
         h.name!!.text = row.title
+        h.name.setTextColor(androidx.core.content.ContextCompat.getColorStateList(h.itemView.context, R.color.row_text))
         h.name.paintFlags = h.name.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
         h.name.alpha = 1f
         h.detail!!.text = row.detail
@@ -205,6 +246,7 @@ class ListAdapter(
                 else -> R.drawable.ic_add
             }
         )
+        tint(h, if (row.kind == Row.Suggest.Kind.ADD || row.kind == Row.Suggest.Kind.HISTORY) R.color.add_tint else R.color.row_muted)
         h.itemView.isActivated = false
         h.handle!!.visibility = View.GONE
         h.handle.setOnTouchListener(null)

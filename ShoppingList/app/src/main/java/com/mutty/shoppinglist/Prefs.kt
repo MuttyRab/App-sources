@@ -55,6 +55,17 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("seen_help", false)
         set(v) = sp.edit().putBoolean("seen_help", v).apply()
 
+    /** The bottom "Suggestions" section starts collapsed. */
+    var suggestionsOpen: Boolean
+        get() = sp.getBoolean("suggestions_open", false)
+        set(v) = sp.edit().putBoolean("suggestions_open", v).apply()
+
+    /** Key of the first row on screen (such as "i:12"), so the place survives row changes between versions. */
+    fun scrollKeyFor(listId: Long): String? = sp.getString("scroll_key_$listId", null)
+    fun setScrollKeyFor(listId: Long, key: String?, offset: Int) =
+        sp.edit().putString("scroll_key_$listId", key).putInt("scroll_off_$listId", offset).apply()
+    fun scrollOffsetFor(listId: Long): Int = sp.getInt("scroll_off_$listId", 0)
+
     fun scrollFor(listId: Long): Int = sp.getInt("scroll_$listId", 0)
     fun setScrollFor(listId: Long, pos: Int) = sp.edit().putInt("scroll_$listId", pos).apply()
 }

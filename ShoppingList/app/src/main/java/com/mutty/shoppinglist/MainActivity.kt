@@ -117,17 +117,15 @@ class MainActivity : BaseActivity() {
         if (isFinishing) return
         load()
         UndoStore.take()?.let { (msg, items) -> offerUndo(msg) { db.restoreItems(items); load() } }
-        if (!prefs.seenHelp) {
-            prefs.seenHelp = true
-            startActivity(Intent(this, HelpActivity::class.java))
-        }
+        // The list itself is always the first thing on screen. Help stays one press away in the menu.
+        prefs.seenHelp = true
     }
 
     override fun onPause() {
         super.onPause()
         ListWidget.refresh(this)
         if (movingId >= 0) finishMove()
-        if (listId >= 0 && !adding) prefs.setScrollFor(listId, layoutManager.findFirstVisibleItemPosition().coerceAtLeast(0))
+        if (listId >= 0 && !adding) saveScroll()
     }
 
     // ---------- Data ----------
@@ -154,51 +152,78 @@ class MainActivity : BaseActivity() {
 
     private fun isTyping() = addField.text.isNotBlank()
 
+    /** Items bought before that are not on the list now, for the "Suggestions" section. */
+    private fun suggestedItems(): List<Suggestion> {
+        val onList = items.map { it.name.lowercase() }.toSet()
+        return db.frequent(16).filter { it.name.lowercase() !in onList }.take(6)
+    }
+
     private fun render() {
         adapter.showPrices = prefs.showPrices
         adapter.strikeChecked = true
         val rows = ArrayList<Row>()
         if (isTyping()) rows += suggestionRows(addField.text.toString())
         else {
-            if (!adding) rows += Row.AddPrompt
-            else {
-                val onList = items.filter { !it.checked }.map { it.name.lowercase() }.toSet()
-                val often = db.frequent(12).filter { it.name.lowercase() !in onList }.take(4)
-                if (often.isNotEmpty()) {
-                    rows += Row.Header("Often bought", often.size)
-                    often.forEach { rows += Row.Suggest(Row.Suggest.Kind.HISTORY, it.name, "", suggestion = it) }
-                }
-            }
-            rows += ListLogic.buildRows(
+            // The list comes first. Adding, the cart, the total and suggestions all sit below it.
+            val listRows = ListLogic.buildRows(
                 items, categories, prefs.groupByCategory,
                 moveCheckedToCart = prefs.checkedMode == Prefs.CheckedMode.MOVE_TO_CART,
                 cartCollapsed = prefs.cartCollapsed, movingId = movingId,
             )
+            val cartAt = listRows.indexOfFirst { it is Row.Cart }.let { if (it < 0) listRows.size else it }
+            rows += listRows.subList(0, cartAt)
+            if (items.isEmpty()) rows += Row.Note(
+                if (adding) "Type an item, then OK. Add several at once: milk, 2 eggs, bread"
+                else "This list is empty. Just start typing, or press OK on Add item"
+            )
+            if (!adding) rows += Row.AddPrompt
+            rows += listRows.subList(cartAt, listRows.size)
             if (prefs.showPrices) ListLogic.remainingTotal(items)?.let {
                 rows += Row.Total("Still to buy: " + NumberFormat.getCurrencyInstance().format(it))
             }
-        }
-        if (items.isEmpty() && !isTyping()) {
-            rows += Row.Note(
-                if (adding) "Type an item, then OK. Add several at once: milk, 2 eggs, bread"
-                else "This list is empty. Press OK on Add item, or just start typing"
-            )
+            val often = suggestedItems()
+            if (often.isNotEmpty()) {
+                val open = prefs.suggestionsOpen
+                rows += Row.SuggestToggle(often.size, open)
+                if (open) often.forEach {
+                    rows += Row.Suggest(Row.Suggest.Kind.HISTORY, it.name, it.category, suggestion = it)
+                }
+            }
         }
         adapter.submit(rows)
         updateSummary()
         emptyView.visibility = View.GONE
         if (restoreScroll && !isTyping() && rows.isNotEmpty()) {
             restoreScroll = false
-            val saved = prefs.scrollFor(listId)
-            val pos = if (saved <= 0) 0 else saved.coerceIn(0, rows.size - 1)
-            layoutManager.scrollToPositionWithOffset(pos, 0)
-            if (!adding) focusRowNear(if (pos == 0) 1 else pos, preferAfter = true)
+            val (pos, offset) = savedScroll(rows)
+            layoutManager.scrollToPositionWithOffset(pos, offset)
+            if (!adding) focusRowNear(pos, preferAfter = true)
         }
         if (pendingFocusItemId >= 0) {
             val id = pendingFocusItemId
             pendingFocusItemId = -1
             focusItem(id)
         }
+    }
+
+    private fun saveScroll() {
+        val first = layoutManager.findFirstVisibleItemPosition()
+        val row = adapter.rows.getOrNull(first)
+        val top = layoutManager.findViewByPosition(first)?.top ?: 0
+        prefs.setScrollKeyFor(listId, row?.key, top)
+        prefs.setScrollFor(listId, first.coerceAtLeast(0))
+    }
+
+    /** Where to put the list on opening: the row that was at the top last time, or the top of the list. */
+    private fun savedScroll(rows: List<Row>): Pair<Int, Int> {
+        val key = prefs.scrollKeyFor(listId)
+        if (key != null) {
+            val p = rows.indexOfFirst { it.key == key }
+            if (p >= 0) return p to prefs.scrollOffsetFor(listId).coerceAtMost(0)
+        }
+        // Saved by 1.0.0, which had an "Add item" row above the list: step back one row.
+        val old = prefs.scrollFor(listId) - 1
+        return (if (old <= 0) 0 else old.coerceIn(0, rows.size - 1)) to 0
     }
 
     private fun updateSummary() {
@@ -236,7 +261,7 @@ class MainActivity : BaseActivity() {
         addBar.visibility = View.GONE
         topBar.visibility = View.VISIBLE
         render()
-        focusRowNear(1, preferAfter = true)
+        focusRowNear(0, preferAfter = true)
     }
 
     private fun suggestionRows(text: String): List<Row> {
@@ -372,6 +397,12 @@ class MainActivity : BaseActivity() {
                 render()
                 focusRowNear(pos, preferAfter = true)
             }
+            is Row.SuggestToggle -> {
+                prefs.suggestionsOpen = !prefs.suggestionsOpen
+                render()
+                focusAdapterPos(adapter.rows.indexOfFirst { it is Row.SuggestToggle }.coerceAtLeast(0))
+                if (prefs.suggestionsOpen) recycler.post { recycler.smoothScrollToPosition(adapter.rows.size - 1) }
+            }
             is Row.Suggest -> when (row.kind) {
                 Row.Suggest.Kind.ADD -> addFromField()
                 Row.Suggest.Kind.ON_LIST -> {
@@ -386,7 +417,7 @@ class MainActivity : BaseActivity() {
                     showMessage("${row.item.name} is back on the list")
                     addField.requestFocus()
                 }
-                Row.Suggest.Kind.HISTORY -> {
+                Row.Suggest.Kind.HISTORY -> if (!isTyping()) addSuggested(row.suggestion!!, pos) else {
                     val s = row.suggestion!!
                     val p = QuickAdd.parseAll(addField.text.toString()).lastOrNull()
                     val (id, msg) = addParsed(s.name, p?.quantity ?: 1.0, p?.unit.orEmpty(), p?.explicitQty == true, s)
@@ -399,6 +430,18 @@ class MainActivity : BaseActivity() {
             }
             else -> {}
         }
+    }
+
+    /** Adds an item from the bottom "Suggestions" section and stays in that section. */
+    private fun addSuggested(s: Suggestion, pos: Int) {
+        val (id, msg) = addParsed(s.name, 1.0, "", false, s)
+        reloadItems()
+        if (id > 0) offerUndo(msg) { db.deleteItems(listOf(id)); reloadItems() } else showMessage(msg)
+        buzz()
+        if (adding) { addField.requestFocus(); return }
+        // The new item joins the list above, so the next suggestion is now one row further down.
+        val next = adapter.rows.withIndex().firstOrNull { it.index >= pos && it.value is Row.Suggest }?.index
+        focusAdapterPos(next ?: adapter.rows.indexOfFirst { it is Row.SuggestToggle }.coerceAtLeast(0))
     }
 
     private fun onRowLongClick(row: Row, pos: Int) {
@@ -588,7 +631,7 @@ class MainActivity : BaseActivity() {
         }
         if (target < 0) target = start
         // Never jump into the cart section if there are items still to get above it.
-        if (rows[target] is Row.Cart && target > 0) {
+        if ((rows[target] is Row.Cart || rows[target] is Row.AddPrompt) && target > 0) {
             val prev = (target - 1 downTo 0).firstOrNull { rows[it] is Row.ItemRow }
             if (prev != null) target = prev
         }
@@ -670,6 +713,7 @@ class MainActivity : BaseActivity() {
     private fun showMenu() {
         val anyChecked = items.any { it.checked }
         val opts = ArrayList<Pair<String, () -> Unit>>()
+        opts += "Add item" to { enterAddMode() }
         opts += "Lists" to { openLists() }
         opts += "Share" to { shareList() }
         if (anyChecked) opts += "Uncheck all" to {

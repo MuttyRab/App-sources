@@ -9,6 +9,7 @@
         android:id="@+id/topBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="?attr/slSurface"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -70,6 +71,7 @@
         android:id="@+id/addBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="?attr/slSurface"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:padding="4dp"

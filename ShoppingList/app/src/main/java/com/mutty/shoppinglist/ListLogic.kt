@@ -41,7 +41,7 @@ object ListLogic {
     }
 
     /** Index of the "In cart" row, or rows.size when there is none. Items above it can be reordered. */
-    fun cartIndex(rows: List<Row>): Int = rows.indexOfFirst { it is Row.Cart || it is Row.Total || it is Row.Note }.let { if (it < 0) rows.size else it }
+    fun cartIndex(rows: List<Row>): Int = rows.indexOfFirst { it is Row.Cart || it is Row.Total || it is Row.Note || it is Row.AddPrompt || it is Row.SuggestToggle || it is Row.Suggest }.let { if (it < 0) rows.size else it }
 
     /** Whether an unchecked item may sit at [to] (after removal from its old index). */
     fun canMoveTo(rows: List<Row>, from: Int, to: Int, group: Boolean): Boolean {

@@ -15,6 +15,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -152,7 +153,72 @@ class UiTest {
         RuntimeEnvironment.setFontScale(2.0f)
         val a = start(MainActivity::class.java)
         shot(a, "empty_max")
-        assertTrue(rows(a).first() is Row.AddPrompt)
+        assertTrue(rows(a).first() is Row.Note)
+        assertTrue(rows(a).any { it is Row.AddPrompt })
+    }
+
+    private fun clickRow(a: MainActivity, pos: Int) {
+        val rv = a.findViewById<RecyclerView>(R.id.recycler)
+        rv.scrollToPosition(pos); idle()
+        rv.findViewHolderForAdapterPosition(pos)!!.itemView.performClick(); idle()
+    }
+
+    @Test fun listComesFirstAndSuggestionsFoldAtTheBottom() {
+        val id = seed()
+        repeat(3) { db.remember("Coffee", Categorizer.PANTRY, "") }
+        repeat(2) { db.remember("Apples", Categorizer.PRODUCE, "") }
+        // A first launch must not cover the list with the help screen.
+        ctx.getSharedPreferences("prefs", Context.MODE_PRIVATE).edit().putBoolean("seen_help", false).commit()
+        val a = start(MainActivity::class.java)
+        assertNull("help opened over the list", shadowOf(a).nextStartedActivity)
+        val r = rows(a)
+        assertTrue("list should come first, got ${r.first()}", r.first() is Row.Header || r.first() is Row.ItemRow)
+        // Order below the list: Add item, then the cart, then suggestions last.
+        val add = r.indexOfFirst { it is Row.AddPrompt }
+        val cart = r.indexOfFirst { it is Row.Cart }
+        val toggle = r.indexOfFirst { it is Row.SuggestToggle }
+        assertTrue("add=$add cart=$cart toggle=$toggle", add in 1 until cart && cart < toggle)
+        assertEquals(r.size - 1, toggle)
+        assertFalse("collapsed by default", (r[toggle] as Row.SuggestToggle).open)
+        assertTrue(r.none { it is Row.Suggest })
+        // Open it: suggestions appear under it, and stay open next time.
+        clickRow(a, toggle)
+        val opened = rows(a)
+        val names = opened.drop(opened.indexOfFirst { it is Row.SuggestToggle }).filterIsInstance<Row.Suggest>().map { it.title }
+        assertEquals(listOf("Coffee", "Apples"), names)
+        assertTrue(Prefs(ctx).suggestionsOpen)
+        // Press one: it joins the list, leaves the suggestions, and focus stays in the section.
+        clickRow(a, opened.indexOfFirst { it is Row.Suggest && it.title == "Coffee" })
+        assertTrue(db.items(id).any { it.name == "Coffee" && !it.checked })
+        assertTrue(rows(a).none { it is Row.Suggest && it.title == "Coffee" })
+        val f = a.window.decorView.findFocus()!!
+        val rv = a.findViewById<RecyclerView>(R.id.recycler)
+        val fr = rows(a)[rv.getChildAdapterPosition(rv.findContainingItemView(f)!!)]
+        assertTrue("focus on $fr", fr is Row.Suggest || fr is Row.SuggestToggle)
+        // Close it again.
+        clickRow(a, rows(a).indexOfFirst { it is Row.SuggestToggle })
+        assertTrue(rows(a).none { it is Row.Suggest })
+        assertFalse(Prefs(ctx).suggestionsOpen)
+    }
+
+    @Test fun keepsScrollPlaceIncludingFrom100() {
+        val id = seed()
+        RuntimeEnvironment.setFontScale(2.0f)
+        // 1.0.0 saved the index of the first row, counting its "Add item" row at the top.
+        val legacyRows = listOf<Row>(Row.AddPrompt) + ListLogic.buildRows(db.items(id), db.categories(), true, true, false)
+        val legacyIndex = legacyRows.indexOfFirst { it is Row.ItemRow && it.item.name == "Milk" }
+        ctx.getSharedPreferences("prefs", Context.MODE_PRIVATE).edit().putInt("scroll_$id", legacyIndex).commit()
+        var a = start(MainActivity::class.java)
+        val lm = a.findViewById<RecyclerView>(R.id.recycler).layoutManager as androidx.recyclerview.widget.LinearLayoutManager
+        assertEquals("Milk", (rows(a)[lm.findFirstVisibleItemPosition()] as Row.ItemRow).item.name)
+        // A new place is remembered by row, so it survives the list changing above it.
+        val ctl = controllers.removeAt(controllers.size - 1)
+        lm.scrollToPositionWithOffset(rows(a).indexOfFirst { it is Row.ItemRow && it.item.name == "Greek yogurt" }, 0); idle()
+        ctl.pause().stop().destroy()
+        db.insertItem(Item(0, id, "Apples", category = Categorizer.PRODUCE), atTop = true)
+        a = start(MainActivity::class.java)
+        val lm2 = a.findViewById<RecyclerView>(R.id.recycler).layoutManager as androidx.recyclerview.widget.LinearLayoutManager
+        assertEquals("Greek yogurt", (rows(a)[lm2.findFirstVisibleItemPosition()] as Row.ItemRow).item.name)
     }
 
     private fun rows(a: MainActivity): List<Row> =
@@ -182,10 +248,7 @@ class UiTest {
 
     @Test fun addsItemsFromTheBoxWithQuantitiesAndAisles() {
         val a = start(MainActivity::class.java)
-        a.findViewById<View>(R.id.recycler).let { rv ->
-            (rv as RecyclerView).findViewHolderForAdapterPosition(0)!!.itemView.performClick()
-        }
-        idle()
+        clickRow(a, rows(a).indexOfFirst { it is Row.AddPrompt })
         val field = a.findViewById<EditText>(R.id.addField)
         assertTrue(field.hasFocus())
         field.setText("2 milk, apples")
@@ -309,10 +372,14 @@ class UiTest {
         org.robolectric.shadows.ShadowDialog.getLatestDialog()?.dismiss(); idle()
         // Add mode with an empty box shows often-bought items.
         db.remember("Coffee", Categorizer.PANTRY, ""); db.remember("Coffee", Categorizer.PANTRY, "")
-        a.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_DOWN)); idle()
-        rv.findViewHolderForAdapterPosition(0)!!.itemView.performClick(); idle()
+        clickRow(a, rows(a).indexOfFirst { it is Row.AddPrompt })
         shot(a, "main_adding_empty_max")
         a.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK)); idle()
+        // The suggestions section at the bottom, opened.
+        clickRow(a, rows(a).indexOfFirst { it is Row.SuggestToggle })
+        rv.scrollToPosition(rows(a).size - 1); idle()
+        shot(a, "main_suggestions_open_max")
+        clickRow(a, rows(a).indexOfFirst { it is Row.SuggestToggle })
         shot(start(ListsActivity::class.java), "lists_max")
         shot(start(SettingsActivity::class.java), "settings_max")
         shot(start(HelpActivity::class.java), "help_max")
